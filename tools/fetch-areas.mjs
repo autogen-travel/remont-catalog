@@ -1,5 +1,5 @@
 // Скачивает районы Москвы и ближайшие города Подмосковья из OpenStreetMap
-// и сохраняет справочник data/areas.json + упрощённые границы data/areas.geojson.
+// и сохраняет справочник data/areas.json (название, округ, точка на карте).
 //
 // Запуск (нужен только при обновлении справочника): node tools/fetch-areas.mjs
 // Данные © участники OpenStreetMap, лицензия ODbL.
@@ -80,7 +80,28 @@ function inGeometry(pt, g) {
   const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
   return polys.some((p) => inRing(pt, p[0]) && !p.slice(1).some((h) => inRing(pt, h)));
 }
-const round = (g) => JSON.parse(JSON.stringify(g, (k, v) => (typeof v === "number" ? Math.round(v * 1e5) / 1e5 : v)));
+// Точка для метки района: центр масс самого большого полигона,
+// а если он вне района (вогнутая форма) — ближайшая к нему точка внутри.
+function labelPoint(g) {
+  const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+  const ringArea = (r) => r.reduce((s, [x1, y1], i) => { const [x2, y2] = r[(i + 1) % r.length]; return s + x1 * y2 - x2 * y1; }, 0) / 2;
+  const poly = polys.reduce((a, b) => (Math.abs(ringArea(b[0])) > Math.abs(ringArea(a[0])) ? b : a));
+  const ring = poly[0];
+  let cx = 0, cy = 0;
+  const A = ringArea(ring);
+  ring.forEach(([x1, y1], i) => { const [x2, y2] = ring[(i + 1) % ring.length]; const f = x1 * y2 - x2 * y1; cx += (x1 + x2) * f; cy += (y1 + y2) * f; });
+  const c = [cx / (6 * A), cy / (6 * A)];
+  if (inGeometry(c, { type: "Polygon", coordinates: poly })) return c;
+  const xs = ring.map((p) => p[0]), ys = ring.map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  let best = c, bd = Infinity;
+  for (let i = 1; i < 40; i++) for (let j = 1; j < 40; j++) {
+    const p = [x0 + ((x1 - x0) * i) / 40, y0 + ((y1 - y0) * j) / 40];
+    const d = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2;
+    if (d < bd && inGeometry(p, { type: "Polygon", coordinates: poly })) { bd = d; best = p; }
+  }
+  return best;
+}
 
 const cleanName = (n) => n.replace(/^район\s+/, "").replace(/\s+район$/, "");
 
@@ -128,7 +149,7 @@ for (const name of OBLAST_CITIES) {
   await sleep(1200);
 }
 
-console.log("3/3 Границы (Nominatim)…");
+console.log("3/3 Границы (Nominatim) — нужны, чтобы найти округ района и точку внутри него…");
 const geom = await nominatimGeometry([...okrugEls, ...districtEls].map((e) => e.id));
 
 // --- сборка справочника ---
@@ -167,7 +188,8 @@ const districts = districtEls.map((e) => {
   }
   if (!okrug) console.warn("   без округа:", e.tags.name);
   const name = cleanName(e.tags.name);
-  return { id: slug(name), name, okrug: okrug?.short ?? "?", center: [e.center.lat, e.center.lon].map((v) => +v.toFixed(5)), geom: g };
+  const [lon, lat] = g ? labelPoint(g) : center;
+  return { id: slug(name), name, okrug: okrug?.short ?? "?", center: [+lat.toFixed(5), +lon.toFixed(5)] };
 }).sort((a, b) => a.name.localeCompare(b.name, "ru"));
 
 const cities = cityEls.map((e) => ({
@@ -188,20 +210,11 @@ const areas = {
   ],
   areas: [
     ...districts.map(({ id, name, okrug, center }) => ({ id, name, group: okrug, center })),
-    ...cities.map(({ id, name, okrug, center }) => ({ id, name, group: okrug, center, point: true })),
-  ],
-};
-
-const geojson = {
-  type: "FeatureCollection",
-  features: [
-    ...districts.filter((d) => d.geom).map((d) => ({ type: "Feature", properties: { id: d.id, kind: "district" }, geometry: round(d.geom) })),
-    ...okrugs.filter((o) => o.geom).map((o) => ({ type: "Feature", properties: { id: o.short, kind: "okrug" }, geometry: round(o.geom) })),
+    ...cities.map(({ id, name, okrug, center }) => ({ id, name, group: okrug, center })),
   ],
 };
 
 await writeFile(new URL("../data/areas.json", import.meta.url), JSON.stringify(areas, null, 1));
-await writeFile(new URL("../data/areas.geojson", import.meta.url), JSON.stringify(geojson));
 const byGroup = Object.groupBy(areas.areas, (a) => a.group);
 for (const g of areas.groups) console.log(`   ${g.id.padEnd(6)} ${byGroup[g.id]?.length ?? 0}`);
-console.log("Готово: data/areas.json, data/areas.geojson");
+console.log("Готово: data/areas.json");

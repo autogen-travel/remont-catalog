@@ -104,31 +104,38 @@
   }
 
   // ---------- карта ----------
-  const points = areas.filter((a) => a.point);
-  const amap = AreaMap.init(els.mapEl, { points, onClick: (id) => toggle(id) });
-  let counts = new Map();
-  const PALETTE = ["#e9ecef", "#fed7aa", "#fb923c", "#ea580c"];
-  const level = (n) => (n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : 3);
+  // Точка на каждый район/город, где есть подходящие мастера; число на точке — сколько их.
+  // При отдалении точки группируются, на группе — число разных мастеров в этих районах.
+  const amap = AreaMap.init(els.mapEl, {
+    onClick: (id) => toggle(id),
+    clusterLabel: (pts) => {
+      const uniq = new Set(pts.flatMap((p) => p.masters));
+      return {
+        text: String(uniq.size),
+        title: `${uniq.size} ${plural(uniq.size, "мастер", "мастера", "мастеров")} · ${pts.length} ${plural(pts.length, "район", "района", "районов")}`,
+      };
+    },
+  });
 
   function updateMap() {
     if (!amap) return;
     const base = contractors.filter(passesBase);
-    counts = new Map(areas.map((a) => [a.id, base.filter((c) => c.coverSet.has(a.id)).length]));
     const leaves = selectedLeaves();
-    amap.restyle((id) => {
-      const sel = leaves.has(id);
-      return {
-        color: sel ? "#1d4ed8" : "#868e96",
-        weight: sel ? 2.5 : 0.6,
-        fillColor: PALETTE[level(counts.get(id) ?? 0)],
-        fillOpacity: sel ? 0.85 : 0.6,
-      };
-    });
+    const points = [];
+    for (const a of areas) {
+      const masters = base.filter((c) => c.coverSet.has(a.id)).map((c) => c.id);
+      const selected = leaves.has(a.id);
+      if (!masters.length && !selected) continue;
+      const n = masters.length;
+      points.push({
+        id: a.id, name: a.name, group: a.group, center: a.center, masters, selected,
+        muted: !n,
+        text: String(n),
+        title: `<b>${esc(a.name)}</b> · ${esc(a.group)}<br>${n ? `${n} ${plural(n, "мастер", "мастера", "мастеров")}` : "нет мастеров"}<br><span class="muted">${selected ? "нажмите, чтобы убрать из фильтра" : "нажмите, чтобы выбрать"}</span>`,
+      });
+    }
+    amap.setPoints(points);
   }
-  amap?.tooltip((id) => {
-    const a = areaBy[id], n = counts.get(id) ?? 0;
-    return `<b>${esc(a.name)}</b> · ${esc(a.group)}<br>${n ? `${n} ${plural(n, "мастер", "мастера", "мастеров")}` : "нет мастеров"}`;
-  });
 
   els.mapToggle.addEventListener("click", () => {
     const wrap = els.mapEl.parentElement;
@@ -229,7 +236,7 @@
     const id = els.areaPick.value;
     if (id && !state.selection.has(id)) toggle(id);
     els.areaPick.value = "";
-    if (id && amap) amap.fit([id], 60);
+    if (id && amap) amap.fit([id], 13);
   });
   els.groupChips.addEventListener("click", (e) => {
     const b = e.target.closest("[data-group]");
@@ -244,7 +251,7 @@
   els.reset.addEventListener("click", () => {
     Object.assign(state, { q: "", service: "", maxPrice: null, selection: new Set(), sort: "experience" });
     syncControls(); render();
-    amap?.map.setView([55.72, 37.62], 9.25);
+    amap?.map.setView([55.75, 37.62], 9);
   });
 
   readUrl(); syncControls(); render();

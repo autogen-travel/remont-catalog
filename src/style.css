@@ -12,6 +12,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -77,13 +78,20 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 .map-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
 .map { height: 420px; border-radius: 10px; background: #e9ecef; z-index: 0; }
 .map-sm { height: 300px; margin-top: 14px; }
-.map-wrap.collapsed .map, .map-wrap.collapsed .legend { display: none; }
+.map-wrap.collapsed .map { display: none; }
 .map-wrap.collapsed .map-head { margin-bottom: 0; }
 .map-error { padding: 20px; color: var(--muted); text-align: center; }
-.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; color: var(--muted); margin-top: 8px; }
-.lg { width: 14px; height: 14px; border-radius: 3px; display: inline-block; margin-left: 8px; border: 1px solid #ced4da; }
-.lg0 { background: #e9ecef; } .lg1 { background: #fed7aa; } .lg2 { background: #fb923c; } .lg3 { background: #ea580c; }
-.lgs { background: #fff; border: 2.5px solid var(--blue); }
+
+/* Точки на карте */
+.pin, .pin-cluster { display: grid !important; place-items: center; border-radius: 50%; font: 600 13px/1 system-ui, sans-serif; color: #fff; }
+.pin { background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.pin-dot { background: var(--accent); }
+.pin.is-muted { background: #adb5bd; }
+.pin.is-selected { background: var(--blue); box-shadow: 0 0 0 3px rgba(29,78,216,.3), 0 1px 4px rgba(0,0,0,.35); }
+.pin-cluster { background: rgba(234,88,12,.25); }
+.pin-cluster span { display: grid; place-items: center; width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 50%; background: var(--accent-dark); }
+.pin-cluster.is-selected { background: rgba(29,78,216,.25); }
+.pin-cluster.is-selected span { background: var(--blue); }
 .leaflet-tile-pane { filter: grayscale(.85) contrast(.9) brightness(1.05); }
 .leaflet-tooltip { font: 13px/1.4 system-ui, sans-serif; }
 

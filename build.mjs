@@ -13,8 +13,10 @@ const BASE_URL = (process.env.BASE_URL || config.baseUrl).replace(/\/$/, "");
 const BASE_PATH = new URL(BASE_URL).pathname.replace(/\/?$/, "/");
 
 const LEAFLET = {
-  css: `<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">`,
-  js: `<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>`,
+  css: `<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">`,
+  js: `<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>`,
 };
 
 // ---------------------------------------------------------------- helpers
@@ -61,7 +63,6 @@ function parseCSV(text) {
 
 // ---------------------------------------------------------------- data
 const { groups, areas, source: areasSource } = JSON.parse(await readFile(path("data/areas.json"), "utf8"));
-const geo = JSON.parse(await readFile(path("data/areas.geojson"), "utf8"));
 const services = parseCSV(await readFile(path("data/services.csv"), "utf8"))
   .map(({ key, name, unit }) => ({ key, name, unit }));
 const serviceByKey = Object.fromEntries(services.map((s) => [s.key, s]));
@@ -206,7 +207,7 @@ ${body}
 <footer class="footer">
   <div class="container">
     <p>Цены ориентировочные — точную стоимость мастер называет после замера.</p>
-    <p class="muted">Карта: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Границы районов: ${esc(areasSource)}.</p>
+    <p class="muted">Карта и районы: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ${esc(areasSource.replace(/^©\s*OpenStreetMap contributors\s*/, ""))}.</p>
   </div>
 </footer>
 ${LEAFLET.js}
@@ -235,8 +236,6 @@ const catalogData = {
 };
 const jsonForScript = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
 await writeFile(new URL("assets/data.js", DIST), `window.CATALOG = ${jsonForScript(catalogData)};\n`);
-for (const f of geo.features) f.properties.name = areaById[f.properties.id]?.name ?? groupById[f.properties.id]?.name;
-await writeFile(new URL("assets/geo.js", DIST), `window.AREAS_GEO = ${JSON.stringify(geo)};\n`);
 
 // --- Главная (каталог)
 const groupChips = groups.map((g) => `<button type="button" class="chip" data-group="${esc(g.id)}" title="${esc(g.name)}" aria-pressed="false">${esc(g.id)}</button>`).join("");
@@ -288,11 +287,10 @@ const indexBody = `
     <section class="results">
       <div class="map-wrap">
         <div class="map-head">
-          <span>Нажмите на район на карте, чтобы добавить его в фильтр</span>
+          <span>Цифра на точке — сколько мастеров работает в районе. Нажмите на точку, чтобы выбрать район</span>
           <button type="button" id="mapToggle" class="link">Скрыть карту</button>
         </div>
         <div id="map" class="map"></div>
-        <div class="legend"><span class="lg lg0"></span>нет мастеров <span class="lg lg1"></span>1–2 <span class="lg lg2"></span>3–5 <span class="lg lg3"></span>6+ <span class="lg lgs"></span>выбран</div>
       </div>
       <p id="count" class="count"></p>
       <div id="list" class="grid"></div>
@@ -311,7 +309,7 @@ await writeFile(new URL("index.html", DIST), page({
   canonical: BASE_URL + "/",
   root: "",
   body: indexBody,
-  scripts: `<script src="assets/data.js"></script>\n<script src="assets/geo.js"></script>\n<script src="assets/map.js"></script>\n<script src="assets/app.js"></script>`,
+  scripts: `<script src="assets/data.js"></script>\n<script src="assets/map.js"></script>\n<script src="assets/app.js"></script>`,
 }));
 
 // --- Страницы мастеров
@@ -387,9 +385,8 @@ for (const c of contractors) {
     root,
     head: `<script type="application/ld+json">${jsonForScript(jsonLd)}</script>`,
     body,
-    scripts: `<script>window.MASTER_COVER = ${jsonForScript(c.cover)}; window.MASTER_POINTS = ${jsonForScript(
-      c.cover.map((id) => areaById[id]).filter((a) => a.point).map((a) => ({ id: a.id, name: a.name, center: a.center })))};</script>
-<script src="${root}assets/geo.js"></script>
+    scripts: `<script>window.MASTER_POINTS = ${jsonForScript(
+      c.cover.map((id) => areaById[id]).map((a) => ({ id: a.id, name: a.name, group: a.group, center: a.center })))};</script>
 <script src="${root}assets/map.js"></script>
 <script src="${root}assets/master.js"></script>`,
   }));

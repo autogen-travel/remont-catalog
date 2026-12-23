@@ -1,17 +1,19 @@
-// Карта зоны работы на странице мастера.
+// Карта зоны работы на странице мастера: точки районов, где он работает.
 (() => {
   const el = document.getElementById("masterMap");
   if (!el) return;
-  const cover = new Set(window.MASTER_COVER);
-  const m = AreaMap.init(el, { points: window.MASTER_POINTS });
+  const points = window.MASTER_POINTS;
+  const plural = (n, one, few, many) => {
+    const m10 = n % 10, m100 = n % 100;
+    return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many;
+  };
+  const m = AreaMap.init(el, {
+    clusterLabel: (pts) => ({
+      text: String(pts.length),
+      title: `${pts.length} ${plural(pts.length, "район", "района", "районов")}: ${pts.slice(0, 8).map((p) => p.name).join(", ")}${pts.length > 8 ? "…" : ""}`,
+    }),
+  });
   if (!m) return;
-  m.restyle((id) => cover.has(id)
-    ? { color: "#c2410c", weight: 1, fillColor: "#f97316", fillOpacity: 0.55 }
-    : { color: "#adb5bd", weight: 0.5, fillColor: "#e9ecef", fillOpacity: 0.25 });
-  const names = Object.fromEntries([
-    ...(window.AREAS_GEO?.features ?? []).map((f) => [f.properties.id, f.properties.name]),
-    ...window.MASTER_POINTS.map((p) => [p.id, p.name]),
-  ]);
-  m.tooltip((id) => names[id] + (cover.has(id) ? " — работает" : ""));
-  m.fit([...cover]);
+  m.setPoints(points);
+  m.fit(points.map((p) => p.id), 11);
 })();
