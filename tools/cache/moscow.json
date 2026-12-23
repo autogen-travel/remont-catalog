@@ -1,0 +1,3369 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-23T11:57:35Z",
+    "timestamp_areas_base": "2026-12-23T07:38:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 162903,
+  "center": {
+    "lat": 55.8585677,
+    "lon": 37.4599769
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Северный административный округ",
+    "name:be": "Паўночная адміністрацыйная акруга",
+    "name:de": "Nördlicher Verwaltungsbezirk",
+    "name:en": "Northern Administrative Okrug",
+    "name:hr": "Sjeverni upravni okrug",
+    "name:ru": "Северный административный округ",
+    "name:uk": "Північний адміністративний округ",
+    "name:zh": "北行政区",
+    "name:zh-Hans": "北行政区",
+    "name:zh-Hant": "北行政區",
+    "official_status": "ru:внутригородской округ",
+    "ref": "САО",
+    "type": "boundary",
+    "website": "https://www.sao.mos.ru/",
+    "wikidata": "Q462016",
+    "wikipedia": "ru:Северный административный округ"
+  }
+},
+{
+  "type": "relation",
+  "id": 226149,
+  "center": {
+    "lat": 55.7136922,
+    "lon": 37.2312855
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Западный административный округ",
+    "name:be": "Заходняя адміністрацыйная акруга",
+    "name:de": "Westlicher Verwaltungsbezirk",
+    "name:en": "Western Administrative Okrug",
+    "name:hr": "Zapadni upravni okrug",
+    "name:ru": "Западный административный округ",
+    "name:uk": "Західний адміністративний округ",
+    "name:zh": "西行政区",
+    "name:zh-Hans": "西行政区",
+    "name:zh-Hant": "西行政區",
+    "official_status": "ru:внутригородской округ",
+    "ref": "ЗАО",
+    "type": "boundary",
+    "website": "https://www.zao.mos.ru/",
+    "wikidata": "Q462475",
+    "wikipedia": "ru:Западный административный округ"
+  }
+},
+{
+  "type": "relation",
+  "id": 226927,
+  "center": {
+    "lat": 55.7589950,
+    "lon": 37.1678451
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Кунцево",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Кунцево",
+    "name:ca": "Districte de Kúntsevo",
+    "name:en": "Kuntsevo District",
+    "name:ru": "район Кунцево",
+    "name:uk": "Район Кунцеве",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q155102",
+    "wikipedia": "ru:Кунцево (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 240229,
+  "center": {
+    "lat": 55.7610767,
+    "lon": 37.4150255
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Крылатское",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Крылатское",
+    "name:be": "Крылацкае",
+    "name:en": "Krylatskoye District",
+    "name:ru": "район Крылатское",
+    "name:uk": "Район Крилатське",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "omkmo:code": "42",
+    "omkte:code": "806",
+    "type": "boundary",
+    "wikidata": "Q474850",
+    "wikipedia": "ru:Крылатское (район)"
+  }
+},
+{
+  "type": "relation",
+  "id": 364001,
+  "center": {
+    "lat": 55.7780808,
+    "lon": 37.6286171
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Мещанский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Мещанский район",
+    "name:en": "Meshchansky District",
+    "name:ru": "Мещанский район",
+    "name:uk": "Міщанський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "omkmo:code": "58",
+    "omkte:code": "105",
+    "type": "boundary",
+    "wikidata": "Q2626320",
+    "wikipedia": "ru:Мещанский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 364551,
+  "center": {
+    "lat": 55.8031395,
+    "lon": 37.6778063
+  },
+  "tags": {
+    "addr:country": "RU",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Сокольники",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Сокольники",
+    "name:en": "Sokolniki District",
+    "name:ru": "район Сокольники",
+    "name:uk": "Район Сокільники",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "omkmo:code": "097",
+    "omkte:code": "0418",
+    "type": "boundary",
+    "wikidata": "Q1935566",
+    "wikipedia": "ru:Сокольники (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 380704,
+  "center": {
+    "lat": 55.5676547,
+    "lon": 37.4615367
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "Муниципальный округ Коммунарка",
+    "boundary": "administrative",
+    "name": "район Коммунарка",
+    "official_status": "ru:муниципальный округ",
+    "type": "boundary",
+    "website": "https://kommynarka.mos.ru/",
+    "wikidata": "Q130251748",
+    "wikipedia": "ru:Коммунарка (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 380705,
+  "center": {
+    "lat": 55.5472452,
+    "lon": 37.2602368
+  },
+  "tags": {
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Филимонковский район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q131918097",
+    "wikipedia": "ru:Филимонковский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 380708,
+  "center": {
+    "lat": 55.6072054,
+    "lon": 37.2307146
+  },
+  "tags": {
+    "addr:country": "RU",
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "район Внуково",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q861805",
+    "wikipedia": "ru:Внуково (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 428431,
+  "center": {
+    "lat": 55.7675481,
+    "lon": 37.4625159
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Хорошёво-Мнёвники",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Хорошёво-Мнёвники",
+    "name:en": "Khoroshyovo-Mnyovniki District",
+    "name:ru": "район Хорошёво-Мнёвники",
+    "name:uk": "Район Хорошово-Мневники",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q630277",
+    "wikipedia": "ru:Хорошёво-Мнёвники"
+  }
+},
+{
+  "type": "relation",
+  "id": 431464,
+  "center": {
+    "lat": 55.8015358,
+    "lon": 37.4749615
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Щукино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Щукино",
+    "name:en": "Shchukino District",
+    "name:ru": "район Щукино",
+    "name:uk": "Район Щукіне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q598088",
+    "wikipedia": "ru:Щукино (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 434560,
+  "center": {
+    "lat": 55.8000481,
+    "lon": 37.4074372
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Строгино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Строгино",
+    "name:be": "Страгіно",
+    "name:en": "Strogino District",
+    "name:ru": "район Строгино",
+    "name:uk": "Район Строгіне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2625675",
+    "wikipedia": "ru:Строгино (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 442733,
+  "center": {
+    "lat": 55.8448232,
+    "lon": 37.3640944
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Митино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Митино",
+    "name:en": "Mitino District",
+    "name:eo": "rajono Mitino",
+    "name:ru": "район Митино",
+    "name:uk": "Район Мітіне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2625558",
+    "wikipedia": "ru:Митино (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 442741,
+  "center": {
+    "lat": 55.8919009,
+    "lon": 37.3963609
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Куркино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Куркино",
+    "name:en": "Kurkino District",
+    "name:ru": "район Куркино",
+    "name:uk": "Район Куркіне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q669235",
+    "wikipedia": "ru:Куркино (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 444812,
+  "center": {
+    "lat": 55.6985150,
+    "lon": 37.7754652
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Кузьминки",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Кузьминки",
+    "name:en": "Kuzminki District",
+    "name:ru": "район Кузьминки",
+    "name:uk": "Район Кузьминки",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2360885",
+    "wikipedia": "ru:Кузьминки (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 444908,
+  "center": {
+    "lat": 55.7052563,
+    "lon": 37.6055039
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Донской",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Донской район",
+    "name:be": "Данскі раён",
+    "name:en": "Donskoy District",
+    "name:ru": "Донской район",
+    "name:uk": "Донський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "website": "https://donskoy.mos.ru",
+    "wikidata": "Q2216653",
+    "wikipedia": "ru:Донской район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 445273,
+  "center": {
+    "lat": 55.8656417,
+    "lon": 37.4666449
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Левобережный",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Левобережный",
+    "name:en": "Levoberezhny District",
+    "name:ru": "район Левобережный",
+    "name:uk": "Район Лівобережний",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366787",
+    "wikipedia": "ru:Левобережный (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 445274,
+  "center": {
+    "lat": 55.8689109,
+    "lon": 37.4883436
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Ховрино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Ховрино",
+    "name:en": "Khovrino District",
+    "name:eo": "Ĥovrino",
+    "name:ru": "район Ховрино",
+    "name:uk": "Район Ховрине",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2626866",
+    "wikipedia": "ru:Ховрино (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 445275,
+  "center": {
+    "lat": 55.8705869,
+    "lon": 37.5203023
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Западное Дегунино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Западное Дегунино",
+    "name:en": "Zapadnoye Degunino District",
+    "name:ru": "район Западное Дегунино",
+    "name:uk": "Район Західне Дегуніне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2626861",
+    "wikipedia": "ru:Западное Дегунино"
+  }
+},
+{
+  "type": "relation",
+  "id": 445276,
+  "center": {
+    "lat": 55.8273068,
+    "lon": 37.5582540
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Тимирязевский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Тимирязевский район",
+    "name:en": "Timiryazevsky District",
+    "name:ru": "Тимирязевский район",
+    "name:uk": "Тимірязівський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2365771",
+    "wikipedia": "ru:Тимирязевский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 445277,
+  "center": {
+    "lat": 55.8301266,
+    "lon": 37.5326880
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Коптево",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Коптево",
+    "name:en": "Koptevo District",
+    "name:ru": "район Коптево",
+    "name:uk": "Район Коптєво",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366877",
+    "wikipedia": "ru:Коптево (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 445278,
+  "center": {
+    "lat": 55.8902107,
+    "lon": 37.5241163
+  },
+  "tags": {
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Дмитровский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Дмитровский район",
+    "name:en": "Dmitrovsky District",
+    "name:ru": "Дмитровский район",
+    "name:uk": "Дмитрівський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367500",
+    "wikipedia": "ru:Дмитровский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 445279,
+  "center": {
+    "lat": 55.8641612,
+    "lon": 37.4272995
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Северное Тушино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Северное Тушино",
+    "name:be": "Паўночнае Тушына",
+    "name:en": "North Tushino District",
+    "name:ru": "район Северное Тушино",
+    "name:uk": "Район Північне Тушине",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367469",
+    "wikipedia": "ru:Северное Тушино"
+  }
+},
+{
+  "type": "relation",
+  "id": 445280,
+  "center": {
+    "lat": 55.8032088,
+    "lon": 37.5036484
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Сокол",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Сокол",
+    "name:en": "Sokol District",
+    "name:ru": "район Сокол",
+    "name:uk": "Район Сокіл",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2704327",
+    "wikipedia": "ru:Сокол (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 445281,
+  "center": {
+    "lat": 55.7998486,
+    "lon": 37.5674954
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Савёловский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Савёловский район",
+    "name:en": "Savyolovsky District",
+    "name:ru": "Савёловский район",
+    "name:uk": "Савелівський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366807",
+    "wikipedia": "ru:Савёловский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 445282,
+  "center": {
+    "lat": 55.8634080,
+    "lon": 37.6032398
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Отрадное",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Отрадное",
+    "name:en": "Otradnoye District",
+    "name:ru": "район Отрадное",
+    "name:uk": "Район Відрадне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2360436",
+    "wikipedia": "ru:Отрадное (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 445283,
+  "center": {
+    "lat": 55.9327428,
+    "lon": 37.3768893
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Молжаниновский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Молжаниновский район",
+    "name:en": "Molzhaninovsky District",
+    "name:ru": "Молжаниновский район",
+    "name:uk": "Молжанінівський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2361002",
+    "wikipedia": "ru:Молжаниновский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 445284,
+  "center": {
+    "lat": 55.9324445,
+    "lon": 37.5499710
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Северный",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Северный",
+    "name:en": "Severny District",
+    "name:ru": "район Северный",
+    "name:uk": "Район Північний",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q780455",
+    "wikipedia": "ru:Северный (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 445285,
+  "center": {
+    "lat": 55.8760981,
+    "lon": 37.5588631
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Восточное Дегунино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Восточное Дегунино",
+    "name:en": "Vostochnoye Degunino District",
+    "name:ru": "район Восточное Дегунино",
+    "name:uk": "Район Східне Дегуніне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366730",
+    "wikipedia": "ru:Восточное Дегунино"
+  }
+},
+{
+  "type": "relation",
+  "id": 445297,
+  "center": {
+    "lat": 55.8524288,
+    "lon": 37.5098231
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Головинский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Головинский район",
+    "name:en": "Golovinsky District",
+    "name:ru": "Головинский район",
+    "name:uk": "Головинський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1017756",
+    "wikipedia": "ru:Головинский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 445298,
+  "center": {
+    "lat": 55.7834230,
+    "lon": 37.5647533
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Беговой",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Беговой",
+    "name:en": "Begovoy District",
+    "name:ru": "район Беговой",
+    "name:uk": "Район Біговий",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2626875",
+    "wikipedia": "ru:Беговой (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 445299,
+  "center": {
+    "lat": 55.7817913,
+    "lon": 37.5294253
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Хорошёвский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Хорошёвский район",
+    "name:en": "Khoroshyovsky District",
+    "name:ru": "Хорошёвский район",
+    "name:uk": "Хорошівський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366712",
+    "wikipedia": "ru:Хорошёвский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 446078,
+  "center": {
+    "lat": 55.8280428,
+    "lon": 37.4966466
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Войковский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Войковский район",
+    "name:en": "Voykovsky District",
+    "name:ru": "Войковский район",
+    "name:uk": "Войківський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367430",
+    "wikipedia": "ru:Войковский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 446079,
+  "center": {
+    "lat": 55.8005455,
+    "lon": 37.5427527
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Аэропорт",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Аэропорт",
+    "name:ca": "Districte de l'Aeroport",
+    "name:en": "Aeroport District",
+    "name:ru": "район Аэропорт",
+    "name:uk": "Район Аеропорт",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367414",
+    "wikipedia": "ru:Аэропорт (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 446080,
+  "center": {
+    "lat": 55.8423729,
+    "lon": 37.4310859
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Южное Тушино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Южное Тушино",
+    "name:be": "Паўднёвае Тушына",
+    "name:en": "Yuzhnoye Tushino District",
+    "name:ru": "район Южное Тушино",
+    "name:uk": "Район Південне Тушине",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366829",
+    "wikipedia": "ru:Южное Тушино"
+  }
+},
+{
+  "type": "relation",
+  "id": 446081,
+  "center": {
+    "lat": 55.8246370,
+    "lon": 37.4439023
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Покровское-Стрешнево",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Покровское-Стрешнево",
+    "name:en": "Pokrovskoye-Streshnevo District",
+    "name:ru": "район Покровское-Стрешнево",
+    "name:uk": "Район Покровське-Стрешневе",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367649",
+    "wikipedia": "ru:Покровское-Стрешнево (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 446082,
+  "center": {
+    "lat": 55.8637784,
+    "lon": 37.5516980
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Бескудниковский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Бескудниковский район",
+    "name:en": "Beskudnikovsky District",
+    "name:ru": "Бескудниковский район",
+    "name:uk": "Бескудніковський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q425824",
+    "wikipedia": "ru:Бескудниковский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 446083,
+  "center": {
+    "lat": 55.8784178,
+    "lon": 37.5874729
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Алтуфьевский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "image": "http://commons.wikimedia.org/wiki/Category:Altufievsky",
+    "name": "Алтуфьевский район",
+    "name:en": "Altufyevsky District",
+    "name:ru": "Алтуфьевский район",
+    "name:uk": "Алтуфійський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366768",
+    "wikipedia": "ru:Алтуфьевский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 446084,
+  "center": {
+    "lat": 55.9003034,
+    "lon": 37.5639055
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Лианозово",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "image": "http://commons.wikimedia.org/wiki/Category:Lianozovo",
+    "name": "район Лианозово",
+    "name:en": "Lianozovo District",
+    "name:ru": "район Лианозово",
+    "name:uk": "Район Ліанозове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367455",
+    "wikipedia": "ru:Лианозово (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 446085,
+  "center": {
+    "lat": 55.8963660,
+    "lon": 37.6153718
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Бибирево",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "image": "http://commons.wikimedia.org/wiki/Category:Bibirevo",
+    "name": "район Бибирево",
+    "name:en": "Bibirevo District",
+    "name:ru": "район Бибирево",
+    "name:uk": "Район Бібірево",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367665",
+    "wikipedia": "ru:Бибирево (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 446086,
+  "center": {
+    "lat": 55.8872227,
+    "lon": 37.6524533
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Северное Медведково",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Северное Медведково",
+    "name:en": "Severnoye Medvedkovo District",
+    "name:ru": "район Северное Медведково",
+    "name:uk": "Район Північне Медведкове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367583",
+    "wikipedia": "ru:Северное Медведково"
+  }
+},
+{
+  "type": "relation",
+  "id": 446087,
+  "center": {
+    "lat": 55.8735458,
+    "lon": 37.6364499
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Южное Медведково",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Южное Медведково",
+    "name:en": "Yuzhnoye Medvedkovo District",
+    "name:ru": "район Южное Медведково",
+    "name:uk": "Район Південне Медведкове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366143",
+    "wikipedia": "ru:Южное Медведково"
+  }
+},
+{
+  "type": "relation",
+  "id": 446092,
+  "center": {
+    "lat": 55.8267232,
+    "lon": 37.4269936
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "5",
+    "boundary": "administrative",
+    "contact:website": "http://www.szao.mos.ru/",
+    "name": "Северо-Западный административный округ",
+    "name:be": "Паўночна-заходняя адміністрацыйная акруга",
+    "name:ca": "Districte administratiu del Nord-oest",
+    "name:de": "Nordwestlicher Verwaltungsbezirk",
+    "name:en": "North-Western Administrative Okrug",
+    "name:hr": "Sjeverozapadni upravni okrug",
+    "name:ru": "Северо-Западный административный округ",
+    "name:uk": "Північно-Західний адміністративний округ",
+    "name:zh": "西北行政区",
+    "name:zh-Hans": "西北行政区",
+    "name:zh-Hant": "西北行政區",
+    "official_status": "ru:внутригородской округ",
+    "ref": "СЗАО",
+    "type": "boundary",
+    "wikidata": "Q462490",
+    "wikipedia": "ru:Северо-Западный административный округ"
+  }
+},
+{
+  "type": "relation",
+  "id": 446111,
+  "center": {
+    "lat": 55.7265061,
+    "lon": 37.4682611
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Фили-Давыдково",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Фили-Давыдково",
+    "name:en": "Fili-Davydkovo District",
+    "name:ru": "район Фили-Давыдково",
+    "name:uk": "Район Філі-Давидково",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963181",
+    "wikipedia": "ru:Фили-Давыдково"
+  }
+},
+{
+  "type": "relation",
+  "id": 446112,
+  "center": {
+    "lat": 55.7506043,
+    "lon": 37.4745038
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Филёвский Парк",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Филёвский Парк",
+    "name:de": "Rajon Filjowski Park",
+    "name:en": "Filyovsky Park District",
+    "name:ru": "район Филёвский Парк",
+    "name:uk": "Район Філівський Парк",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q998027",
+    "wikipedia": "ru:Филёвский Парк (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 446114,
+  "center": {
+    "lat": 55.7382256,
+    "lon": 37.5318932
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Дорогомилово",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Дорогомилово",
+    "name:en": "Dorogomilovo District",
+    "name:ru": "район Дорогомилово",
+    "name:uk": "Район Дорогомилове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2358875",
+    "wikipedia": "ru:Дорогомилово (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 446115,
+  "center": {
+    "lat": 55.7075270,
+    "lon": 37.5127753
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Раменки",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Раменки",
+    "name:en": "Ramenki District",
+    "name:ru": "район Раменки",
+    "name:uk": "Район Раменки",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2359096",
+    "wikipedia": "ru:Раменки (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 446116,
+  "center": {
+    "lat": 55.6534782,
+    "lon": 37.4123507
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Солнцево",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Солнцево",
+    "name:en": "Solntsevo District",
+    "name:ru": "район Солнцево",
+    "name:uk": "Район Солнцеве",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q486720",
+    "wikipedia": "ru:Солнцево (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 446117,
+  "center": {
+    "lat": 55.6419103,
+    "lon": 37.3741550
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Ново-Переделкино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Ново-Переделкино",
+    "name:en": "Novo-Peredelkino District",
+    "name:ru": "район Ново-Переделкино",
+    "name:uk": "Ново-Переделкіне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2364381",
+    "wikipedia": "ru:Ново-Переделкино"
+  }
+},
+{
+  "type": "relation",
+  "id": 446271,
+  "center": {
+    "lat": 55.8621231,
+    "lon": 37.6991153
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Ярославский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Ярославский район",
+    "name:en": "Yaroslavsky District",
+    "name:ru": "Ярославский район",
+    "name:uk": "Ярославський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367611",
+    "wikipedia": "ru:Ярославский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 446272,
+  "center": {
+    "lat": 55.8350693,
+    "lon": 37.6517951
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Ростокино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Ростокино",
+    "name:en": "Rostokino District",
+    "name:ru": "район Ростокино",
+    "name:uk": "Район Ростокине",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366666",
+    "wikipedia": "ru:Ростокино (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 455184,
+  "center": {
+    "lat": 55.7070299,
+    "lon": 37.7365718
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Текстильщики",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Текстильщики",
+    "name:en": "Tekstilshchiki District",
+    "name:ru": "район Текстильщики",
+    "name:uk": "Район Текстильники",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963126",
+    "wikipedia": "ru:Текстильщики (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 455203,
+  "center": {
+    "lat": 55.6742047,
+    "lon": 37.7773776
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Люблино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Люблино",
+    "name:en": "Lyublino District",
+    "name:ru": "район Люблино",
+    "name:uk": "Район Любліне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963431",
+    "wikipedia": "ru:Люблино (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 455208,
+  "center": {
+    "lat": 55.6407289,
+    "lon": 37.8124186
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Капотня",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Капотня",
+    "name:en": "Kapotnya District",
+    "name:ru": "район Капотня",
+    "name:uk": "Район Капотня",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963403",
+    "wikipedia": "ru:Капотня (район)"
+  }
+},
+{
+  "type": "relation",
+  "id": 455222,
+  "center": {
+    "lat": 55.6541591,
+    "lon": 37.7404347
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Марьино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Марьино",
+    "name:en": "Maryino District",
+    "name:ru": "район Марьино",
+    "name:uk": "Район Мар'їно",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1958176",
+    "wikipedia": "ru:Марьино (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 455451,
+  "center": {
+    "lat": 55.6836825,
+    "lon": 37.7032139
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Печатники",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Печатники",
+    "name:en": "Pechatniki District",
+    "name:ru": "район Печатники",
+    "name:uk": "Район Друкарі",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367394",
+    "wikipedia": "ru:Печатники (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 455460,
+  "center": {
+    "lat": 55.6754725,
+    "lon": 37.6829338
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Нагатинский Затон",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Нагатинский Затон",
+    "name:be": "Нагацінскі Затон",
+    "name:en": "Nagatinsky Zaton District",
+    "name:ru": "район Нагатинский Затон",
+    "name:uk": "Район Нагатинський Затон",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963453",
+    "wikipedia": "ru:Нагатинский Затон (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 455528,
+  "center": {
+    "lat": 55.6431476,
+    "lon": 37.6758576
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Москворечье-Сабурово",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Москворечье-Сабурово",
+    "name:be": "Маскварэчча-Сабурава",
+    "name:en": "Moskvorechye-Saburovo District",
+    "name:ru": "район Москворечье-Сабурово",
+    "name:uk": "Район Москворіччя-Сабурове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963190",
+    "wikipedia": "ru:Москворечье-Сабурово"
+  }
+},
+{
+  "type": "relation",
+  "id": 455539,
+  "center": {
+    "lat": 55.6211949,
+    "lon": 37.7008275
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Орехово-Борисово Северное",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Орехово-Борисово Северное",
+    "name:be": "Арэхава-Барысава Паўночнае",
+    "name:en": "Orekhovo-Borisovo Severnoye District",
+    "name:ru": "район Орехово-Борисово Северное",
+    "name:uk": "Район Оріхово-Борисове Північне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1962775",
+    "wikipedia": "ru:Орехово-Борисово Северное"
+  }
+},
+{
+  "type": "relation",
+  "id": 456807,
+  "center": {
+    "lat": 55.6039726,
+    "lon": 37.7382447
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Орехово-Борисово Южное",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Орехово-Борисово Южное",
+    "name:en": "Orekhovo-Borisovo Yuzhnoye District",
+    "name:ru": "район Орехово-Борисово Южное",
+    "name:uk": "Оріхово-Борисове Південне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2058744",
+    "wikipedia": "ru:Орехово-Борисово Южное"
+  }
+},
+{
+  "type": "relation",
+  "id": 531264,
+  "center": {
+    "lat": 55.6212469,
+    "lon": 37.7512258
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Зябликово",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Зябликово",
+    "name:be": "Зяблікава",
+    "name:en": "Zyablikovo District",
+    "name:ru": "район Зябликово",
+    "name:uk": "Район Зябликове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963114",
+    "wikipedia": "ru:Зябликово (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 531287,
+  "center": {
+    "lat": 55.6326970,
+    "lon": 37.7603408
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Братеево",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Братеево",
+    "name:be": "Брацеева",
+    "name:en": "Brateyevo District",
+    "name:ru": "район Братеево",
+    "name:uk": "Район Братєєво",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963015",
+    "wikipedia": "ru:Братеево (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 535655,
+  "center": {
+    "lat": 55.6711937,
+    "lon": 37.6435510
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Нагатино-Садовники",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Нагатино-Садовники",
+    "name:be": "Нагаціна-Садоўнікі",
+    "name:en": "Nagatino-Sadovniki District",
+    "name:ru": "район Нагатино-Садовники",
+    "name:uk": "Район Нагатине-Садівники",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963039",
+    "wikipedia": "ru:Нагатино-Садовники"
+  }
+},
+{
+  "type": "relation",
+  "id": 535662,
+  "center": {
+    "lat": 55.6656371,
+    "lon": 37.6153353
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Нагорный",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Нагорный район",
+    "name:be": "Нагорны",
+    "name:en": "Nagorny District",
+    "name:ru": "Нагорный район",
+    "name:uk": "Нагірний район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963134",
+    "wikipedia": "ru:Нагорный район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 535680,
+  "center": {
+    "lat": 55.6329979,
+    "lon": 37.6040666
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Чертаново Северное",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Чертаново Северное",
+    "name:be": "Чартанава Паўночнае",
+    "name:en": "Chertanovo Severnoye District",
+    "name:uk": "Район Чертанове Північне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "population": "110641",
+    "type": "boundary",
+    "wikidata": "Q1962799",
+    "wikipedia": "ru:Чертаново Северное"
+  }
+},
+{
+  "type": "relation",
+  "id": 548619,
+  "center": {
+    "lat": 55.6983320,
+    "lon": 37.8259909
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Выхино-Жулебино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Выхино-Жулебино",
+    "name:be": "раён Выхіна-Жулебіна",
+    "name:en": "Vykhino-Zhulebino District",
+    "name:ru": "район Выхино-Жулебино",
+    "name:uk": "Район Вихіно-Жулебіне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q533860",
+    "wikipedia": "ru:Выхино-Жулебино"
+  }
+},
+{
+  "type": "relation",
+  "id": 574667,
+  "center": {
+    "lat": 55.7294245,
+    "lon": 37.8051014
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Вешняки",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Вешняки",
+    "name:be": "раён Вешнякі",
+    "name:en": "Veshnyaki District",
+    "name:ru": "район Вешняки",
+    "name:uk": "Район Вешняки",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1019199",
+    "wikipedia": "ru:Вешняки (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 950639,
+  "center": {
+    "lat": 55.5968121,
+    "lon": 37.6826125
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Бирюлёво Восточное",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Бирюлёво Восточное",
+    "name:be": "Бірулева Усходняе",
+    "name:en": "Biryulyovo Vostochnoye District",
+    "name:ru": "район Бирюлёво Восточное",
+    "name:uk": "Район Бірюльово Східне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963176",
+    "wikipedia": "ru:Бирюлёво Восточное"
+  }
+},
+{
+  "type": "relation",
+  "id": 950641,
+  "center": {
+    "lat": 55.6256788,
+    "lon": 37.6560107
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Царицыно",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Царицыно",
+    "name:be": "Царыцана",
+    "name:en": "Tsaritsyno District",
+    "name:ru": "район Царицыно",
+    "name:uk": "Район Царицине",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q508433",
+    "wikipedia": "ru:Царицыно (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 950658,
+  "center": {
+    "lat": 55.5910661,
+    "lon": 37.6387021
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Бирюлёво Западное",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Бирюлёво Западное",
+    "name:be": "Бірулева Заходняе",
+    "name:en": "Biryulyovo Zapadnoye District",
+    "name:it": "Birjulëvo Zapadnoe",
+    "name:pt": "Biryulyovo Zapadnoye (distrito)",
+    "name:ru": "район Бирюлёво Западное",
+    "name:uk": "Район Бірюльово Західне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963002",
+    "wikipedia": "ru:Бирюлёво Западное"
+  }
+},
+{
+  "type": "relation",
+  "id": 950664,
+  "center": {
+    "lat": 55.5882227,
+    "lon": 37.6030788
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Чертаново Южное",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Чертаново Южное",
+    "name:be": "Чартанава Паўднёвае",
+    "name:en": "Chertanovo Yuzhnoye District",
+    "name:ru": "район Чертаново Южное",
+    "name:uk": "Район Чертанове Південне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963154",
+    "wikipedia": "ru:Чертаново Южное"
+  }
+},
+{
+  "type": "relation",
+  "id": 951305,
+  "center": {
+    "lat": 55.6143657,
+    "lon": 37.6052598
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Чертаново Центральное",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Чертаново Центральное",
+    "name:be": "Чартанава Цэнтральнае",
+    "name:de": "Rajon Tschertanowo Zentral",
+    "name:en": "Chertanovo Tsentralnoye District",
+    "name:it": "Čertanovo Central'noe",
+    "name:pt": "Chertanovo Tsentralnoye (distrito)",
+    "name:uk": "Район Чертанове Центральне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1962823",
+    "wikipedia": "ru:Чертаново Центральное"
+  }
+},
+{
+  "type": "relation",
+  "id": 951334,
+  "center": {
+    "lat": 55.6156350,
+    "lon": 37.5371042
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Ясенево",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Ясенево",
+    "name:be": "Ясенева",
+    "name:de": "Rajon Jassenewo",
+    "name:en": "Yasenevo District",
+    "name:ru": "район Ясенево",
+    "name:uk": "Район Ясенів",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2360561",
+    "wikipedia": "ru:Ясенево (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 951336,
+  "center": {
+    "lat": 55.6288668,
+    "lon": 37.4881042
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Тёплый Стан",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Тёплый Стан",
+    "name:en": "Tyoply Stan District",
+    "name:ru": "район Тёплый Стан",
+    "name:uk": "Район Теплий стан",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963160",
+    "wikipedia": "ru:Тёплый Стан (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 952191,
+  "center": {
+    "lat": 55.6404706,
+    "lon": 37.5312556
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Коньково",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Коньково",
+    "name:en": "Konkovo District",
+    "name:ru": "район Коньково",
+    "name:uk": "Район Конькове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q122788",
+    "wikipedia": "ru:Коньково (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1250526,
+  "center": {
+    "lat": 55.8113202,
+    "lon": 37.6528470
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Алексеевский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Алексеевский район",
+    "name:en": "Alexeyevsky District",
+    "name:ru": "Алексеевский район",
+    "name:uk": "Олексіївський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367598",
+    "wikipedia": "ru:Алексеевский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1250618,
+  "center": {
+    "lat": 55.8530739,
+    "lon": 37.6484750
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Свиблово",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Свиблово",
+    "name:en": "Sviblovo District",
+    "name:ru": "район Свиблово",
+    "name:uk": "Район Свіблове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2365359",
+    "wikipedia": "ru:Свиблово (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1250619,
+  "center": {
+    "lat": 55.8280968,
+    "lon": 37.6150165
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Останкинский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Останкинский район",
+    "name:en": "Ostankinsky District",
+    "name:ru": "Останкинский район",
+    "name:uk": "Останкінський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2704188",
+    "wikipedia": "ru:Останкинский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 1250724,
+  "center": {
+    "lat": 55.8330658,
+    "lon": 37.5886811
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Марфино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Марфино",
+    "name:en": "Marfino District",
+    "name:ru": "район Марфино",
+    "name:uk": "Район Марфіно",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367627",
+    "wikipedia": "ru:Марфино (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1252407,
+  "center": {
+    "lat": 55.7966288,
+    "lon": 37.6119307
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Марьина Роща",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Марьина Роща",
+    "name:en": "Maryina Roshcha District",
+    "name:ru": "район Марьина Роща",
+    "name:uk": "Район Мар'їна Гай",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2622887",
+    "wikipedia": "ru:Марьина роща (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1252424,
+  "center": {
+    "lat": 55.8136335,
+    "lon": 37.5935774
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Бутырский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Бутырский район",
+    "name:en": "Butyrsky District",
+    "name:ru": "Бутырский район",
+    "name:uk": "Бутирський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2362908",
+    "wikipedia": "ru:Бутырский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 1252448,
+  "center": {
+    "lat": 55.8783710,
+    "lon": 37.6974091
+  },
+  "tags": {
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Лосиноостровский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Лосиноостровский район",
+    "name:en": "Losinoostrovsky District",
+    "name:ru": "Лосиноостровский район",
+    "name:uk": "Лосиноостровський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367516",
+    "wikipedia": "ru:Лосиноостровский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 1252465,
+  "center": {
+    "lat": 55.8671398,
+    "lon": 37.6626067
+  },
+  "tags": {
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Бабушкинский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Бабушкинский район",
+    "name:en": "Babushkinsky District",
+    "name:ru": "Бабушкинский район",
+    "name:uk": "Бабушкінський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367552",
+    "wikipedia": "ru:Бабушкинский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1252558,
+  "center": {
+    "lat": 55.8701612,
+    "lon": 37.6270093
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Северо-Восточный административный округ",
+    "name:be": "Паўночна-усходняя адміністрацыйная акруга",
+    "name:de": "Nordöstlicher Verwaltungsbezirk",
+    "name:en": "North-Eastern Administrative Okrug",
+    "name:hr": "Sjeveroistočni upravni okrug",
+    "name:ru": "Северо-Восточный административный округ",
+    "name:uk": "Північно-Східний адміністративний округ",
+    "name:zh": "东北行政区",
+    "name:zh-Hans": "东北行政区",
+    "name:zh-Hant": "東北行政區",
+    "official_status": "ru:внутригородской округ",
+    "ref": "СВАО",
+    "type": "boundary",
+    "website": "https://www.svao.mos.ru/",
+    "wikidata": "Q462247",
+    "wikipedia": "ru:Северо-Восточный административный округ"
+  }
+},
+{
+  "type": "relation",
+  "id": 1255563,
+  "center": {
+    "lat": 55.7207641,
+    "lon": 37.7673881
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Рязанский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Рязанский район",
+    "name:en": "Ryazansky District",
+    "name:ru": "Рязанский район",
+    "name:uk": "Рязанський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963165",
+    "wikipedia": "ru:Рязанский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1255576,
+  "center": {
+    "lat": 55.7139289,
+    "lon": 37.8908371
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Косино-Ухтомский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Косино-Ухтомский",
+    "name:be": "раён Касіно-Ухтомскі",
+    "name:en": "Kosino-Ukhtomsky District",
+    "name:ru": "район Косино-Ухтомский",
+    "name:uk": "Район Косино-Ухтомський",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367534",
+    "wikipedia": "ru:Косино-Ухтомский"
+  }
+},
+{
+  "type": "relation",
+  "id": 1255577,
+  "center": {
+    "lat": 55.6972637,
+    "lon": 37.9367776
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Некрасовка",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Некрасовка",
+    "name:en": "Nekrasovka District",
+    "name:ru": "район Некрасовка",
+    "name:uk": "Район Некрасівка",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2364279",
+    "wikipedia": "ru:Некрасовка (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1255602,
+  "center": {
+    "lat": 55.7399132,
+    "lon": 37.8656845
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Новокосино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Новокосино",
+    "name:en": "Novokosino District",
+    "name:eo": "rajono Novokosino",
+    "name:ru": "район Новокосино",
+    "name:uk": "Район Новокосине",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366748",
+    "wikipedia": "ru:Новокосино (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1255680,
+  "center": {
+    "lat": 55.8085549,
+    "lon": 37.7973049
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Северное Измайлово",
+    "boundary": "administrative",
+    "contact:website": "https://sevizm.mos.ru/",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Северное Измайлово",
+    "name:be": "раён Паўночнае Ізмайлава",
+    "name:en": "Severnoye Izmaylovo District",
+    "name:ru": "район Северное Измайлово",
+    "name:uk": "Район Північне Ізмайлове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366853",
+    "wikipedia": "ru:Северное Измайлово"
+  }
+},
+{
+  "type": "relation",
+  "id": 1255704,
+  "center": {
+    "lat": 55.7956702,
+    "lon": 37.8207400
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Восточное Измайлово",
+    "boundary": "administrative",
+    "contact:website": "https://v-izm.mos.ru/",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Восточное Измайлово",
+    "name:be": "раён Усходняе Ізмайлава",
+    "name:en": "Vostochnoye Izmaylovo District",
+    "name:ru": "район Восточное Измайлово",
+    "name:uk": "Район Східне Ізмайлове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q944276",
+    "wikipedia": "ru:Восточное Измайлово"
+  }
+},
+{
+  "type": "relation",
+  "id": 1255775,
+  "center": {
+    "lat": 55.9069554,
+    "lon": 37.8446854
+  },
+  "tags": {
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Восточный",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Восточный",
+    "name:be": "раён Усходні",
+    "name:en": "Vostochny District",
+    "name:ru": "район Восточный",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2626858",
+    "wikipedia": "ru:Восточный (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1255942,
+  "center": {
+    "lat": 55.7347530,
+    "lon": 37.6346438
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Замоскворечье",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Замоскворечье",
+    "name:de": "Rajon Samoskworetschje",
+    "name:en": "Zamoskvorechye District",
+    "name:ru": "район Замоскворечье",
+    "name:uk": "Район Замоскворіччя",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q862107",
+    "wikipedia": "ru:Замоскворечье (административный район)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1255987,
+  "center": {
+    "lat": 55.7303382,
+    "lon": 37.5766390
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Хамовники",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Хамовники",
+    "name:ca": "Districte de Khamóvniki",
+    "name:de": "Bezirk Chamowniki",
+    "name:en": "Khamovniki District",
+    "name:ru": "район Хамовники",
+    "name:uk": "Район Хамовники",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q862100",
+    "wikipedia": "ru:Хамовники (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1257218,
+  "center": {
+    "lat": 55.7764202,
+    "lon": 37.6583092
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Красносельский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Красносельский район",
+    "name:en": "Krasnoselsky District",
+    "name:ru": "Красносельский район",
+    "name:uk": "Красносільський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2626343",
+    "wikipedia": "ru:Красносельский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1257403,
+  "center": {
+    "lat": 55.5385458,
+    "lon": 37.5297463
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Южное Бутово",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Южное Бутово",
+    "name:en": "Yuzhnoye Butovo District",
+    "name:it": "Južnoe Butovo",
+    "name:pt": "Yuzhnoye Butovo",
+    "name:ru": "район Южное Бутово",
+    "name:uk": "Район Південне Бутове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963119",
+    "wikipedia": "ru:Южное Бутово"
+  }
+},
+{
+  "type": "relation",
+  "id": 1257455,
+  "center": {
+    "lat": 55.5680515,
+    "lon": 37.5702115
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Северное Бутово",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Северное Бутово",
+    "name:en": "Severnoye Butovo District",
+    "name:ru": "район Северное Бутово",
+    "name:uk": "Район Північне Бутове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963171",
+    "wikipedia": "ru:Северное Бутово"
+  }
+},
+{
+  "type": "relation",
+  "id": 1257472,
+  "center": {
+    "lat": 55.7031152,
+    "lon": 37.3905948
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Можайский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Можайский район",
+    "name:en": "Mozhaysky District",
+    "name:ru": "Можайский район",
+    "name:uk": "Можайський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963027",
+    "wikipedia": "ru:Можайский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1257484,
+  "center": {
+    "lat": 55.7509313,
+    "lon": 37.5921517
+  },
+  "tags": {
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Арбат",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Арбат",
+    "name:de": "Bezirk Arbat",
+    "name:en": "Arbat District",
+    "name:ru": "район Арбат",
+    "name:uk": "Район Арбат",
+    "name:zh": "阿尔巴特区",
+    "name:zh-Hans": "阿尔巴特区",
+    "name:zh-Hant": "阿爾巴特區",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q626920",
+    "wikipedia": "ru:Арбат (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1257786,
+  "center": {
+    "lat": 55.7697013,
+    "lon": 37.6050719
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Тверской",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Тверской район",
+    "name:en": "Tverskoy District",
+    "name:ru": "Тверской район",
+    "name:uk": "Тверський район",
+    "name:zh": "特维尔区",
+    "name:zh-Hans": "特维尔区",
+    "name:zh-Hant": "特維爾區",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2710104",
+    "wikipedia": "ru:Тверской район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1275551,
+  "center": {
+    "lat": 55.7599586,
+    "lon": 37.5618451
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Пресненский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Пресненский район",
+    "name:de": "Bezirk Presnensky",
+    "name:en": "Presnensky District",
+    "name:ru": "Пресненский район",
+    "name:uk": "Пресненський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2320761",
+    "wikipedia": "ru:Пресненский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 1275608,
+  "center": {
+    "lat": 55.7402970,
+    "lon": 37.6659549
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Таганский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Таганский район",
+    "name:en": "Tagansky District",
+    "name:ru": "Таганский район",
+    "name:uk": "Таганський район",
+    "name:vi": "Taganskiy",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q942798",
+    "wikipedia": "ru:Таганский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 1275627,
+  "center": {
+    "lat": 55.7300385,
+    "lon": 37.6019964
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Якиманка",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Якиманка",
+    "name:de": "Rajon Jakimanka",
+    "name:en": "Yakimanka District",
+    "name:ru": "район Якиманка",
+    "name:uk": "Район Якиманка",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2704875",
+    "wikipedia": "ru:Якиманка (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1278046,
+  "center": {
+    "lat": 55.7328421,
+    "lon": 37.7239622
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Нижегородский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Нижегородский район",
+    "name:en": "Nizhegorodsky District",
+    "name:ru": "Нижегородский район",
+    "name:uk": "Нижегородський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2008435",
+    "wikipedia": "ru:Нижегородский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1278064,
+  "center": {
+    "lat": 55.7543328,
+    "lon": 37.7035554
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Лефортово",
+    "boundary": "administrative",
+    "contact:website": "https://lefortovo.mos.ru",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Лефортово",
+    "name:de": "Rajon Lefortowo",
+    "name:en": "Lefortovo District",
+    "name:ru": "район Лефортово",
+    "name:uk": "Район Лефортове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1382617",
+    "wikipedia": "ru:Лефортово (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1278096,
+  "center": {
+    "lat": 55.7145288,
+    "lon": 37.6804784
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Южнопортовый",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Южнопортовый район",
+    "name:en": "Yuzhnoportovy District",
+    "name:ru": "Южнопортовый район",
+    "name:uk": "Південнопортовий район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963417",
+    "wikipedia": "ru:Южнопортовый район"
+  }
+},
+{
+  "type": "relation",
+  "id": 1278703,
+  "center": {
+    "lat": 55.6991312,
+    "lon": 37.8140590
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Юго-Восточный административный округ",
+    "name:be": "Паўднёва-усходняя адміністрацыйная акруга",
+    "name:de": "Südöstlicher Verwaltungsbezirk",
+    "name:en": "South-Eastern Administrative Okrug",
+    "name:hr": "Jugoistočni upravni okurg",
+    "name:ru": "Юго-Восточный административный округ",
+    "name:uk": "Південно-Східний адміністративний округ",
+    "name:zh": "东南行政区",
+    "name:zh-Hans": "东南行政区",
+    "name:zh-Hant": "東南行政區",
+    "official_status": "ru:внутригородской округ",
+    "ref": "ЮВАО",
+    "type": "boundary",
+    "website": "https://www.uvao.mos.ru/",
+    "wikidata": "Q121979",
+    "wikipedia": "ru:Юго-Восточный административный округ"
+  }
+},
+{
+  "type": "relation",
+  "id": 1281209,
+  "center": {
+    "lat": 55.7068682,
+    "lon": 37.6369726
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Даниловский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Даниловский район",
+    "name:be": "Данілаўскі раён",
+    "name:en": "Danilovsky District",
+    "name:ru": "Даниловский район",
+    "name:uk": "Даниловський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "website": "https://dan.uao.mos.ru/",
+    "wikidata": "Q1963381",
+    "wikipedia": "ru:Даниловский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1281220,
+  "center": {
+    "lat": 55.6895366,
+    "lon": 37.5768810
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Академический",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Академический район",
+    "name:en": "Akademichesky District",
+    "name:ru": "Академический район",
+    "name:uk": "Академічний район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366010",
+    "wikipedia": "ru:Академический район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1281263,
+  "center": {
+    "lat": 55.6657965,
+    "lon": 37.5623468
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Черёмушки",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Черёмушки",
+    "name:en": "Cheryomushki District",
+    "name:ru": "район Черёмушки",
+    "name:uk": "Район Черемушки",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1112926",
+    "wikipedia": "ru:Черёмушки (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1281648,
+  "center": {
+    "lat": 55.6975086,
+    "lon": 37.5594031
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Гагаринский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Гагаринский район",
+    "name:en": "Gagarinsky District",
+    "name:ru": "Гагаринский район",
+    "name:uk": "Гагарінський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1962788",
+    "wikipedia": "ru:Гагаринский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1281702,
+  "center": {
+    "lat": 55.6790740,
+    "lon": 37.5336124
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Ломоносовский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Ломоносовский район",
+    "name:en": "Lomonosovsky District",
+    "name:ru": "Ломоносовский район",
+    "name:uk": "Ломоносівський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2059063",
+    "wikipedia": "ru:Ломоносовский район (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1282181,
+  "center": {
+    "lat": 55.6479188,
+    "lon": 37.6816796
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Южный административный округ",
+    "name:be": "Паўднёвая адміністрацыйная акруга",
+    "name:de": "Südlicher Verwaltungsbezirk",
+    "name:en": "Southern Administrative Okrug",
+    "name:hr": "Južni upravni okrug",
+    "name:ru": "Южный административный округ",
+    "name:uk": "Південний адміністративний округ",
+    "name:zh": "南行政区",
+    "name:zh-Hans": "南行政区",
+    "name:zh-Hant": "南行政區",
+    "official_status": "ru:внутригородской округ",
+    "ref": "ЮАО",
+    "type": "boundary",
+    "website": "https://www.uao.mos.ru/",
+    "wikidata": "Q462377",
+    "wikipedia": "ru:Южный административный округ"
+  }
+},
+{
+  "type": "relation",
+  "id": 1292211,
+  "center": {
+    "lat": 55.6778173,
+    "lon": 37.5964536
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Котловка",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Котловка",
+    "name:en": "Kotlovka District",
+    "name:ru": "район Котловка",
+    "name:uk": "Район Котлівка",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963145",
+    "wikipedia": "ru:Котловка (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1292286,
+  "center": {
+    "lat": 55.6538027,
+    "lon": 37.5887848
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Зюзино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Зюзино",
+    "name:en": "Zyuzino District",
+    "name:ru": "район Зюзино",
+    "name:uk": "Район Зюзіне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2008454",
+    "wikipedia": "ru:Зюзино (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1292499,
+  "center": {
+    "lat": 55.6579466,
+    "lon": 37.5187968
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Обручевский",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "Обручевский район",
+    "name:en": "Obruchevsky District",
+    "name:ru": "Обручевский район",
+    "name:uk": "Обручівський район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1962988",
+    "wikipedia": "ru:Обручевский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 1292679,
+  "center": {
+    "lat": 55.6751967,
+    "lon": 37.4988623
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Проспект Вернадского",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Проспект Вернадского",
+    "name:en": "Prospekt Vernadskogo District",
+    "name:ru": "район Проспект Вернадского",
+    "name:uk": "Район Проспект Вернадського",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1962831",
+    "wikipedia": "ru:Проспект Вернадского (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1292731,
+  "center": {
+    "lat": 55.6613811,
+    "lon": 37.4694877
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Тропарёво-Никулино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Тропарёво-Никулино",
+    "name:de": "Troparjowo-Nikulino",
+    "name:en": "Troparyovo-Nikulino",
+    "name:ru": "район Тропарёво-Никулино",
+    "name:uk": "Тропарево-Нікуліне",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963109",
+    "wikipedia": "ru:Тропарёво-Никулино"
+  }
+},
+{
+  "type": "relation",
+  "id": 1292749,
+  "center": {
+    "lat": 55.6917743,
+    "lon": 37.4485473
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Очаково-Матвеевское",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Очаково-Матвеевское",
+    "name:en": "Ochakovo-Matveyevskoye District",
+    "name:ru": "район Очаково-Матвеевское",
+    "name:uk": "Район Очаково-Матвіївське",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1963371",
+    "wikipedia": "ru:Очаково-Матвеевское"
+  }
+},
+{
+  "type": "relation",
+  "id": 1298976,
+  "center": {
+    "lat": 55.7478732,
+    "lon": 37.8020151
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Новогиреево",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Новогиреево",
+    "name:be": "раён Новагірэева",
+    "name:en": "Novogireyevo District",
+    "name:ru": "район Новогиреево",
+    "name:uk": "Район Новогірієво",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2366899",
+    "wikipedia": "ru:Новогиреево (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1299013,
+  "center": {
+    "lat": 55.7510805,
+    "lon": 37.7641564
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Перово",
+    "boundary": "administrative",
+    "contact:website": "https://perovo.mos.ru",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Перово",
+    "name:en": "Perovo District",
+    "name:ru": "район Перово",
+    "name:uk": "Район Перово",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2364993",
+    "wikipedia": "ru:Перово (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1299031,
+  "center": {
+    "lat": 55.7730151,
+    "lon": 37.7267460
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Соколиная Гора",
+    "boundary": "administrative",
+    "contact:website": "https://sokolinka.mos.ru",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Соколиная Гора",
+    "name:be": "раён Сакаліная Гара",
+    "name:en": "Sokolinaya Gora District",
+    "name:ru": "район Соколиная Гора",
+    "name:uk": "Район Соколина Гора",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2364971",
+    "wikipedia": "ru:Соколиная Гора (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1299106,
+  "center": {
+    "lat": 55.7962684,
+    "lon": 37.7223852
+  },
+  "tags": {
+    "addr:country": "RU",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Преображенское",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Преображенское",
+    "name:en": "Preobrazhenskoye District",
+    "name:ru": "район Преображенское",
+    "name:uk": "Район Преображенське",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q842239",
+    "wikipedia": "ru:Преображенское (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1304596,
+  "center": {
+    "lat": 55.6154449,
+    "lon": 37.5353199
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Юго-Западный административный округ",
+    "name:be": "Паўднёва-заходняя адміністрацыйная акруга",
+    "name:de": "Südwestlicher Verwaltungsbezirk",
+    "name:en": "South-Western Administrative Okrug",
+    "name:hr": "Jugozapadni upravni okrug",
+    "name:ru": "Юго-Западный административный округ",
+    "name:uk": "Південно-Західний адміністративний округ",
+    "name:zh": "西南行政区",
+    "name:zh-Hans": "西南行政区",
+    "name:zh-Hant": "西南行政區",
+    "official_status": "ru:внутригородской округ",
+    "ref": "ЮЗАО",
+    "type": "boundary",
+    "website": "https://www.uzao.mos.ru/",
+    "wikidata": "Q462400",
+    "wikipedia": "ru:Юго-Западный административный округ"
+  }
+},
+{
+  "type": "relation",
+  "id": 1319060,
+  "center": {
+    "lat": 55.8200411,
+    "lon": 37.7080705
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Богородское",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Богородское",
+    "name:be": "Раён Багародскае",
+    "name:en": "Bogorodskoye District",
+    "name:ru": "район Богородское",
+    "name:uk": "Район Богородське",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367564",
+    "wikipedia": "ru:Богородское (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1319078,
+  "center": {
+    "lat": 55.8437177,
+    "lon": 37.7275342
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Метрогородок",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Метрогородок",
+    "name:en": "Metrogorodok District",
+    "name:ru": "район Метрогородок",
+    "name:uk": "Район Метромістечко",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2626887",
+    "wikipedia": "ru:Метрогородок"
+  }
+},
+{
+  "type": "relation",
+  "id": 1319142,
+  "center": {
+    "lat": 55.8288990,
+    "lon": 37.7947403
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Гольяново",
+    "boundary": "administrative",
+    "contact:website": "https://golyanovo.mos.ru",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Гольяново",
+    "name:be": "раён Гальянава",
+    "name:en": "Golyanovo District",
+    "name:etymology:wikidata": "Q311561",
+    "name:ru": "район Гольяново",
+    "name:uk": "Район Гольянове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2365753",
+    "wikipedia": "ru:Гольяново"
+  }
+},
+{
+  "type": "relation",
+  "id": 1319245,
+  "center": {
+    "lat": 55.7812388,
+    "lon": 37.7742600
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Измайлово",
+    "boundary": "administrative",
+    "contact:website": "https://izmaylowo.mos.ru/",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Измайлово",
+    "name:be": "раён Ізмайлава",
+    "name:en": "Izmaylovo District",
+    "name:ru": "район Измайлово",
+    "name:uk": "Район Ізмайлове",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q635860",
+    "wikipedia": "ru:Измайлово (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1319263,
+  "center": {
+    "lat": 55.7681881,
+    "lon": 37.8252163
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Ивановское",
+    "boundary": "administrative",
+    "contact:website": "https://ivanovskoe.mos.ru",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Ивановское",
+    "name:be": "раён Іванаўскае",
+    "name:en": "Ivanovskoye District",
+    "name:ru": "район Ивановское",
+    "name:uk": "Район Іванівське",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q2367484",
+    "wikipedia": "ru:Ивановское (район Москвы)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1320234,
+  "center": {
+    "lat": 55.8525002,
+    "lon": 37.7978832
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Восточный административный округ",
+    "name:be": "Усходняя адміністрацыйная акруга",
+    "name:de": "Östlicher Verwaltungsbezirk",
+    "name:en": "Eastern Administrative Okrug",
+    "name:hr": "Istočni upravni okrug",
+    "name:ru": "Восточный административный округ",
+    "name:uk": "Східний адміністративний округ",
+    "name:zh": "东行政区",
+    "name:zh-Hans": "东行政区",
+    "name:zh-Hant": "東行政區",
+    "official_status": "ru:внутригородской округ",
+    "ref": "ВАО",
+    "type": "boundary",
+    "website": "https://www.vao.mos.ru/",
+    "wikidata": "Q307234",
+    "wikipedia": "ru:Восточный административный округ"
+  }
+},
+{
+  "type": "relation",
+  "id": 1320371,
+  "center": {
+    "lat": 55.9736171,
+    "lon": 37.1824404
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Крюково",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Крюково",
+    "name:be": "раён Крюкава",
+    "name:en": "Kryukovo District",
+    "name:ru": "район Крюково",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q587055",
+    "wikipedia": "ru:Крюково (район)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1320424,
+  "center": {
+    "lat": 55.9804496,
+    "lon": 37.1998201
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Старое Крюково",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Старое Крюково",
+    "name:en": "Staroye Kryukovo District",
+    "name:ru": "район Старое Крюково",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q3831538",
+    "wikipedia": "ru:Старое Крюково"
+  }
+},
+{
+  "type": "relation",
+  "id": 1320510,
+  "center": {
+    "lat": 56.0008304,
+    "lon": 37.1684146
+  },
+  "tags": {
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Силино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Силино",
+    "name:be": "раён Сiлiна",
+    "name:en": "Silino District",
+    "name:ru": "район Силино",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q3960539",
+    "wikipedia": "ru:Силино (район)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1320566,
+  "center": {
+    "lat": 56.0028138,
+    "lon": 37.2051449
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Матушкино",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Матушкино",
+    "name:be": "раён Матушкiна",
+    "name:en": "Matushkino District",
+    "name:ru": "район Матушкино",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q3831503",
+    "wikipedia": "ru:Матушкино"
+  }
+},
+{
+  "type": "relation",
+  "id": 1320570,
+  "center": {
+    "lat": 55.9856668,
+    "lon": 37.2389007
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Савёлки",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "name": "район Савёлки",
+    "name:en": "Savyolki District",
+    "name:ru": "район Савёлки",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q3831532",
+    "wikipedia": "ru:Савёлки"
+  }
+},
+{
+  "type": "relation",
+  "id": 1693596,
+  "center": {
+    "lat": 55.4138440,
+    "lon": 36.9581039
+  },
+  "tags": {
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "район Бекасово",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 1703093,
+  "center": {
+    "lat": 55.5018615,
+    "lon": 37.3476673
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "район Троицк",
+    "official_status": "ru:городской округ",
+    "type": "boundary",
+    "wikipedia": "ru:Троицк (Москва)"
+  }
+},
+{
+  "type": "relation",
+  "id": 1703095,
+  "center": {
+    "lat": 55.4829569,
+    "lon": 37.5271097
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "район Щербинка",
+    "official_status": "ru:муниципальный округ",
+    "type": "boundary",
+    "wikidata": "Q130289881",
+    "wikipedia": "ru:Щербинка (район)"
+  }
+},
+{
+  "type": "relation",
+  "id": 2092922,
+  "center": {
+    "lat": 55.2723658,
+    "lon": 37.1825286
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "район Вороново",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q131671178",
+    "wikipedia": "ru:Вороново (район)"
+  }
+},
+{
+  "type": "relation",
+  "id": 2092925,
+  "center": {
+    "lat": 55.4060640,
+    "lon": 37.2616390
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Краснопахорский район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikipedia": "ru:Краснопахорский район"
+  }
+},
+{
+  "type": "relation",
+  "id": 2162195,
+  "center": {
+    "lat": 55.7663979,
+    "lon": 37.6706985
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name": "муниципальный округ Басманный",
+    "boundary": "administrative",
+    "description": "район — административно-территориальная единица; муниципальный округ — тип муниципального образования (с 1 июля 2012)",
+    "loc_name": "Басманка",
+    "name": "Басманный район",
+    "name:ca": "Districte de Basmanni",
+    "name:de": "Rajon Basmanny",
+    "name:en": "Basmanny District",
+    "name:ru": "Басманный район",
+    "name:uk": "Басманний район",
+    "official_status": "ru:внутригородская территория города федерального значения",
+    "type": "boundary",
+    "wikidata": "Q1669860",
+    "wikipedia": "ru:Басманный район"
+  }
+},
+{
+  "type": "relation",
+  "id": 2162196,
+  "center": {
+    "lat": 55.7537253,
+    "lon": 37.6137296
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "5",
+    "boundary": "administrative",
+    "contact:website": "http://cao.mos.ru/",
+    "name": "Центральный административный округ",
+    "name:be": "Цэнтральная адміністрацыйная акруга",
+    "name:ca": "Districte administratiu central",
+    "name:cnr": "Središnji upravni okrug",
+    "name:de": "Zentraler Verwaltungsbezirk",
+    "name:en": "Central Administrative Okrug",
+    "name:es": "Distrito Administrativo Central",
+    "name:hr": "Središnji upravni okrug",
+    "name:ru": "Центральный административный округ",
+    "name:uk": "Центральний адміністративний округ",
+    "name:zh": "中央行政区",
+    "name:zh-Hans": "中央行政区",
+    "name:zh-Hant": "中央行政區",
+    "official_status": "ru:внутригородской округ",
+    "ref": "ЦАО",
+    "type": "boundary",
+    "wikidata": "Q190412",
+    "wikipedia": "ru:Центральный административный округ"
+  }
+},
+{
+  "type": "relation",
+  "id": 2263058,
+  "center": {
+    "lat": 55.5501414,
+    "lon": 37.3492771
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Новомосковский административный округ",
+    "name:de": "Verwaltungsbezirk Nowomoskowski",
+    "name:en": "Novomoskovsky Administrative Okrug",
+    "name:hr": "Novomoskovski upravni okrug",
+    "name:ru": "Новомосковский административный округ",
+    "name:zh": "新莫斯科行政区",
+    "name:zh-Hans": "新莫斯科行政区",
+    "name:zh-Hant": "新莫斯科行政區",
+    "official_status": "ru:внутригородской округ",
+    "ref": "НАО",
+    "type": "boundary",
+    "website": "http://новомосковский-округ.рф/",
+    "wikidata": "Q462497",
+    "wikipedia": "ru:Новомосковский административный округ"
+  }
+},
+{
+  "type": "relation",
+  "id": 2263059,
+  "center": {
+    "lat": 55.3519490,
+    "lon": 37.1368207
+  },
+  "tags": {
+    "addr:country": "RU",
+    "addr:region": "Москва",
+    "admin_level": "5",
+    "boundary": "administrative",
+    "name": "Троицкий административный округ",
+    "name:en": "Troitsky Administrative Okrug",
+    "name:hr": "Troicki upravni okurg",
+    "name:ru": "Троицкий административный округ",
+    "name:zh": "特罗伊茨克行政区",
+    "name:zh-Hans": "特罗伊茨克行政区",
+    "name:zh-Hant": "特羅伊茨克行政區",
+    "official_status": "ru:внутригородской округ",
+    "ref": "ТАО",
+    "type": "boundary",
+    "website": "http://троицкий-округ.рф/",
+    "wikidata": "Q462589",
+    "wikipedia": "ru:Троицкий административный округ"
+  }
+}
+
+  ]
+}
