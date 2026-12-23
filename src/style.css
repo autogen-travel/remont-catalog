@@ -47,7 +47,7 @@ h1, h2, h3 { line-height: 1.25; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field > span { font-size: 14px; color: var(--muted); }
 input[type=search], select {
-  font: inherit; width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+  font: inherit; width: 100%; max-width: 100%; min-width: 0; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
 }
 input[type=range] { accent-color: var(--accent); width: 100%; }
 
@@ -89,7 +89,7 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 
 /* Карточки */
 .count { margin: 0 0 12px; color: var(--muted); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 16px; }
 .card {
   background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 18px; display: flex; flex-direction: column; gap: 12px; transition: box-shadow .15s;
@@ -150,7 +150,7 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 .footer p { margin: 4px 0; }
 
 @media (max-width: 900px) {
-  .layout, .master-grid { grid-template-columns: 1fr; }
+  .layout, .master-grid { grid-template-columns: minmax(0, 1fr); }
   .filters, .master-side { position: static; max-height: none; }
   .map { height: 320px; }
 }
