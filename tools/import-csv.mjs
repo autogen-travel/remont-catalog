@@ -4,6 +4,7 @@
 //   --replace — сначала удалить всех мастеров из базы
 // Формат таблицы описан в README.md. При ошибках в данных ничего не записывается.
 
+import "../lib/env.mjs";
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join } from "node:path";

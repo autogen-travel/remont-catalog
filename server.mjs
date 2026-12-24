@@ -1,7 +1,7 @@
 // Сервер каталога: публичные страницы (dist/), API, админка, редактирование визитки владельцем.
 // Запуск: npm start   →  http://localhost:8080
 //
-// Переменные окружения:
+// Настройки — в файле .env (образец: .env.example) или в переменных окружения:
 //   PORT            порт (8080)
 //   ADMIN_PASSWORD  пароль админки (по умолчанию «admin» — обязательно поменять на сервере!)
 //   MASTER_CODE     временный мастер-код вместо СМС (по умолчанию 1985; пустая строка — отключить)
@@ -9,14 +9,14 @@
 //   BASE_URL        адрес сайта для sitemap/canonical
 //   COOKIE_SECURE=1 ставить cookie только по HTTPS (включите за HTTPS-прокси)
 //
-// ИИ-консультант (Claude):
-//   ANTHROPIC_API_KEY   ключ API (или CHAT_ENABLED=1, если вошли через `ant auth login`)
-//   CHAT_MODEL          модель (claude-opus-5-5)
-//   CHAT_EFFORT         глубина размышлений: low | medium | high (low)
+// ИИ-консультант (DeepSeek):
+//   DEEPSEEK_API_KEY    ключ API (platform.deepseek.com → API keys)
+//   DEEPSEEK_MODEL      модель (deepseek-v4-flash)
 //   CHAT_PER_HOUR       сообщений в час с одного IP (40)
 //   CHAT_DAILY_LIMIT    сообщений в сутки всем консультантом — защита бюджета (1000)
 //   CHAT_ENABLED=0      выключить консультанта
 
+import "./lib/env.mjs"; // первым: загружает .env
 import { createServer } from "node:http";
 import { readFile, writeFile, stat, unlink, mkdir } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
@@ -25,11 +25,10 @@ import { randomBytes, timingSafeEqual, createHash } from "node:crypto";
 import { Store, PHOTOS_DIR } from "./lib/db.mjs";
 import { buildSite } from "./lib/build.mjs";
 import { phoneDigits, maskPhone, formatPhone } from "./lib/util.mjs";
-import { Consultant, consultantConfigured, MODEL } from "./lib/consultant.mjs";
-import Anthropic from "@anthropic-ai/sdk";
+import { Consultant, consultantConfigured, MODEL, LlmError } from "./lib/consultant.mjs";
 
 const PORT = Number(process.env.PORT) || 8080;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "admin";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin"; // пустая строка — тоже «admin», а не вход без пароля
 const MASTER_CODE = process.env.MASTER_CODE ?? "1985";
 const COOKIE_SECURE = process.env.COOKIE_SECURE === "1";
 const DIST = fileURLToPath(new URL("./dist/", import.meta.url));
@@ -342,30 +341,33 @@ route("POST", "/api/chat", async ({ req, res, body }) => {
 }, { raw: true });
 
 function chatErrorMessage(e) {
-  if (e instanceof Anthropic.RateLimitError || (e instanceof Anthropic.APIError && e.status >= 500)) return "Консультант сейчас перегружен. Попробуйте через минуту";
-  if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) {
-    console.error("ИИ-консультант: нет доступа к API — проверьте ANTHROPIC_API_KEY.", e.message);
-    return "Консультант временно недоступен";
-  }
-  if (e instanceof Anthropic.APIConnectionError) { console.error("ИИ-консультант: нет связи с API", e.message); return "Нет связи с консультантом. Попробуйте ещё раз"; }
-  console.error("ИИ-консультант:", e);
+  if (!(e instanceof LlmError)) { console.error("ИИ-консультант:", e); return "Что-то пошло не так. Попробуйте отправить сообщение ещё раз"; }
+  console.error(`ИИ-консультант: ${e.status ? "HTTP " + e.status + ": " : ""}${e.message}`);
+  if (e.status === 401) console.error("  → ключ DEEPSEEK_API_KEY не подходит");
+  if (e.status === 402) console.error("  → на счёте DeepSeek закончились деньги: platform.deepseek.com → Top up");
+  if (e.status === 429 || e.status >= 500) return "Консультант сейчас перегружен. Попробуйте через минуту";
+  if (e.status === 0) return "Нет связи с консультантом. Попробуйте ещё раз";
+  if ([401, 402, 403].includes(e.status)) return "Консультант временно недоступен";
   return "Что-то пошло не так. Попробуйте отправить сообщение ещё раз";
 }
 
 /** Переписка для показа: текст клиента и консультанта + показанные карточки */
 function chatTranscript(chatId, { forAdmin = false } = {}) {
   const out = [];
+  const args = (c) => { try { return JSON.parse(c.function.arguments); } catch { return {}; } };
   for (const m of store.chatMessages(chatId)) {
-    for (const b of m.content) {
-      if (b.type === "text" && b.text.trim()) {
-        const last = out.at(-1);
-        if (m.role === "assistant" && last?.role === "assistant") last.text += "\n\n" + b.text;
-        else out.push({ role: m.role, text: b.text });
-      } else if (b.type === "tool_use" && b.name === "show_recommendations") {
-        out.push({ role: "recs", cards: consultant ? consultant.cards(b.input.picks ?? [], b.input.brief?.services ?? []) : [], ...(forAdmin && { brief: b.input.brief }) });
-      } else if (forAdmin && b.type === "tool_use") {
-        out.push({ role: "tool", name: b.name, input: b.input });
-      }
+    if (m.role === "tool") continue;
+    const text = (m.content ?? "").trim();
+    if (text) {
+      const last = out.at(-1);
+      if (m.role === "assistant" && last?.role === "assistant") last.text += "\n\n" + text;
+      else out.push({ role: m.role, text });
+    }
+    for (const c of m.tool_calls ?? []) {
+      const input = args(c);
+      if (c.function.name === "show_recommendations") {
+        out.push({ role: "recs", cards: consultant && Array.isArray(input.picks) ? consultant.cards(input.picks, input.brief?.services ?? []) : [], ...(forAdmin && { brief: input.brief }) });
+      } else if (forAdmin) out.push({ role: "tool", name: c.function.name, input });
     }
   }
   return out;
@@ -447,10 +449,10 @@ server.listen(PORT, () => {
   console.log(`\nКаталог:  http://localhost:${PORT}/`);
   console.log(`Админка:  http://localhost:${PORT}/admin/`);
   console.log(`Кабинет:  http://localhost:${PORT}/edit/`);
-  if (!process.env.ADMIN_PASSWORD) console.warn("⚠ ADMIN_PASSWORD не задан — пароль админки «admin». На сервере обязательно задайте свой.");
+  if (ADMIN_PASSWORD === "admin") console.warn("⚠ Пароль админки «admin». Перед публикацией задайте свой в .env (ADMIN_PASSWORD).");
   if (MASTER_CODE) console.warn(`⚠ Включён мастер-код ${MASTER_CODE} вместо СМС (временный режим). Отключить: MASTER_CODE=""`);
   console.log("ℹ СМС не отправляются: коды пишутся в консоль и в «Журнал СМС» в админке.");
-  console.log(consultant
-    ? `ℹ ИИ-консультант включён: ${MODEL}, не больше ${CHAT_DAILY_LIMIT} сообщений в сутки.\n`
-    : "ℹ ИИ-консультант выключен: задайте ANTHROPIC_API_KEY (или CHAT_ENABLED=1 после `ant auth login`).\n");
+  if (!consultant) return console.log("ℹ ИИ-консультант выключен: впишите DEEPSEEK_API_KEY в файл .env (образец — .env.example).\n");
+  console.log(`ℹ ИИ-консультант включён: DeepSeek ${MODEL}, не больше ${CHAT_DAILY_LIMIT} сообщений в сутки.`);
+  consultant.check().then((problem) => console[problem ? "warn" : "log"](problem ? `⚠ ИИ-консультант: ${problem}\n` : "✓ Ключ DeepSeek работает, модель доступна.\n"));
 });
