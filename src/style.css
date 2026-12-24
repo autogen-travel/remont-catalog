@@ -154,6 +154,9 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
 .areas-list { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
 .area-group b { display: inline-block; min-width: 52px; }
 
+.owner-link { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.owner-link a, .footer a { color: inherit; }
+
 .footer { color: var(--muted); font-size: 14px; padding: 32px 0; margin-top: 40px; border-top: 1px solid var(--border); }
 .footer p { margin: 4px 0; }
 

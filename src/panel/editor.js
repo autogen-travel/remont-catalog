@@ -1,0 +1,264 @@
+// Общий редактор визитки (для админки и для владельца) + обёртка над API.
+window.Editor = (() => {
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /** Запрос к API. Ошибка → Error с полями status и data ({error, errors?}) */
+  async function api(method, url, body) {
+    const res = await fetch(url, {
+      method,
+      credentials: "same-origin",
+      headers: { "X-Requested-With": "fetch", ...(body !== undefined && { "Content-Type": "application/json" }) },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const e = new Error(data.error || `Ошибка ${res.status}`);
+      e.status = res.status; e.data = data;
+      throw e;
+    }
+    return data;
+  }
+
+  let metaPromise;
+  const meta = () => (metaPromise ??= api("GET", "/api/meta"));
+
+  /** Сжать фото в браузере: длинная сторона ≤ 1200px, JPEG. Заодно убираются EXIF/геометки. */
+  async function resizePhoto(file, max = 1200) {
+    if (!file.type.startsWith("image/")) throw new Error("Выберите файл изображения");
+    let img;
+    try { img = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+    catch {
+      img = await new Promise((ok, fail) => {
+        const i = new Image();
+        i.onload = () => ok(i); i.onerror = () => fail(new Error("Не удалось прочитать изображение"));
+        i.src = URL.createObjectURL(file);
+      });
+    }
+    const k = Math.min(1, max / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * k);
+    canvas.height = Math.round(img.height * k);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.85);
+  }
+
+  const initials = (name) => (name || "?").replace(/[«»"]/g, "").split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+
+  /**
+   * @param {HTMLElement} el
+   * @param {{id?: number, mode: "admin"|"owner", onSaved?: (c)=>void, onDeleted?: ()=>void, onCreated?: (c)=>void}} opts
+   */
+  async function mount(el, opts) {
+    el.innerHTML = `<p class="muted">Загрузка…</p>`;
+    const m = await meta();
+    const isAdmin = opts.mode === "admin";
+    let c = opts.id ? await api("GET", `/api/contractors/${opts.id}`)
+      : { id: null, name: "", phone: "", telegram: "", whatsapp: true, photo: "", experience: 0, about: "", published: true, areas: [], prices: {} };
+
+    const groupAreas = Object.fromEntries(m.groups.map((g) => [g.id, m.areas.filter((a) => a.group === g.id).map((a) => a.id)]));
+    const areaBy = Object.fromEntries(m.areas.map((a) => [a.id, a]));
+    let refs = new Set(c.areas);
+    let dirty = false;
+
+    function render() {
+      el.innerHTML = `
+      <form class="stack" novalidate>
+        <div class="box">
+          <div class="photo-edit">
+            <div id="ph">${photoHtml()}</div>
+            <div class="stack" style="gap:8px">
+              <div class="row">
+                <label class="btn btn-ghost btn-sm" ${c.id ? "" : 'aria-disabled="true"'}>
+                  📷 ${c.photo ? "Заменить фото" : "Загрузить фото"}
+                  <input type="file" accept="image/*" id="photoFile" hidden ${c.id ? "" : "disabled"}>
+                </label>
+                ${c.photo ? `<button type="button" class="btn btn-danger btn-sm" id="photoDel">Удалить фото</button>` : ""}
+              </div>
+              <span class="hint">${c.id ? "JPG, PNG или HEIC с телефона — фото уменьшится автоматически" : "Фото можно добавить после первого сохранения"}</span>
+              <div id="photoMsg"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2>Основное</h2>
+          <div class="grid2">
+            <label class="f">Имя или название бригады *
+              <input name="name" value="${esc(c.name)}" maxlength="100" required></label>
+            <label class="f">Телефон *
+              <input name="phone" value="${esc(c.phone)}" ${isAdmin ? "" : "readonly"} inputmode="tel" placeholder="+7 900 123-45-67">
+              ${isAdmin ? "" : `<span class="hint">Номер подтверждён по СМС. Чтобы сменить его, напишите администратору</span>`}</label>
+            <label class="f">Telegram (ник без @)
+              <input name="telegram" value="${esc(c.telegram)}" maxlength="40" placeholder="ivan_master"></label>
+            <label class="f">Опыт, лет
+              <input name="experience" type="number" min="0" max="70" value="${esc(c.experience)}"></label>
+          </div>
+          <div class="stack" style="margin-top:14px">
+            <label class="check"><input type="checkbox" name="whatsapp" ${c.whatsapp ? "checked" : ""}> Есть WhatsApp на этом номере</label>
+            ${isAdmin ? `<label class="check"><input type="checkbox" name="published" ${c.published ? "checked" : ""}> Показывать в каталоге</label>` : ""}
+            <label class="f">О себе
+              <textarea name="about" maxlength="2000" placeholder="Чем занимаетесь, опыт, гарантия, как работаете">${esc(c.about)}</textarea></label>
+          </div>
+        </div>
+
+        <div class="box areas-pick">
+          <h2>Где работаете *</h2>
+          <p class="hint">Выберите округа целиком или отдельные районы и города</p>
+          <div class="row" style="margin:10px 0">
+            <button type="button" class="btn btn-ghost btn-sm" id="allMoscow">Вся Москва</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearAreas">Очистить</button>
+          </div>
+          <div class="chips" id="groupChips">${m.groups.map((g) =>
+            `<button type="button" class="chip" data-g="${esc(g.id)}" title="${esc(g.name)}" aria-pressed="${refs.has(g.id)}">${esc(g.id)}</button>`).join("")}</div>
+          <select class="inp" id="areaAdd" style="margin-top:12px">
+            <option value="">+ Добавить район или город…</option>
+            ${m.groups.map((g) => `<optgroup label="${esc(g.name)}">${groupAreas[g.id].map((id) =>
+              `<option value="${esc(id)}" ${refs.has(g.id) || refs.has(id) ? "disabled" : ""}>${esc(areaBy[id].name)}${refs.has(g.id) ? " — весь округ выбран" : ""}</option>`).join("")}</optgroup>`).join("")}
+          </select>
+          <div class="chips" id="areaChips">${[...refs].filter((r) => areaBy[r]).map((r) =>
+            `<button type="button" class="chip chip-x" data-rm="${esc(r)}">${esc(areaBy[r].name)} ×</button>`).join("")}</div>
+        </div>
+
+        <div class="box">
+          <h2>Услуги и цены *</h2>
+          <p class="hint">Укажите цену за единицу. Пустое поле — эту услугу не оказываете</p>
+          <table class="prices-edit"><tbody>
+            ${m.services.map((s) => `<tr class="${c.prices[s.key] ? "on" : ""}">
+              <td>${esc(s.name)}</td>
+              <td style="text-align:right"><input name="price_${esc(s.key)}" inputmode="numeric" value="${esc(c.prices[s.key] ?? "")}" placeholder="—"></td>
+              <td class="unit">₽ / ${esc(s.unit)}</td></tr>`).join("")}
+          </tbody></table>
+        </div>
+
+        <div id="msg"></div>
+        <div class="savebar row row-between">
+          <div class="row">
+            <button type="submit" class="btn" id="save">${c.id ? "Сохранить" : "Создать визитку"}</button>
+            ${c.id && c.slug ? `<a class="btn btn-ghost" href="/m/${esc(c.slug)}/" target="_blank">Открыть на сайте ↗</a>` : ""}
+          </div>
+          ${isAdmin && c.id ? `<button type="button" class="btn btn-danger" id="del">Удалить визитку</button>` : ""}
+        </div>
+        ${c.updatedAt ? `<p class="hint">Изменено: ${esc(c.updatedAt)} UTC${c.updatedBy ? ` · ${esc(c.updatedBy.startsWith("owner") ? "владелец" : c.updatedBy === "admin" ? "администратор" : c.updatedBy)}` : ""}</p>` : ""}
+      </form>`;
+      bind();
+    }
+
+    function photoHtml() {
+      return c.photo
+        ? `<img class="avatar" src="${esc(c.photo)}" alt="">`
+        : `<div class="avatar" style="background:#adb5bd">${esc(initials(c.name))}</div>`;
+    }
+
+    function collect() {
+      const f = el.querySelector("form");
+      const v = (n) => f.elements[n]?.value ?? "";
+      return {
+        name: v("name"), phone: v("phone"), telegram: v("telegram"), experience: v("experience"), about: v("about"),
+        whatsapp: f.elements.whatsapp.checked,
+        published: isAdmin ? f.elements.published.checked : c.published,
+        areas: [...refs],
+        prices: Object.fromEntries(m.services.map((s) => [s.key, v("price_" + s.key).trim()])),
+      };
+    }
+
+    function show(target, kind, html) { el.querySelector(target).innerHTML = html ? `<div class="alert alert-${kind}">${html}</div>` : ""; }
+
+    function rerenderKeep() {
+      const draft = collect();
+      Object.assign(c, draft, { prices: Object.fromEntries(Object.entries(draft.prices).filter(([, x]) => x !== "")) });
+      render();
+    }
+
+    function setAreas(next) { refs = next; dirty = true; rerenderKeep(); }
+
+    function bind() {
+      const f = el.querySelector("form");
+      f.addEventListener("input", (e) => { if (e.target.type !== "file") dirty = true; });
+      f.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = el.querySelector("#save");
+        btn.disabled = true;
+        show("#msg", "", "");
+        try {
+          const saved = c.id ? await api("PUT", `/api/contractors/${c.id}`, collect()) : await api("POST", "/api/contractors", collect());
+          const created = !c.id;
+          c = saved; refs = new Set(c.areas); dirty = false;
+          render();
+          show("#msg", "ok", created ? "Визитка создана. Теперь можно добавить фото." : `Сохранено — страница на сайте обновлена. <a href="/m/${esc(c.slug)}/" target="_blank">Посмотреть</a>`);
+          (created ? opts.onCreated : opts.onSaved)?.(c);
+        } catch (err) {
+          btn.disabled = false;
+          const list = err.data?.errors;
+          show("#msg", "error", esc(err.message) + (list ? `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""));
+        }
+      });
+
+      el.querySelector("#groupChips").addEventListener("click", (e) => {
+        const g = e.target.closest("[data-g]")?.dataset.g;
+        if (!g) return;
+        const next = new Set(refs);
+        if (next.has(g)) next.delete(g);
+        else { next.add(g); groupAreas[g].forEach((id) => next.delete(id)); }
+        setAreas(next);
+      });
+      el.querySelector("#areaAdd").addEventListener("change", (e) => {
+        if (e.target.value) setAreas(new Set([...refs, e.target.value]));
+      });
+      el.querySelector("#areaChips").addEventListener("click", (e) => {
+        const r = e.target.closest("[data-rm]")?.dataset.rm;
+        if (r) { const next = new Set(refs); next.delete(r); setAreas(next); }
+      });
+      el.querySelector("#allMoscow").addEventListener("click", () => {
+        const next = new Set(refs);
+        m.groups.filter((g) => g.id !== "МО").forEach((g) => { next.add(g.id); groupAreas[g.id].forEach((id) => next.delete(id)); });
+        setAreas(next);
+      });
+      el.querySelector("#clearAreas").addEventListener("click", () => setAreas(new Set()));
+
+      el.querySelectorAll(".prices-edit input").forEach((inp) =>
+        inp.addEventListener("input", () => inp.closest("tr").classList.toggle("on", inp.value.trim() !== "")));
+
+      el.querySelector("#photoFile")?.addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (dirty && !confirm("Есть несохранённые изменения в форме. Загрузить фото и сбросить их?")) { e.target.value = ""; return; }
+        show("#photoMsg", "info", "Загружаю…");
+        try {
+          const dataUrl = await resizePhoto(file);
+          c = await api("POST", `/api/contractors/${c.id}/photo`, { dataUrl });
+          refs = new Set(c.areas); dirty = false;
+          render();
+          show("#photoMsg", "ok", "Фото обновлено");
+          opts.onSaved?.(c);
+        } catch (err) { show("#photoMsg", "error", esc(err.message)); }
+      });
+      el.querySelector("#photoDel")?.addEventListener("click", async () => {
+        if (!confirm("Удалить фото?")) return;
+        if (dirty && !confirm("Есть несохранённые изменения в форме. Сбросить их?")) return;
+        try {
+          c = await api("DELETE", `/api/contractors/${c.id}/photo`);
+          refs = new Set(c.areas); dirty = false;
+          render();
+          show("#photoMsg", "ok", "Фото удалено");
+          opts.onSaved?.(c);
+        } catch (err) { show("#photoMsg", "error", esc(err.message)); }
+      });
+      el.querySelector("#del")?.addEventListener("click", async () => {
+        if (!confirm(`Удалить визитку «${c.name}» насовсем?`)) return;
+        try { await api("DELETE", `/api/contractors/${c.id}`); dirty = false; opts.onDeleted?.(); }
+        catch (err) { show("#msg", "error", esc(err.message)); }
+      });
+    }
+
+    render();
+    return { isDirty: () => dirty };
+  }
+
+  addEventListener("beforeunload", (e) => { if (window.__editorDirty?.()) { e.preventDefault(); e.returnValue = ""; } });
+
+  return { api, mount, esc, meta };
+})();

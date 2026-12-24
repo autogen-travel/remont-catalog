@@ -1,0 +1,152 @@
+// Админка: вход по паролю, список мастеров, редактирование, журнал СМС.
+(() => {
+  const { api, mount, esc, meta } = window.Editor;
+  const app = document.getElementById("app");
+  let editor = null;
+
+  const leave = () => !editor?.isDirty() || confirm("Есть несохранённые изменения. Уйти без сохранения?");
+  window.__editorDirty = () => editor?.isDirty();
+
+  async function start() {
+    const me = await api("GET", "/api/me");
+    if (!me.admin) return loginView();
+    addEventListener("hashchange", route);
+    route();
+  }
+
+  function loginView(error = "") {
+    app.innerHTML = `
+      <div class="box box-narrow">
+        <h1>Вход в админку</h1>
+        <form class="stack" id="login">
+          <label class="f">Пароль<input type="password" name="password" autocomplete="current-password" autofocus required></label>
+          <div id="err">${error ? `<div class="alert alert-error">${esc(error)}</div>` : ""}</div>
+          <button class="btn">Войти</button>
+        </form>
+      </div>`;
+    app.querySelector("#login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await api("POST", "/api/admin/login", { password: e.target.password.value });
+        start();
+      } catch (err) { loginView(err.message); }
+    });
+  }
+
+  function shell(active, inner) {
+    app.innerHTML = `
+      <div class="row row-between" style="margin-bottom:16px">
+        <nav class="tabs">
+          <a class="tab ${active === "list" ? "active" : ""}" href="#/">Мастера</a>
+          <a class="tab ${active === "sms" ? "active" : ""}" href="#/sms">Журнал СМС</a>
+        </nav>
+        <div class="row">
+          <a class="btn btn-ghost btn-sm" href="/" target="_blank">Сайт ↗</a>
+          <button class="btn btn-ghost btn-sm" id="logout">Выйти</button>
+        </div>
+      </div>
+      <div id="view">${inner}</div>`;
+    app.querySelector("#logout").addEventListener("click", async () => {
+      if (!leave()) return;
+      await api("POST", "/api/logout", { kind: "admin" });
+      location.hash = "";
+      loginView();
+    });
+    return app.querySelector("#view");
+  }
+
+  let lastHash = location.hash;
+  function route() {
+    if (editor?.isDirty() && location.hash !== lastHash && !leave()) { history.replaceState(null, "", lastHash || "#/"); return; }
+    lastHash = location.hash;
+    editor = null;
+    const h = location.hash.replace(/^#/, "") || "/";
+    let m;
+    if (h === "/sms") return smsView();
+    if (h === "/new") return editView(null);
+    if ((m = /^\/edit\/(\d+)$/.exec(h))) return editView(Number(m[1]));
+    listView();
+  }
+
+  // ---------------- список
+  let query = "";
+  async function listView() {
+    const view = shell("list", `<p class="muted">Загрузка…</p>`);
+    const [list, mt] = await Promise.all([api("GET", "/api/admin/contractors"), meta()]);
+    const areaName = Object.fromEntries(mt.areas.map((a) => [a.id, a.name]));
+    const label = (refs) => {
+      const names = refs.map((r) => areaName[r] ?? r);
+      return names.slice(0, 5).join(", ") + (names.length > 5 ? ` +${names.length - 5}` : "");
+    };
+    view.innerHTML = `
+      <div class="box">
+        <div class="row row-between" style="margin-bottom:14px">
+          <h1 style="margin:0">Мастера <span class="muted">${list.length}</span></h1>
+          <div class="row">
+            <input class="inp" type="search" id="q" placeholder="Поиск по имени или телефону" value="${esc(query)}" style="width:280px">
+            <a class="btn" href="#/new">+ Добавить</a>
+          </div>
+        </div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>#</th><th>Мастер</th><th>Районы</th><th>Услуг</th><th>Статус</th><th>Изменено</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </div>`;
+    const rows = view.querySelector("#rows");
+    const draw = () => {
+      const q = query.trim().toLowerCase(), qd = q.replace(/\D/g, "");
+      const items = list.filter((c) => !q || c.name.toLowerCase().includes(q) || (qd.length >= 3 && c.phone.replace(/\D/g, "").includes(qd)));
+      rows.innerHTML = items.map((c) => `
+        <tr data-id="${c.id}">
+          <td class="muted">${c.id}</td>
+          <td><b>${esc(c.name)}</b>${c.photo ? " 📷" : ""}<div class="muted">${esc(c.phone)}</div></td>
+          <td class="muted">${esc(label(c.areas))}</td>
+          <td>${c.services}</td>
+          <td>${c.published ? '<span class="badge">в каталоге</span>' : '<span class="badge badge-off">скрыт</span>'}</td>
+          <td class="muted">${esc(c.updatedAt)}<br>${esc(c.updatedBy.startsWith("owner") ? "владелец" : c.updatedBy)}</td>
+        </tr>`).join("") || `<tr><td colspan="6" class="muted">Ничего не найдено</td></tr>`;
+    };
+    draw();
+    view.querySelector("#q").addEventListener("input", (e) => { query = e.target.value; draw(); });
+    rows.addEventListener("click", (e) => {
+      const id = e.target.closest("[data-id]")?.dataset.id;
+      if (id) location.hash = `#/edit/${id}`;
+    });
+  }
+
+  // ---------------- редактирование
+  async function editView(id) {
+    const view = shell("list", "");
+    view.innerHTML = `
+      <p><a href="#/" class="muted">← Все мастера</a></p>
+      <h1>${id ? "Редактирование визитки" : "Новая визитка"}</h1>
+      <div id="ed"></div>`;
+    try {
+      editor = await mount(view.querySelector("#ed"), {
+        id, mode: "admin",
+        onCreated: (c) => { editor = null; location.hash = `#/edit/${c.id}`; },
+        onDeleted: () => { editor = null; location.hash = "#/"; },
+      });
+    } catch (err) {
+      view.querySelector("#ed").innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`;
+    }
+  }
+
+  // ---------------- журнал СМС
+  async function smsView() {
+    const view = shell("sms", `<p class="muted">Загрузка…</p>`);
+    const list = await api("GET", "/api/admin/sms");
+    view.innerHTML = `
+      <div class="box">
+        <h1>Журнал СМС</h1>
+        <div class="alert alert-info" style="margin-bottom:14px">СМС пока не отправляются по-настоящему — здесь видно, что ушло бы мастерам. Время — UTC.</div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Когда</th><th>Кому</th><th>Текст</th></tr></thead>
+          <tbody>${list.map((s) => `<tr style="cursor:default"><td class="muted">${esc(s.created_at)}</td><td>${esc(s.phone)}</td><td>${esc(s.text)}</td></tr>`).join("")
+            || `<tr><td colspan="3" class="muted">Пока пусто</td></tr>`}</tbody>
+        </table></div>
+      </div>`;
+  }
+
+  start().catch((e) => { app.innerHTML = `<div class="alert alert-error">${esc(e.message)}</div>`; });
+})();

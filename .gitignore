@@ -1,4 +1,13 @@
 dist/
+dist.tmp-*/
+dist.old-*/
 .DS_Store
 node_modules/
-Штукатуры.csv
+
+# База данных и загруженные фото — это рабочие данные, не код
+data/*.db
+data/*.db-*
+data/photos/c*-*.jpg
+
+# Личные файлы в корне проекта (выгрузки и т. п.)
+/*.csv

@@ -12,7 +12,7 @@ const remote = out("git", ["remote", "get-url", "origin"]);
 const rev = out("git", ["rev-parse", "--short", "HEAD"]);
 const dirty = out("git", ["status", "--porcelain", "data", "src", "build.mjs", "site.config.json"]);
 
-run("node", ["build.mjs"]);
+run("node", ["--disable-warning=ExperimentalWarning", "build.mjs", "--static"]);
 run("git", ["init", "-q", "-b", "gh-pages"], dist);
 run("git", ["add", "-A"], dist);
 run("git", ["commit", "-q", "-m", `Сборка ${rev}${dirty ? " + локальные изменения" : ""}`], dist);

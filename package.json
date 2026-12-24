@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "start": "node build.mjs && node tools/serve.mjs",
-    "areas": "node tools/fetch-areas.mjs",
-    "deploy": "node tools/deploy.mjs"
+    "start": "node --disable-warning=ExperimentalWarning server.mjs",
+    "import": "node --disable-warning=ExperimentalWarning tools/import-csv.mjs",
+    "build": "node --disable-warning=ExperimentalWarning build.mjs",
+    "deploy": "node --disable-warning=ExperimentalWarning tools/deploy.mjs",
+    "areas": "node tools/fetch-areas.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=22.5" }
 }
