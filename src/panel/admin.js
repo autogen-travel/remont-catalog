@@ -1,6 +1,6 @@
 // Админка: вход по паролю, список мастеров, редактирование, журнал СМС.
 (() => {
-  const { api, mount, esc, meta } = window.Editor;
+  const { api, mount, esc, meta, toast } = window.Editor;
   const app = document.getElementById("app");
   let editor = null;
 
@@ -14,13 +14,12 @@
     route();
   }
 
-  function loginView(error = "") {
+  function loginView() {
     app.innerHTML = `
       <div class="box box-narrow">
         <h1>Вход в админку</h1>
         <form class="stack" id="login">
           <label class="f">Пароль<input type="password" name="password" autocomplete="current-password" autofocus required></label>
-          <div id="err">${error ? `<div class="alert alert-error">${esc(error)}</div>` : ""}</div>
           <button class="btn">Войти</button>
         </form>
       </div>`;
@@ -28,8 +27,12 @@
       e.preventDefault();
       try {
         await api("POST", "/api/admin/login", { password: e.target.password.value });
+        toast.dismiss();
         start();
-      } catch (err) { loginView(err.message); }
+      } catch (err) {
+        toast.error(err.message);
+        e.target.password.select();
+      }
     });
   }
 
@@ -50,6 +53,7 @@
       if (!leave()) return;
       await api("POST", "/api/logout", { kind: "admin" });
       location.hash = "";
+      toast("Вы вышли из админки");
       loginView();
     });
     return app.querySelector("#view");

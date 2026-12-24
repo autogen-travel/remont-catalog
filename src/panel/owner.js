@@ -1,6 +1,6 @@
 // Кабинет владельца: подтверждение номера по СМС (пока имитация) → редактирование своей визитки.
 (() => {
-  const { api, mount, esc } = window.Editor;
+  const { api, mount, esc, toast } = window.Editor;
   const app = document.getElementById("app");
   const params = new URLSearchParams(location.search);
   const wantedId = params.get("id") ? Number(params.get("id")) : null;
@@ -64,12 +64,13 @@
     errEl.innerHTML = "";
     try {
       const r = await api("POST", "/api/otp/send", who);
+      toast(`Код отправлен на ${r.phone}`);
       codeView(me, who, r.phone, r.retryAfter);
     } catch (e) {
       // код уже отправляли недавно — всё равно даём ввести его
       if (e.status === 429 && e.data?.retryAfter) return codeView(me, who, null, e.data.retryAfter, e.message);
       btn.disabled = false;
-      errEl.innerHTML = `<div class="alert alert-error">${esc(e.message)}</div>`;
+      toast.error(e.message);
     }
   }
 
@@ -107,9 +108,10 @@
       try {
         await api("POST", "/api/otp/verify", { ...who, code: f.code.value });
         clearTimeout(timer);
+        toast("Номер подтверждён");
         start();
       } catch (err) {
-        app.querySelector("#err").innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`;
+        toast.error(err.message);
         f.code.select();
       }
     });
@@ -126,6 +128,7 @@
       if (editor?.isDirty() && !confirm("Есть несохранённые изменения. Выйти без сохранения?")) return;
       editor = null;
       await api("POST", "/api/logout", { kind: "owner" });
+      toast("Вы вышли из кабинета");
       start();
     });
   }

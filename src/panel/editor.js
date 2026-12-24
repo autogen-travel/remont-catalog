@@ -20,6 +20,54 @@ window.Editor = (() => {
     return data;
   }
 
+  /**
+   * Всплывающее уведомление. toast("Сохранено") / toast("Ошибка", {type: "error"}).
+   * type: ok | error | info; html: true — текст уже экранирован (можно ссылки);
+   * duration: мс, 0 — не скрывать само. Возвращает {close(), update(text, opts)}.
+   */
+  function toast(text, opts = {}) {
+    let box = document.getElementById("toasts");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "toasts";
+      box.className = "toasts";
+      box.setAttribute("aria-live", "polite");
+      document.body.append(box);
+    }
+    const t = document.createElement("div");
+    let timer;
+    const close = () => {
+      clearTimeout(timer);
+      t.classList.add("toast-out");
+      setTimeout(() => t.remove(), 200);
+    };
+    const update = (txt, o = {}) => {
+      const type = o.type || "ok";
+      t.className = `toast toast-${type}`;
+      t.setAttribute("role", type === "error" ? "alert" : "status");
+      t.innerHTML = `<span class="toast-ico" aria-hidden="true">${{ ok: "✓", error: "!", info: "…" }[type] || ""}</span>
+        <div class="toast-body">${o.html ? txt : esc(txt)}</div>
+        <button type="button" class="toast-x" aria-label="Закрыть">×</button>`;
+      t.querySelector(".toast-x").onclick = close;
+      clearTimeout(timer);
+      const ms = o.duration ?? (type === "error" ? 7000 : 3500);
+      if (ms) timer = setTimeout(close, ms);
+      // успех делает прежние ошибки неактуальными
+      if (type === "ok") box.querySelectorAll(".toast-error").forEach((x) => x !== t && x._close?.());
+    };
+    t._close = close;
+    update(text, opts);
+    // пока курсор над уведомлением — не скрываем
+    t.addEventListener("mouseenter", () => clearTimeout(timer));
+    t.addEventListener("mouseleave", () => { if (!t.classList.contains("toast-info")) timer = setTimeout(close, 2500); });
+    box.append(t);
+    [...box.querySelectorAll(".toast:not(.toast-out)")].slice(0, -3).forEach((x) => x._close?.());
+    return { close, update };
+  }
+  toast.error = (text, o) => toast(text, { ...o, type: "error" });
+  toast.info = (text, o) => toast(text, { duration: 0, ...o, type: "info" });
+  toast.dismiss = () => document.querySelectorAll("#toasts .toast").forEach((x) => x._close?.());
+
   let metaPromise;
   const meta = () => (metaPromise ??= api("GET", "/api/meta"));
 
@@ -79,7 +127,6 @@ window.Editor = (() => {
                 ${c.photo ? `<button type="button" class="btn btn-danger btn-sm" id="photoDel">Удалить фото</button>` : ""}
               </div>
               <span class="hint">${c.id ? "JPG, PNG или HEIC с телефона — фото уменьшится автоматически" : "Фото можно добавить после первого сохранения"}</span>
-              <div id="photoMsg"></div>
             </div>
           </div>
         </div>
@@ -183,17 +230,19 @@ window.Editor = (() => {
         const btn = el.querySelector("#save");
         btn.disabled = true;
         show("#msg", "", "");
+        const wait = toast.info("Сохраняю…");
         try {
           const saved = c.id ? await api("PUT", `/api/contractors/${c.id}`, collect()) : await api("POST", "/api/contractors", collect());
           const created = !c.id;
           c = saved; refs = new Set(c.areas); dirty = false;
           render();
-          show("#msg", "ok", created ? "Визитка создана. Теперь можно добавить фото." : `Сохранено — страница на сайте обновлена. <a href="/m/${esc(c.slug)}/" target="_blank">Посмотреть</a>`);
+          wait.update(created ? "Визитка создана. Теперь можно добавить фото." : `Сохранено, страница на сайте обновлена. <a href="/m/${esc(c.slug)}/" target="_blank">Посмотреть</a>`, { html: true });
           (created ? opts.onCreated : opts.onSaved)?.(c);
         } catch (err) {
           btn.disabled = false;
           const list = err.data?.errors;
-          show("#msg", "error", esc(err.message) + (list ? `<ul>${list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""));
+          wait.update(list ? "Не сохранено: проверьте поля формы" : `Не сохранено: ${err.message}`, { type: "error" });
+          if (list) show("#msg", "error", `Исправьте и сохраните ещё раз:<ul>${list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`);
         }
       });
 
@@ -226,15 +275,15 @@ window.Editor = (() => {
         const file = e.target.files[0];
         if (!file) return;
         if (dirty && !confirm("Есть несохранённые изменения в форме. Загрузить фото и сбросить их?")) { e.target.value = ""; return; }
-        show("#photoMsg", "info", "Загружаю…");
+        const wait = toast.info("Загружаю фото…");
         try {
           const dataUrl = await resizePhoto(file);
           c = await api("POST", `/api/contractors/${c.id}/photo`, { dataUrl });
           refs = new Set(c.areas); dirty = false;
           render();
-          show("#photoMsg", "ok", "Фото обновлено");
+          wait.update("Фото обновлено");
           opts.onSaved?.(c);
-        } catch (err) { show("#photoMsg", "error", esc(err.message)); }
+        } catch (err) { wait.update(`Фото не загружено: ${err.message}`, { type: "error" }); e.target.value = ""; }
       });
       el.querySelector("#photoDel")?.addEventListener("click", async () => {
         if (!confirm("Удалить фото?")) return;
@@ -243,14 +292,14 @@ window.Editor = (() => {
           c = await api("DELETE", `/api/contractors/${c.id}/photo`);
           refs = new Set(c.areas); dirty = false;
           render();
-          show("#photoMsg", "ok", "Фото удалено");
+          toast("Фото удалено");
           opts.onSaved?.(c);
-        } catch (err) { show("#photoMsg", "error", esc(err.message)); }
+        } catch (err) { toast.error(`Фото не удалено: ${err.message}`); }
       });
       el.querySelector("#del")?.addEventListener("click", async () => {
         if (!confirm(`Удалить визитку «${c.name}» насовсем?`)) return;
-        try { await api("DELETE", `/api/contractors/${c.id}`); dirty = false; opts.onDeleted?.(); }
-        catch (err) { show("#msg", "error", esc(err.message)); }
+        try { await api("DELETE", `/api/contractors/${c.id}`); dirty = false; toast(`Визитка «${c.name}» удалена`); opts.onDeleted?.(); }
+        catch (err) { toast.error(`Не удалено: ${err.message}`); }
       });
     }
 
@@ -260,5 +309,5 @@ window.Editor = (() => {
 
   addEventListener("beforeunload", (e) => { if (window.__editorDirty?.()) { e.preventDefault(); e.returnValue = ""; } });
 
-  return { api, mount, esc, meta };
+  return { api, mount, esc, meta, toast };
 })();
