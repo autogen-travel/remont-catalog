@@ -1,0 +1,167 @@
+:root {
+  --bg: #f6f5f2;
+  --card: #fff;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --accent: #ea580c;
+  --accent-dark: #c2410c;
+  --accent-soft: #fff1e8;
+  --blue: #1d4ed8;
+  --border: #e5e3de;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.25; }
+
+.container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+
+/* Шапка */
+.header { background: #1f2328; color: #fff; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; flex-wrap: wrap; }
+.logo { font-weight: 700; font-size: 19px; text-decoration: none; }
+.header-note { color: #c9cdd3; font-size: 14px; }
+
+.hero { padding: 28px 0 20px; }
+.hero h1 { margin: 0 0 6px; font-size: clamp(24px, 3.4vw, 34px); }
+.hero p { margin: 0; color: var(--muted); }
+
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; }
+
+/* Фильтры */
+.filters {
+  position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; display: flex; flex-direction: column; gap: 18px;
+}
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field > span { font-size: 14px; color: var(--muted); }
+input[type=search], select {
+  font: inherit; width: 100%; max-width: 100%; min-width: 0; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff;
+}
+input[type=range] { accent-color: var(--accent); width: 100%; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips:empty { display: none; }
+.chip {
+  font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: #fff; cursor: pointer; color: var(--text);
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.chip-on { background: #e0e7ff; border-color: #c7d2fe; }
+
+.btn {
+  font: inherit; padding: 10px 16px; border-radius: 10px; border: 1px solid transparent; cursor: pointer;
+  background: var(--accent); color: #fff; text-decoration: none; text-align: center; display: inline-block;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--accent-dark); }
+.btn-ghost { background: #fff; color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { background: #f8f7f4; }
+.btn-lg { font-size: 18px; padding: 14px 18px; font-weight: 600; }
+.link { background: none; border: 0; color: var(--blue); cursor: pointer; font: inherit; font-size: 14px; padding: 0; }
+
+/* Карта */
+.map-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin-bottom: 16px; }
+.map-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.map { height: 420px; border-radius: 10px; background: #e9ecef; z-index: 0; }
+.map-sm { height: 300px; margin-top: 14px; }
+.map-wrap.collapsed .map { display: none; }
+.map-wrap.collapsed .map-head { margin-bottom: 0; }
+.map-error { padding: 20px; color: var(--muted); text-align: center; }
+
+/* Точки на карте */
+.pin, .pin-cluster { display: grid !important; place-items: center; border-radius: 50%; font: 600 13px/1 system-ui, sans-serif; color: #fff; }
+.pin { background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.pin-dot { background: var(--accent); }
+.pin.is-muted { background: #adb5bd; }
+.pin.is-selected { background: var(--blue); box-shadow: 0 0 0 3px rgba(29,78,216,.3), 0 1px 4px rgba(0,0,0,.35); }
+.pin-cluster { background: rgba(234,88,12,.25); }
+.pin-cluster span { display: grid; place-items: center; width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 50%; background: var(--accent-dark); }
+.pin-cluster.is-selected { background: rgba(29,78,216,.25); }
+.pin-cluster.is-selected span { background: var(--blue); }
+.leaflet-tile-pane { filter: grayscale(.85) contrast(.9) brightness(1.05); }
+.leaflet-tooltip { font: 13px/1.4 system-ui, sans-serif; }
+
+/* Карточки */
+.count { margin: 0 0 12px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 16px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; display: flex; flex-direction: column; gap: 12px; transition: box-shadow .15s;
+}
+.card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.07); }
+.card-head { display: flex; gap: 14px; align-items: center; text-decoration: none; }
+.card-head:hover .card-name { color: var(--accent); }
+.card-name { margin: 0; font-size: 18px; }
+
+.avatar {
+  width: 60px; height: 60px; border-radius: 50%; flex-shrink: 0; object-fit: cover;
+  display: grid; place-items: center; font-weight: 600; font-size: 21px; color: #fff;
+}
+.avatar.xl { width: 112px; height: 112px; font-size: 38px; }
+
+.highlight { background: var(--accent-soft); color: var(--accent-dark); border-radius: 10px; padding: 8px 12px; font-weight: 600; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 13px; background: #f1f0ec; padding: 2px 10px; border-radius: 999px; }
+.tag-hit { background: #e0e7ff; color: #1e3a8a; }
+
+.prices { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.prices li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+.prices li:last-child { border-bottom: 0; }
+.prices b { white-space: nowrap; }
+.prices li.active { color: var(--accent-dark); font-weight: 600; }
+
+.card-actions { display: flex; gap: 8px; margin-top: auto; }
+.card-actions .btn { flex: 1; }
+.empty { color: var(--muted); padding: 40px 20px; text-align: center; grid-column: 1 / -1; background: var(--card); border-radius: var(--radius); border: 1px dashed var(--border); }
+
+.all-masters { margin: 40px 0 0; }
+.all-masters h2 { font-size: 18px; }
+.all-masters ul { columns: 3 220px; padding-left: 18px; color: var(--muted); }
+
+/* Страница мастера */
+.crumbs { padding: 20px 0 8px; }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--accent); }
+.master-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+.master-main, .master-side { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.master-side { position: sticky; top: 16px; }
+.master-head { display: flex; gap: 20px; align-items: center; }
+.master-head h1 { margin: 0 0 4px; font-size: clamp(24px, 3vw, 32px); }
+.master-head p { margin: 0; }
+.about { font-size: 17px; margin: 20px 0; }
+.master h2 { font-size: 18px; margin: 24px 0 10px; }
+.master-side h2:first-of-type { margin-top: 20px; }
+.price-table { width: 100%; border-collapse: collapse; }
+.price-table td { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.price-table .num { text-align: right; font-weight: 600; white-space: nowrap; }
+.contact-box { display: flex; flex-direction: column; gap: 8px; }
+.contact-box .btn-ghost { display: block; }
+.areas-list { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.area-group b { display: inline-block; min-width: 52px; }
+
+.owner-link { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.owner-link a, .footer a { color: inherit; }
+
+.footer { color: var(--muted); font-size: 14px; padding: 32px 0; margin-top: 40px; border-top: 1px solid var(--border); }
+.footer p { margin: 4px 0; }
+
+@media (max-width: 900px) {
+  .layout, .master-grid { grid-template-columns: minmax(0, 1fr); }
+  .filters, .master-side { position: static; max-height: none; }
+  .map { height: 320px; }
+}

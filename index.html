@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мастера по отделке — Москва и Подмосковье</title>
+<meta name="description" content="Каталог проверенных мастеров по ремонту и отделке квартир в Москве и ближайшем Подмосковье: цены, районы работы, контакты.">
+<link rel="canonical" href="https://autogen-travel.github.io/remont-catalog/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Мастера по отделке — Москва и Подмосковье">
+<meta property="og:description" content="Каталог проверенных мастеров по ремонту и отделке квартир в Москве и ближайшем Подмосковье: цены, районы работы, контакты.">
+<meta property="og:url" content="https://autogen-travel.github.io/remont-catalog/">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="">🛠️ Мастера по отделке</a>
+    <span class="header-note">Москва и ближайшее Подмосковье</span>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Найдите мастера для ремонта рядом с домом</h1>
+    <p>12 исполнителей · 132 районов Москвы и 20 городов Подмосковья</p>
+  </section>
+
+  <div class="layout">
+    <aside class="filters" aria-label="Фильтры">
+      <label class="field">
+        <span>Вид работ</span>
+        <select id="service"><option value="">Любой</option><option value="demolition">Демонтаж</option><option value="plaster">Штукатурка стен</option><option value="putty">Шпаклёвка под покраску</option><option value="painting">Покраска стен</option><option value="wallpaper">Поклейка обоев</option><option value="tile">Укладка плитки</option><option value="screed">Стяжка пола</option><option value="laminate">Укладка ламината</option><option value="ceiling">Натяжные потолки</option><option value="drywall">Перегородки из ГКЛ</option><option value="electric">Электромонтаж</option><option value="plumbing">Сантехника</option><option value="turnkey">Ремонт под ключ</option></select>
+      </label>
+
+      <label class="field" id="priceField" hidden>
+        <span>Цена до: <b id="priceValue"></b></span>
+        <input type="range" id="price" min="0" max="0" step="10">
+      </label>
+
+      <div class="field">
+        <span>Где нужен ремонт</span>
+        <select id="areaPick"><option value="">Выберите район или город…</option><optgroup label="Центральный административный округ"><option value="arbat">Арбат</option><option value="basmannyy">Басманный</option><option value="zamoskvoreche">Замоскворечье</option><option value="krasnoselskiy">Красносельский</option><option value="meschanskiy">Мещанский</option><option value="presnenskiy">Пресненский</option><option value="taganskiy">Таганский</option><option value="tverskoy">Тверской</option><option value="hamovniki">Хамовники</option><option value="yakimanka">Якиманка</option></optgroup><optgroup label="Северный административный округ"><option value="aeroport">Аэропорт</option><option value="begovoy">Беговой</option><option value="beskudnikovskiy">Бескудниковский</option><option value="voykovskiy">Войковский</option><option value="vostochnoe-degunino">Восточное Дегунино</option><option value="golovinskiy">Головинский</option><option value="dmitrovskiy">Дмитровский</option><option value="zapadnoe-degunino">Западное Дегунино</option><option value="koptevo">Коптево</option><option value="levoberezhnyy">Левобережный</option><option value="molzhaninovskiy">Молжаниновский</option><option value="savelovskiy">Савёловский</option><option value="sokol">Сокол</option><option value="timiryazevskiy">Тимирязевский</option><option value="hovrino">Ховрино</option><option value="horoshevskiy">Хорошёвский</option></optgroup><optgroup label="Северо-Восточный административный округ"><option value="alekseevskiy">Алексеевский</option><option value="altufevskiy">Алтуфьевский</option><option value="babushkinskiy">Бабушкинский</option><option value="bibirevo">Бибирево</option><option value="butyrskiy">Бутырский</option><option value="lianozovo">Лианозово</option><option value="losinoostrovskiy">Лосиноостровский</option><option value="marfino">Марфино</option><option value="marina-roscha">Марьина Роща</option><option value="ostankinskiy">Останкинский</option><option value="otradnoe">Отрадное</option><option value="rostokino">Ростокино</option><option value="sviblovo">Свиблово</option><option value="severnoe-medvedkovo">Северное Медведково</option><option value="severnyy">Северный</option><option value="yuzhnoe-medvedkovo">Южное Медведково</option><option value="yaroslavskiy">Ярославский</option></optgroup><optgroup label="Восточный административный округ"><option value="bogorodskoe">Богородское</option><option value="veshnyaki">Вешняки</option><option value="vostochnoe-izmaylovo">Восточное Измайлово</option><option value="vostochnyy">Восточный</option><option value="golyanovo">Гольяново</option><option value="ivanovskoe">Ивановское</option><option value="izmaylovo">Измайлово</option><option value="kosino-uhtomskiy">Косино-Ухтомский</option><option value="metrogorodok">Метрогородок</option><option value="novogireevo">Новогиреево</option><option value="novokosino">Новокосино</option><option value="perovo">Перово</option><option value="preobrazhenskoe">Преображенское</option><option value="severnoe-izmaylovo">Северное Измайлово</option><option value="sokolinaya-gora">Соколиная Гора</option><option value="sokolniki">Сокольники</option></optgroup><optgroup label="Юго-Восточный административный округ"><option value="vyhino-zhulebino">Выхино-Жулебино</option><option value="kapotnya">Капотня</option><option value="kuzminki">Кузьминки</option><option value="lefortovo">Лефортово</option><option value="lyublino">Люблино</option><option value="marino">Марьино</option><option value="nekrasovka">Некрасовка</option><option value="nizhegorodskiy">Нижегородский</option><option value="pechatniki">Печатники</option><option value="ryazanskiy">Рязанский</option><option value="tekstilschiki">Текстильщики</option><option value="yuzhnoportovyy">Южнопортовый</option></optgroup><optgroup label="Южный административный округ"><option value="biryulevo-vostochnoe">Бирюлёво Восточное</option><option value="biryulevo-zapadnoe">Бирюлёво Западное</option><option value="brateevo">Братеево</option><option value="danilovskiy">Даниловский</option><option value="donskoy">Донской</option><option value="zyablikovo">Зябликово</option><option value="moskvoreche-saburovo">Москворечье-Сабурово</option><option value="nagatino-sadovniki">Нагатино-Садовники</option><option value="nagatinskiy-zaton">Нагатинский Затон</option><option value="nagornyy">Нагорный</option><option value="orehovo-borisovo-severnoe">Орехово-Борисово Северное</option><option value="orehovo-borisovo-yuzhnoe">Орехово-Борисово Южное</option><option value="tsaritsyno">Царицыно</option><option value="chertanovo-severnoe">Чертаново Северное</option><option value="chertanovo-tsentralnoe">Чертаново Центральное</option><option value="chertanovo-yuzhnoe">Чертаново Южное</option></optgroup><optgroup label="Юго-Западный административный округ"><option value="akademicheskiy">Академический</option><option value="gagarinskiy">Гагаринский</option><option value="zyuzino">Зюзино</option><option value="konkovo">Коньково</option><option value="kotlovka">Котловка</option><option value="lomonosovskiy">Ломоносовский</option><option value="obruchevskiy">Обручевский</option><option value="severnoe-butovo">Северное Бутово</option><option value="teplyy-stan">Тёплый Стан</option><option value="cheremushki">Черёмушки</option><option value="yuzhnoe-butovo">Южное Бутово</option><option value="yasenevo">Ясенево</option></optgroup><optgroup label="Западный административный округ"><option value="dorogomilovo">Дорогомилово</option><option value="krylatskoe">Крылатское</option><option value="kuntsevo">Кунцево</option><option value="mozhayskiy">Можайский</option><option value="novo-peredelkino">Ново-Переделкино</option><option value="ochakovo-matveevskoe">Очаково-Матвеевское</option><option value="prospekt-vernadskogo">Проспект Вернадского</option><option value="ramenki">Раменки</option><option value="solntsevo">Солнцево</option><option value="troparevo-nikulino">Тропарёво-Никулино</option><option value="filevskiy-park">Филёвский Парк</option><option value="fili-davydkovo">Фили-Давыдково</option></optgroup><optgroup label="Северо-Западный административный округ"><option value="kurkino">Куркино</option><option value="mitino">Митино</option><option value="pokrovskoe-streshnevo">Покровское-Стрешнево</option><option value="severnoe-tushino">Северное Тушино</option><option value="strogino">Строгино</option><option value="horoshevo-mnevniki">Хорошёво-Мнёвники</option><option value="schukino">Щукино</option><option value="yuzhnoe-tushino">Южное Тушино</option></optgroup><optgroup label="Зеленоградский административный округ"><option value="kryukovo">Крюково</option><option value="matushkino">Матушкино</option><option value="savelki">Савёлки</option><option value="silino">Силино</option><option value="staroe-kryukovo">Старое Крюково</option></optgroup><optgroup label="Новомосковский административный округ"><option value="vnukovo">Внуково</option><option value="kommunarka">Коммунарка</option><option value="filimonkovskiy">Филимонковский</option><option value="scherbinka">Щербинка</option></optgroup><optgroup label="Троицкий административный округ"><option value="bekasovo">Бекасово</option><option value="voronovo">Вороново</option><option value="krasnopahorskiy">Краснопахорский</option><option value="troitsk">Троицк</option></optgroup><optgroup label="Ближайшее Подмосковье"><option value="aprelevka">Апрелевка</option><option value="balashiha">Балашиха</option><option value="vidnoe">Видное</option><option value="dzerzhinskiy">Дзержинский</option><option value="dolgoprudnyy">Долгопрудный</option><option value="domodedovo">Домодедово</option><option value="zhukovskiy">Жуковский</option><option value="korolev">Королёв</option><option value="kotelniki">Котельники</option><option value="krasnogorsk">Красногорск</option><option value="lobnya">Лобня</option><option value="lytkarino">Лыткарино</option><option value="lyubertsy">Люберцы</option><option value="mytischi">Мытищи</option><option value="odintsovo">Одинцово</option><option value="podolsk">Подольск</option><option value="pushkino">Пушкино</option><option value="reutov">Реутов</option><option value="himki">Химки</option><option value="schelkovo">Щёлково</option></optgroup></select>
+        <div class="chips" id="groupChips"><button type="button" class="chip" data-group="ЦАО" title="Центральный административный округ" aria-pressed="false">ЦАО</button><button type="button" class="chip" data-group="САО" title="Северный административный округ" aria-pressed="false">САО</button><button type="button" class="chip" data-group="СВАО" title="Северо-Восточный административный округ" aria-pressed="false">СВАО</button><button type="button" class="chip" data-group="ВАО" title="Восточный административный округ" aria-pressed="false">ВАО</button><button type="button" class="chip" data-group="ЮВАО" title="Юго-Восточный административный округ" aria-pressed="false">ЮВАО</button><button type="button" class="chip" data-group="ЮАО" title="Южный административный округ" aria-pressed="false">ЮАО</button><button type="button" class="chip" data-group="ЮЗАО" title="Юго-Западный административный округ" aria-pressed="false">ЮЗАО</button><button type="button" class="chip" data-group="ЗАО" title="Западный административный округ" aria-pressed="false">ЗАО</button><button type="button" class="chip" data-group="СЗАО" title="Северо-Западный административный округ" aria-pressed="false">СЗАО</button><button type="button" class="chip" data-group="ЗелАО" title="Зеленоградский административный округ" aria-pressed="false">ЗелАО</button><button type="button" class="chip" data-group="НАО" title="Новомосковский административный округ" aria-pressed="false">НАО</button><button type="button" class="chip" data-group="ТАО" title="Троицкий административный округ" aria-pressed="false">ТАО</button><button type="button" class="chip" data-group="МО" title="Ближайшее Подмосковье" aria-pressed="false">МО</button></div>
+        <div class="chips" id="selectedAreas"></div>
+      </div>
+
+      <label class="field">
+        <span>Поиск</span>
+        <input type="search" id="q" placeholder="Имя или описание">
+      </label>
+
+      <label class="field">
+        <span>Сортировка</span>
+        <select id="sort">
+          <option value="experience">По опыту</option>
+          <option value="price">По цене</option>
+          <option value="name">По имени</option>
+        </select>
+      </label>
+
+      <button type="button" id="reset" class="btn btn-ghost">Сбросить фильтры</button>
+    </aside>
+
+    <section class="results">
+      <div class="map-wrap">
+        <div class="map-head">
+          <span>Цифра на точке — сколько мастеров работает в районе. Нажмите на точку, чтобы выбрать район</span>
+          <button type="button" id="mapToggle" class="link">Скрыть карту</button>
+        </div>
+        <div id="map" class="map"></div>
+      </div>
+      <p id="count" class="count"></p>
+      <div id="list" class="grid"></div>
+    </section>
+  </div>
+
+  <nav class="all-masters" aria-label="Все мастера">
+    <h2>Все мастера</h2>
+    <ul><li><a href="m/1-aleksey-smirnov/">Алексей Смирнов</a></li><li><a href="m/2-irina-kovaleva/">Ирина Ковалёва</a></li><li><a href="m/3-rustam-aliev/">Рустам Алиев</a></li><li><a href="m/4-sergey-petrov/">Сергей Петров</a></li><li><a href="m/5-brigada-master-dom/">Бригада «Мастер Дом»</a></li><li><a href="m/6-dmitriy-orlov/">Дмитрий Орлов</a></li><li><a href="m/7-oleg-nikitin/">Олег Никитин</a></li><li><a href="m/8-anna-belova/">Анна Белова</a></li><li><a href="m/9-viktor-goncharenko/">Виктор Гончаренко</a></li><li><a href="m/10-brigada-remont-yug/">Бригада «Ремонт-Юг»</a></li><li><a href="m/11-natalya-ershova/">Наталья Ершова</a></li><li><a href="m/12-mihail-zaytsev/">Михаил Зайцев</a></li></ul>
+  </nav>
+</main>
+<footer class="footer">
+  <div class="container">
+    <p>Цены ориентировочные — точную стоимость мастер называет после замера.</p>
+    <p class="muted">Карта и районы: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL).</p>
+  </div>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
+<script src="assets/data.js"></script>
+<script src="assets/map.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
