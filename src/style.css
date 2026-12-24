@@ -165,3 +165,44 @@ input[type=range] { accent-color: var(--accent); width: 100%; }
   .filters, .master-side { position: static; max-height: none; }
   .map { height: 320px; }
 }
+
+/* ИИ-консультант */
+.consult { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 24px; }
+.consult-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.consult-head h2 { margin: 0 0 4px; font-size: 21px; }
+.consult-head p { margin: 0; font-size: 15px; }
+.consult-log { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; max-height: min(560px, 65vh); overflow-y: auto; padding-right: 4px; scroll-behavior: smooth; }
+.msg { max-width: min(680px, 88%); padding: 10px 14px; border-radius: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.msg p { margin: 0 0 8px; } .msg p:last-child { margin-bottom: 0; }
+.msg ul { margin: 4px 0 8px; padding-left: 20px; }
+.msg-user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
+.msg-bot { align-self: flex-start; background: #f3f2ee; border-bottom-left-radius: 4px; }
+.msg-error { align-self: flex-start; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.msg-status { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; animation: typing 1.2s infinite ease-in-out; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes typing { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; }
+.quick .chip { font-size: 14px; padding: 6px 12px; border-color: #fdba74; background: var(--accent-soft); }
+.quick .chip:hover { background: #ffe4d1; }
+.recs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+.rec { border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: #fff; }
+.rec-head { display: flex; gap: 10px; align-items: center; }
+.rec-head .avatar { width: 48px; height: 48px; font-size: 17px; flex: none; }
+.rec-name { font-weight: 600; }
+.rec-why { font-size: 14px; margin: 0; }
+.rec-prices { font-size: 14px; color: var(--muted); margin: 0; padding: 0; list-style: none; }
+.rec .btn { margin-top: auto; }
+.consult-form { display: flex; gap: 10px; align-items: flex-end; }
+.consult-form textarea { flex: 1; min-width: 0; font: inherit; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; resize: none; min-height: 44px; max-height: 160px; line-height: 1.4; font-size: 16px; overflow-y: hidden; }
+.consult-form textarea.scroll { overflow-y: auto; }
+.consult-form textarea:focus { outline: 2px solid #fdba74; border-color: var(--accent); }
+.consult-form .btn:disabled { opacity: .55; cursor: default; }
+.consult-note { font-size: 12px; margin: 8px 0 0; }
+@media (max-width: 600px) {
+  .consult { padding: 14px; } .msg { max-width: 94%; }
+  #consultSend { font-size: 0; width: 46px; height: 44px; padding: 0; flex: none; }
+  #consultSend::after { content: "➤"; font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .typing i { animation: none; } .consult-log { scroll-behavior: auto; } }

@@ -8,6 +8,14 @@
 //   DB_PATH         путь к базе (data/remont.db)
 //   BASE_URL        адрес сайта для sitemap/canonical
 //   COOKIE_SECURE=1 ставить cookie только по HTTPS (включите за HTTPS-прокси)
+//
+// ИИ-консультант (Claude):
+//   ANTHROPIC_API_KEY   ключ API (или CHAT_ENABLED=1, если вошли через `ant auth login`)
+//   CHAT_MODEL          модель (claude-opus-5-5)
+//   CHAT_EFFORT         глубина размышлений: low | medium | high (low)
+//   CHAT_PER_HOUR       сообщений в час с одного IP (40)
+//   CHAT_DAILY_LIMIT    сообщений в сутки всем консультантом — защита бюджета (1000)
+//   CHAT_ENABLED=0      выключить консультанта
 
 import { createServer } from "node:http";
 import { readFile, writeFile, stat, unlink, mkdir } from "node:fs/promises";
@@ -17,6 +25,8 @@ import { randomBytes, timingSafeEqual, createHash } from "node:crypto";
 import { Store, PHOTOS_DIR } from "./lib/db.mjs";
 import { buildSite } from "./lib/build.mjs";
 import { phoneDigits, maskPhone, formatPhone } from "./lib/util.mjs";
+import { Consultant, consultantConfigured, MODEL } from "./lib/consultant.mjs";
+import Anthropic from "@anthropic-ai/sdk";
 
 const PORT = Number(process.env.PORT) || 8080;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "admin";
@@ -26,6 +36,11 @@ const DIST = fileURLToPath(new URL("./dist/", import.meta.url));
 const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
 
 const store = new Store();
+const consultant = consultantConfigured() ? new Consultant(store) : null;
+const CHAT_PER_HOUR = Number(process.env.CHAT_PER_HOUR) || 40;
+const CHAT_DAILY_LIMIT = Number(process.env.CHAT_DAILY_LIMIT) || 1000;
+const CHAT_MAX_TURNS = 40;      // сообщений клиента в одном диалоге
+const CHAT_MAX_CHARS = 1500;    // длина одного сообщения
 
 // ------------------------------------------------------------------ пересборка сайта
 // После каждого изменения пересобираем публичные страницы. Если во время сборки пришло
@@ -151,8 +166,9 @@ async function removePhotoFile(file) {
 
 // ------------------------------------------------------------------ API
 const routes = [];
-const route = (method, pattern, handler, { limit = 64 * 1024 } = {}) =>
-  routes.push({ method, re: new RegExp("^" + pattern.replace(/:(\w+)/g, "(?<$1>[^/]+)") + "$"), handler, limit });
+// raw: обработчик сам пишет ответ (потоковая передача)
+const route = (method, pattern, handler, { limit = 64 * 1024, raw = false } = {}) =>
+  routes.push({ method, re: new RegExp("^" + pattern.replace(/:(\w+)/g, "(?<$1>[^/]+)") + "$"), handler, limit, raw });
 
 route("GET", "/api/meta", () => {
   const { services, groups, areas } = store.meta();
@@ -285,6 +301,90 @@ route("DELETE", "/api/contractors/:id/photo", async ({ a, params }) => {
   return editorView(store.getContractor(c.id));
 });
 
+// ------------------------------------------------------------------ ИИ-консультант
+const chatBusy = new Set();
+const hashIp = (req) => createHash("sha256").update("chat:" + ip(req)).digest("hex").slice(0, 16);
+
+route("GET", "/api/chat/status", () => ({ enabled: !!consultant }));
+
+/** Сообщение клиента → ответ консультанта потоком (Server-Sent Events) */
+route("POST", "/api/chat", async ({ req, res, body }) => {
+  if (!consultant) throw new HttpError(503, "Консультант пока не подключён");
+  const text = String(body.text ?? "").trim();
+  if (!text) throw new HttpError(400, "Напишите сообщение");
+  if (text.length > CHAT_MAX_CHARS) throw new HttpError(400, `Сообщение слишком длинное — до ${CHAT_MAX_CHARS} символов`);
+
+  let chat = store.getChatByToken(body.token);
+  let token = chat ? body.token : null;
+  if (chat && chat.userTurns >= CHAT_MAX_TURNS) throw new HttpError(429, "Диалог получился очень длинным. Начните новый — так консультант лучше вас поймёт");
+  if (chat && chatBusy.has(chat.id)) throw new HttpError(409, "Подождите, консультант ещё отвечает");
+  rateLimit("chat:" + ip(req), CHAT_PER_HOUR, 3600_000);
+  const today = new Date().toISOString().slice(0, 10);
+  if (store.chatTurnsSince(today) >= CHAT_DAILY_LIMIT) throw new HttpError(429, "Консультант сегодня перегружен. Попробуйте завтра или выберите мастера в каталоге ниже");
+  if (!chat) { const c = store.createChat(hashIp(req)); chat = store.getChat(c.id); token = c.token; }
+
+  chatBusy.add(chat.id);
+  res.writeHead(200, {
+    "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store",
+    "X-Accel-Buffering": "no", "X-Content-Type-Options": "nosniff",
+  });
+  const emit = (ev) => { if (!res.writableEnded) res.write(`data: ${JSON.stringify(ev)}\n\n`); };
+  emit({ type: "chat", token });
+  try {
+    await consultant.turn(chat, text, emit);
+    emit({ type: "done" });
+  } catch (e) {
+    emit({ type: "error", message: chatErrorMessage(e) });
+  } finally {
+    chatBusy.delete(chat.id);
+    res.end();
+  }
+}, { raw: true });
+
+function chatErrorMessage(e) {
+  if (e instanceof Anthropic.RateLimitError || (e instanceof Anthropic.APIError && e.status >= 500)) return "Консультант сейчас перегружен. Попробуйте через минуту";
+  if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) {
+    console.error("ИИ-консультант: нет доступа к API — проверьте ANTHROPIC_API_KEY.", e.message);
+    return "Консультант временно недоступен";
+  }
+  if (e instanceof Anthropic.APIConnectionError) { console.error("ИИ-консультант: нет связи с API", e.message); return "Нет связи с консультантом. Попробуйте ещё раз"; }
+  console.error("ИИ-консультант:", e);
+  return "Что-то пошло не так. Попробуйте отправить сообщение ещё раз";
+}
+
+/** Переписка для показа: текст клиента и консультанта + показанные карточки */
+function chatTranscript(chatId, { forAdmin = false } = {}) {
+  const out = [];
+  for (const m of store.chatMessages(chatId)) {
+    for (const b of m.content) {
+      if (b.type === "text" && b.text.trim()) {
+        const last = out.at(-1);
+        if (m.role === "assistant" && last?.role === "assistant") last.text += "\n\n" + b.text;
+        else out.push({ role: m.role, text: b.text });
+      } else if (b.type === "tool_use" && b.name === "show_recommendations") {
+        out.push({ role: "recs", cards: consultant ? consultant.cards(b.input.picks ?? [], b.input.brief?.services ?? []) : [], ...(forAdmin && { brief: b.input.brief }) });
+      } else if (forAdmin && b.type === "tool_use") {
+        out.push({ role: "tool", name: b.name, input: b.input });
+      }
+    }
+  }
+  return out;
+}
+
+route("POST", "/api/chat/history", ({ body }) => {
+  const chat = store.getChatByToken(body.token);
+  if (!chat) throw new HttpError(404, "Диалог не найден");
+  return { messages: chatTranscript(chat.id) };
+});
+
+route("GET", "/api/admin/chats", ({ a }) => { requireAdmin(a); return store.listChats(300); });
+route("GET", "/api/admin/chats/:id", ({ a, params }) => {
+  requireAdmin(a);
+  const chat = store.getChat(params.id);
+  if (!chat) throw new HttpError(404, "Диалог не найден");
+  return { chat, messages: chatTranscript(chat.id, { forAdmin: true }) };
+});
+
 async function handleApi(req, res, pathname) {
   const r = routes.find((x) => x.method === req.method && x.re.test(pathname));
   if (!r) {
@@ -298,7 +398,7 @@ async function handleApi(req, res, pathname) {
   const params = r.re.exec(pathname).groups ?? {};
   const body = req.method === "GET" ? {} : await readJson(req, r.limit);
   const result = await r.handler({ req, res, params, body, a: auth(req) });
-  send(res, 200, result, { "Cache-Control": "no-store" });
+  if (!r.raw) send(res, 200, result, { "Cache-Control": "no-store" });
 }
 
 // ------------------------------------------------------------------ статика
@@ -349,5 +449,8 @@ server.listen(PORT, () => {
   console.log(`Кабинет:  http://localhost:${PORT}/edit/`);
   if (!process.env.ADMIN_PASSWORD) console.warn("⚠ ADMIN_PASSWORD не задан — пароль админки «admin». На сервере обязательно задайте свой.");
   if (MASTER_CODE) console.warn(`⚠ Включён мастер-код ${MASTER_CODE} вместо СМС (временный режим). Отключить: MASTER_CODE=""`);
-  console.log("ℹ СМС не отправляются: коды пишутся в консоль и в «Журнал СМС» в админке.\n");
+  console.log("ℹ СМС не отправляются: коды пишутся в консоль и в «Журнал СМС» в админке.");
+  console.log(consultant
+    ? `ℹ ИИ-консультант включён: ${MODEL}, не больше ${CHAT_DAILY_LIMIT} сообщений в сутки.\n`
+    : "ℹ ИИ-консультант выключен: задайте ANTHROPIC_API_KEY (или CHAT_ENABLED=1 после `ant auth login`).\n");
 });

@@ -41,6 +41,7 @@
       <div class="row row-between" style="margin-bottom:16px">
         <nav class="tabs">
           <a class="tab ${active === "list" ? "active" : ""}" href="#/">Мастера</a>
+          <a class="tab ${active === "chats" ? "active" : ""}" href="#/chats">Диалоги</a>
           <a class="tab ${active === "sms" ? "active" : ""}" href="#/sms">Журнал СМС</a>
         </nav>
         <div class="row">
@@ -67,6 +68,8 @@
     const h = location.hash.replace(/^#/, "") || "/";
     let m;
     if (h === "/sms") return smsView();
+    if (h === "/chats") return chatsView();
+    if ((m = /^\/chats\/(\d+)$/.exec(h))) return chatView(Number(m[1]));
     if (h === "/new") return editView(null);
     if ((m = /^\/edit\/(\d+)$/.exec(h))) return editView(Number(m[1]));
     listView();
@@ -134,6 +137,68 @@
     } catch (err) {
       view.querySelector("#ed").innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`;
     }
+  }
+
+  // ---------------- диалоги консультанта
+  const BRIEF_FIELDS = [["summary", "Суть"], ["for_master", "Для мастера"], ["area", "Где"], ["object", "Объект"], ["volume", "Объём"],
+    ["timing", "Сроки"], ["budget", "Бюджет"], ["materials", "Материалы"]];
+  function briefHtml(b, services) {
+    if (!b) return `<p class="muted">Заявка ещё не собрана — консультант не дошёл до подбора.</p>`;
+    const svc = (b.services ?? []).map((k) => services[k] ?? k).join(", ");
+    return `<table class="tbl"><tbody>
+      ${BRIEF_FIELDS.filter(([k]) => b[k]).map(([k, label]) => `<tr style="cursor:default"><th style="width:140px">${label}</th><td style="white-space:pre-wrap">${esc(b[k])}</td></tr>`).join("")}
+      ${svc ? `<tr style="cursor:default"><th>Работы</th><td>${esc(svc)}</td></tr>` : ""}
+      ${b.open_questions?.length ? `<tr style="cursor:default"><th>Уточнить</th><td><ul style="margin:0;padding-left:18px">${b.open_questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></td></tr>` : ""}
+    </tbody></table>`;
+  }
+
+  async function chatsView() {
+    const view = shell("chats", `<p class="muted">Загрузка…</p>`);
+    const list = await api("GET", "/api/admin/chats");
+    view.innerHTML = `
+      <div class="box">
+        <h1>Диалоги <span class="muted">${list.length}</span></h1>
+        <p class="hint" style="margin-top:-8px">Разговоры клиентов с ИИ-консультантом. Время — UTC.</p>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>#</th><th>Первое сообщение</th><th>Заявка</th><th>Сообщений</th><th>Обновлён</th></tr></thead>
+          <tbody id="rows">${list.map((c) => `
+            <tr data-id="${c.id}">
+              <td class="muted">${c.id}</td>
+              <td>${esc(c.first.length > 90 ? c.first.slice(0, 90) + "…" : c.first)}</td>
+              <td>${c.brief ? `<span class="badge">${esc(c.brief.area || "есть")}</span> ${c.picks?.length ?? 0} маст.` : '<span class="badge badge-off">нет</span>'}</td>
+              <td>${c.userTurns}</td>
+              <td class="muted">${esc(c.updatedAt)}</td>
+            </tr>`).join("") || `<tr><td colspan="5" class="muted">Пока никто не писал консультанту</td></tr>`}</tbody>
+        </table></div>
+      </div>`;
+    view.querySelector("#rows").addEventListener("click", (e) => {
+      const id = e.target.closest("[data-id]")?.dataset.id;
+      if (id) location.hash = `#/chats/${id}`;
+    });
+  }
+
+  async function chatView(id) {
+    const view = shell("chats", `<p class="muted">Загрузка…</p>`);
+    const [{ chat, messages }, m] = await Promise.all([api("GET", `/api/admin/chats/${id}`), meta()]);
+    const services = Object.fromEntries(m.services.map((s) => [s.key, s.name]));
+    const cost = chat.usage;
+    view.innerHTML = `
+      <p><a href="#/chats" class="muted">← Все диалоги</a></p>
+      <h1>Диалог №${chat.id}</h1>
+      <div class="box">
+        <h2>Заявка</h2>
+        ${briefHtml(chat.brief, services)}
+        <p class="hint">Создан ${esc(chat.createdAt)} UTC · сообщений клиента: ${chat.userTurns} · токены: вход ${cost.input}, из кэша ${cost.cacheRead}, выход ${cost.output}</p>
+      </div>
+      <div class="box stack">
+        <h2>Переписка</h2>
+        ${messages.map((x) => {
+          if (x.role === "user") return `<div><div class="hint">Клиент</div><div style="white-space:pre-wrap">${esc(x.text)}</div></div>`;
+          if (x.role === "assistant") return `<div><div class="hint">Консультант</div><div style="white-space:pre-wrap;color:var(--muted)">${esc(x.text)}</div></div>`;
+          if (x.role === "recs") return `<div class="alert alert-ok">Показаны мастера: ${x.cards.map((c) => `<a href="#/edit/${c.id}">${esc(c.name)}</a>`).join(", ") || "—"}</div>`;
+          return `<div class="hint">🔎 ${esc(x.name)}: ${esc(JSON.stringify(x.input))}</div>`;
+        }).join("")}
+      </div>`;
   }
 
   // ---------------- журнал СМС

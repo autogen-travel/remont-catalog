@@ -9,5 +9,10 @@
     "deploy": "node --disable-warning=ExperimentalWarning tools/deploy.mjs",
     "areas": "node tools/fetch-areas.mjs"
   },
-  "engines": { "node": ">=22.5" }
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
 }
