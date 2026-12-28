@@ -137,11 +137,18 @@
     amap.setPoints(points);
   }
 
+  // Карта по умолчанию скрыта. Пока она скрыта, у неё нет размера, поэтому
+  // при показе пересчитываем размер и заново вписываем выбранные районы.
   els.mapToggle.addEventListener("click", () => {
     const wrap = els.mapEl.parentElement;
     const hidden = wrap.classList.toggle("collapsed");
     els.mapToggle.textContent = hidden ? "Показать карту" : "Скрыть карту";
-    if (!hidden) amap?.map.invalidateSize();
+    els.mapToggle.setAttribute("aria-expanded", String(!hidden));
+    if (hidden || !amap) return;
+    amap.map.invalidateSize({ pan: false });
+    const ids = [...selectedLeaves()];
+    if (ids.length) amap.fit(ids, 11);
+    else amap.map.setView([55.75, 37.62], 9);
   });
 
   // ---------- выбор районов ----------
