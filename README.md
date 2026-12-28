@@ -159,3 +159,32 @@ npm start
 `npm run deploy -- --server` — только сервер, `-- --pages` — только Pages.
 
 Сервер: Ubuntu, код в `/opt/remont` (пользователь `remont`), сервис `systemctl status remont`, журнал `journalctl -u remont -f`, настройки `/opt/remont/.env` (после правки — `systemctl restart remont`).
+
+## Вордстат из Zed (MCP)
+
+`tools/wordstat-mcp.mjs` — MCP-сервер к [Wordstat API](https://aistudio.yandex.ru/ru/docs/search-api/concepts/wordstat) (Yandex AI Studio Search API), без зависимостей. Инструменты для ИИ-агента:
+
+- `wordstat_top` — частотность фраз за 30 дней, запросы с этими словами, похожие запросы (несколько фраз за раз);
+- `wordstat_dynamics` — динамика по месяцам/неделям/дням (сезонность);
+- `wordstat_regions` — спрос по городам/регионам с индексом региональной популярности;
+- `wordstat_find_region` — id региона по названию. Во всех инструментах регионы можно указывать названиями («Москва»).
+
+Настройка:
+
+1. В Yandex Cloud создать сервисный аккаунт с ролью `search-api.webSearch.user` и API-ключ к нему.
+2. В `.env`: `YANDEX_API_KEY=<секрет ключа>` и `YANDEX_FOLDER_ID=<id каталога>`.
+3. В настройках Zed (`~/.config/zed/settings.json`):
+
+```jsonc
+"context_servers": {
+  "wordstat": {
+    "source": "custom",
+    "command": "node",               // лучше абсолютный путь: which node
+    "args": ["/путь/к/remont/tools/wordstat-mcp.mjs"],
+    "env": {}
+  }
+}
+```
+
+Проверка из терминала: `node tools/wordstat-mcp.mjs top "штукатурка стен" --regions Москва --limit 10`
+(команды: `top`, `dynamics`, `regions`, `find_region`).
