@@ -13,7 +13,7 @@
 //
 // ИИ-консультант (DeepSeek):
 //   DEEPSEEK_API_KEY    ключ API (platform.deepseek.com → API keys)
-//   DEEPSEEK_MODEL      модель (deepseek-v4-flash)
+//   DEEPSEEK_MODEL      модель (deepseek-flash)
 //   CHAT_PER_HOUR       сообщений в час с одного IP (40)
 //   CHAT_DAILY_LIMIT    сообщений в сутки всем консультантом — защита бюджета (1000)
 //   CHAT_ENABLED=0      выключить консультанта
