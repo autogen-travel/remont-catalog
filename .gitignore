@@ -12,3 +12,4 @@ data/photos/c*-*.jpg
 # Личные файлы в корне проекта (выгрузки и т. п.)
 /*.csv
 .env
+tools/cache/wordstat/

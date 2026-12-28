@@ -1,0 +1,42 @@
+service;seed;total_30d
+_general;штукатур;35122
+_general;маляр;137515
+_general;услуги штукатура;763
+_general;услуги маляра;1198
+_general;штукатурно малярные работы;1657
+_general;выравнивание стен;34803
+plaster_beacons;штукатурка по маякам;9073
+plaster_beacons;штукатурка стен;243273
+plaster_beacons;оштукатуривание стен;6008
+plaster_machine;механизированная штукатурка;17867
+plaster_machine;машинная штукатурка;4846
+plaster_cement;цементная штукатурка;70455
+plaster_cement;штукатурка ванной;21309
+plaster_cement;штукатурка санузла;1802
+plaster_cement;штукатурка балкона;1719
+plaster_ceiling;штукатурка потолка;16561
+plaster_ceiling;выравнивание потолка;2709
+slopes;штукатурка откосов;13187
+slopes;откосы на окна;56108
+plaster_decor;декоративная штукатурка;291803
+plaster_decor;венецианская штукатурка;34037
+plaster_decor;микроцемент;31915
+plaster_facade;штукатурка фасада;18714
+plaster_facade;фасадная штукатурка;15736
+plaster_facade;мокрый фасад;12323
+putty_paint;шпаклевка под покраску;13839
+putty_paint;шпаклевка стен;125299
+putty_wallpaper;шпаклевка под обои;18242
+putty_ceiling;шпаклевка потолка;13916
+fiberglass;стеклохолст;52419
+fiberglass;малярный флизелин;5617
+painting_walls;покраска стен;117084
+painting_ceiling;покраска потолка;36050
+decor_paint;декоративная покраска стен;2237
+decor_paint;декоративная краска;23731
+wallpaper;поклейка обоев;149956
+wallpaper;обои под покраску;47326
+demolition;снятие старой штукатурки;327
+demolition;снять старые обои;8305
+demolition;снять краску со стен;4585
+demolition;демонтаж штукатурки;4038
