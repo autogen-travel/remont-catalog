@@ -85,3 +85,5 @@
 @keyframes toast-pulse { 50% { opacity: .5; } }
 @media (max-width: 600px) { .toasts { left: 12px; right: 12px; top: 12px; width: auto; } }
 @media (prefers-reduced-motion: reduce) { .toast, .toast-info .toast-ico { animation: none; } .toast-out { transition: none; } }
+.prices-edit tr.grp th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; padding: 14px 0 4px; color: #6b7280; }
+.chip[disabled] { opacity: .5; cursor: default; }

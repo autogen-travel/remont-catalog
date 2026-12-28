@@ -7,7 +7,7 @@
     "import": "node --disable-warning=ExperimentalWarning tools/import-csv.mjs",
     "build": "node --disable-warning=ExperimentalWarning build.mjs",
     "deploy": "node --disable-warning=ExperimentalWarning tools/deploy.mjs",
-    "areas": "node tools/fetch-areas.mjs"
+    "geo": "node tools/fetch-geo.mjs"
   },
   "engines": {
     "node": ">=22.5"

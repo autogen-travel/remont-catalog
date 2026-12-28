@@ -109,7 +109,14 @@ window.Editor = (() => {
 
     const groupAreas = Object.fromEntries(m.groups.map((g) => [g.id, m.areas.filter((a) => a.group === g.id).map((a) => a.id)]));
     const areaBy = Object.fromEntries(m.areas.map((a) => [a.id, a]));
+    const groupBy = Object.fromEntries(m.groups.map((g) => [g.id, g]));
+    const cityBy = Object.fromEntries(m.cities.map((x) => [x.id, x]));
+    const metroOf = {};
+    m.metro.forEach((st) => (metroOf[st.area] ??= []).push(st.name));
     let refs = new Set(c.areas);
+    const cityOf = (r) => cityBy[r] ? r : (groupBy[r]?.city ?? areaBy[r]?.city);
+    let pickCity = cityOf([...refs][0]) ?? m.cities[0].id;
+    const refName = (r) => cityBy[r] ? `${cityBy[r].name} — весь город` : `${cityBy[cityOf(r)]?.name ?? ""}: ${groupBy[r]?.short ?? areaBy[r]?.name ?? r}`;
     let dirty = false;
 
     function render() {
@@ -154,27 +161,32 @@ window.Editor = (() => {
 
         <div class="box areas-pick">
           <h2>Где работаете *</h2>
-          <p class="hint">Выберите округа целиком или отдельные районы и города</p>
+          <p class="hint">Выберите город, затем весь город, округа или отдельные районы. Клиенты ищут и по метро — станции привязаны к районам</p>
+          <div class="chips" id="cityPick" style="margin:10px 0">${m.cities.map((x) =>
+            `<button type="button" class="chip" data-city="${esc(x.id)}" aria-pressed="${x.id === pickCity}">${esc(x.name)}${[...refs].some((r) => cityOf(r) === x.id) ? " ✓" : ""}</button>`).join("")}</div>
           <div class="row" style="margin:10px 0">
-            <button type="button" class="btn btn-ghost btn-sm" id="allMoscow">Вся Москва</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="clearAreas">Очистить</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="allCity" aria-pressed="${refs.has(pickCity)}">${refs.has(pickCity) ? "✓ " : ""}Весь город</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearAreas">Очистить всё</button>
           </div>
-          <div class="chips" id="groupChips">${m.groups.map((g) =>
-            `<button type="button" class="chip" data-g="${esc(g.id)}" title="${esc(g.name)}" aria-pressed="${refs.has(g.id)}">${esc(g.id)}</button>`).join("")}</div>
-          <select class="inp" id="areaAdd" style="margin-top:12px">
-            <option value="">+ Добавить район или город…</option>
-            ${m.groups.map((g) => `<optgroup label="${esc(g.name)}">${groupAreas[g.id].map((id) =>
-              `<option value="${esc(id)}" ${refs.has(g.id) || refs.has(id) ? "disabled" : ""}>${esc(areaBy[id].name)}${refs.has(g.id) ? " — весь округ выбран" : ""}</option>`).join("")}</optgroup>`).join("")}
+          <div class="chips" id="groupChips">${m.groups.filter((g) => g.city === pickCity).map((g) =>
+            `<button type="button" class="chip" data-g="${esc(g.id)}" title="${esc(g.name)}" aria-pressed="${refs.has(g.id)}" ${refs.has(pickCity) ? "disabled" : ""}>${esc(g.short)}</button>`).join("")}</div>
+          <select class="inp" id="areaAdd" style="margin-top:12px" ${refs.has(pickCity) ? "disabled" : ""}>
+            <option value="">+ Добавить район…</option>
+            ${m.areas.filter((a) => a.city === pickCity).map((a) => {
+              const covered = refs.has(a.id) || (a.group && refs.has(a.group));
+              const st = (metroOf[a.id] ?? []).slice(0, 3).join(", ");
+              return `<option value="${esc(a.id)}" ${covered ? "disabled" : ""}>${esc(a.name)}${st ? ` (м. ${esc(st)})` : ""}${a.group && refs.has(a.group) ? " — округ выбран" : ""}</option>`;
+            }).join("")}
           </select>
-          <div class="chips" id="areaChips">${[...refs].filter((r) => areaBy[r]).map((r) =>
-            `<button type="button" class="chip chip-x" data-rm="${esc(r)}">${esc(areaBy[r].name)} ×</button>`).join("")}</div>
+          <div class="chips" id="areaChips" style="margin-top:12px">${[...refs].map((r) =>
+            `<button type="button" class="chip chip-x" data-rm="${esc(r)}">${esc(refName(r))} ×</button>`).join("")}</div>
         </div>
 
         <div class="box">
           <h2>Услуги и цены *</h2>
           <p class="hint">Укажите цену за единицу. Пустое поле — эту услугу не оказываете</p>
           <table class="prices-edit"><tbody>
-            ${m.services.map((s) => `<tr class="${c.prices[s.key] ? "on" : ""}">
+            ${m.services.map((s, i) => `${s.group && s.group !== m.services[i - 1]?.group ? `<tr class="grp"><th colspan="3">${esc(s.group)}</th></tr>` : ""}<tr class="${c.prices[s.key] ? "on" : ""}">
               <td>${esc(s.name)}</td>
               <td style="text-align:right"><input name="price_${esc(s.key)}" inputmode="numeric" value="${esc(c.prices[s.key] ?? "")}" placeholder="—"></td>
               <td class="unit">₽ / ${esc(s.unit)}</td></tr>`).join("")}
@@ -246,6 +258,16 @@ window.Editor = (() => {
         }
       });
 
+      el.querySelector("#cityPick").addEventListener("click", (e) => {
+        const id = e.target.closest("[data-city]")?.dataset.city;
+        if (id && id !== pickCity) { pickCity = id; rerenderKeep(); }
+      });
+      el.querySelector("#allCity").addEventListener("click", () => {
+        const next = new Set(refs);
+        if (next.has(pickCity)) next.delete(pickCity);
+        else { [...next].filter((r) => cityOf(r) === pickCity).forEach((r) => next.delete(r)); next.add(pickCity); }
+        setAreas(next);
+      });
       el.querySelector("#groupChips").addEventListener("click", (e) => {
         const g = e.target.closest("[data-g]")?.dataset.g;
         if (!g) return;
@@ -260,11 +282,6 @@ window.Editor = (() => {
       el.querySelector("#areaChips").addEventListener("click", (e) => {
         const r = e.target.closest("[data-rm]")?.dataset.rm;
         if (r) { const next = new Set(refs); next.delete(r); setAreas(next); }
-      });
-      el.querySelector("#allMoscow").addEventListener("click", () => {
-        const next = new Set(refs);
-        m.groups.filter((g) => g.id !== "МО").forEach((g) => { next.add(g.id); groupAreas[g.id].forEach((id) => next.delete(id)); });
-        setAreas(next);
       });
       el.querySelector("#clearAreas").addEventListener("click", () => setAreas(new Set()));
 

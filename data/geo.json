@@ -1,0 +1,3231 @@
+{
+ "source": "© OpenStreetMap contributors (ODbL), 2026-12-28",
+ "cities": [
+  {
+   "id": "msk",
+   "name": "Москва",
+   "groups": [
+    {
+     "id": "msk-tsao",
+     "short": "ЦАО",
+     "name": "Центральный административный округ"
+    },
+    {
+     "id": "msk-sao",
+     "short": "САО",
+     "name": "Северный административный округ"
+    },
+    {
+     "id": "msk-svao",
+     "short": "СВАО",
+     "name": "Северо-Восточный административный округ"
+    },
+    {
+     "id": "msk-vao",
+     "short": "ВАО",
+     "name": "Восточный административный округ"
+    },
+    {
+     "id": "msk-yuvao",
+     "short": "ЮВАО",
+     "name": "Юго-Восточный административный округ"
+    },
+    {
+     "id": "msk-yuao",
+     "short": "ЮАО",
+     "name": "Южный административный округ"
+    },
+    {
+     "id": "msk-yuzao",
+     "short": "ЮЗАО",
+     "name": "Юго-Западный административный округ"
+    },
+    {
+     "id": "msk-zao",
+     "short": "ЗАО",
+     "name": "Западный административный округ"
+    },
+    {
+     "id": "msk-szao",
+     "short": "СЗАО",
+     "name": "Северо-Западный административный округ"
+    },
+    {
+     "id": "msk-zelao",
+     "short": "ЗелАО",
+     "name": "Зеленоградский административный округ"
+    },
+    {
+     "id": "msk-nao",
+     "short": "НАО",
+     "name": "Новомосковский административный округ"
+    },
+    {
+     "id": "msk-tao",
+     "short": "ТАО",
+     "name": "Троицкий административный округ"
+    }
+   ],
+   "areas": [
+    {
+     "id": "msk-akademicheskiy",
+     "name": "Академический",
+     "group": "msk-yuzao",
+     "metro": [
+      {
+       "name": "Академическая",
+       "colours": [
+        "#f58631",
+        "#03795f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-alekseevskiy",
+     "name": "Алексеевский",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "Алексеевская",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-altufevskiy",
+     "name": "Алтуфьевский",
+     "group": "msk-svao",
+     "metro": []
+    },
+    {
+     "id": "msk-arbat",
+     "name": "Арбат",
+     "group": "msk-tsao",
+     "metro": [
+      {
+       "name": "Александровский сад",
+       "colours": [
+        "#1ebcef"
+       ]
+      },
+      {
+       "name": "Арбатская",
+       "colours": [
+        "#0072ba",
+        "#1ebcef"
+       ]
+      },
+      {
+       "name": "Боровицкая",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Смоленская",
+       "colours": [
+        "#0072ba",
+        "#1ebcef"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-aeroport",
+     "name": "Аэропорт",
+     "group": "msk-sao",
+     "metro": [
+      {
+       "name": "Аэропорт",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Динамо",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Петровский парк",
+       "colours": [
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Сокол",
+       "colours": [
+        "#4baf4f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-babushkinskiy",
+     "name": "Бабушкинский",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "Бабушкинская",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-basmannyy",
+     "name": "Басманный",
+     "group": "msk-tsao",
+     "metro": [
+      {
+       "name": "Бауманская",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Курская",
+       "colours": [
+        "#8d5b2d",
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Чкаловская",
+       "colours": [
+        "#b4d445"
+       ]
+      },
+      {
+       "name": "Электрозаводская",
+       "colours": [
+        "#82c0c0",
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-begovoy",
+     "name": "Беговой",
+     "group": "msk-sao",
+     "metro": []
+    },
+    {
+     "id": "msk-bekasovo",
+     "name": "Бекасово",
+     "group": "msk-tao",
+     "metro": []
+    },
+    {
+     "id": "msk-beskudnikovskiy",
+     "name": "Бескудниковский",
+     "group": "msk-sao",
+     "metro": [
+      {
+       "name": "Селигерская",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-bibirevo",
+     "name": "Бибирево",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "Алтуфьево",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Бибирево",
+       "colours": [
+        "#a0a2a3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-biryulevo-vostochnoe",
+     "name": "Бирюлёво Восточное",
+     "group": "msk-yuao",
+     "metro": []
+    },
+    {
+     "id": "msk-biryulevo-zapadnoe",
+     "name": "Бирюлёво Западное",
+     "group": "msk-yuao",
+     "metro": []
+    },
+    {
+     "id": "msk-bogorodskoe",
+     "name": "Богородское",
+     "group": "msk-vao",
+     "metro": [
+      {
+       "name": "Бульвар Рокоссовского",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-brateevo",
+     "name": "Братеево",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Алма-Атинская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Борисово",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-butyrskiy",
+     "name": "Бутырский",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "Бутырская",
+       "colours": [
+        "#b4d445"
+       ]
+      },
+      {
+       "name": "Дмитровская",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Савёловская",
+       "colours": [
+        "#a0a2a3",
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Фонвизинская",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-veshnyaki",
+     "name": "Вешняки",
+     "group": "msk-vao",
+     "metro": []
+    },
+    {
+     "id": "msk-vnukovo",
+     "name": "Внуково",
+     "group": "msk-nao",
+     "metro": [
+      {
+       "name": "Аэропорт Внуково",
+       "colours": [
+        "#ffcd1c"
+       ]
+      },
+      {
+       "name": "Пыхтино",
+       "colours": [
+        "#ffcd1c"
+       ]
+      },
+      {
+       "name": "Рассказовка",
+       "colours": [
+        "#ffcd1c"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-voykovskiy",
+     "name": "Войковский",
+     "group": "msk-sao",
+     "metro": [
+      {
+       "name": "Войковская",
+       "colours": [
+        "#4baf4f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-voronovo",
+     "name": "Вороново",
+     "group": "msk-tao",
+     "metro": []
+    },
+    {
+     "id": "msk-vostochnoe-degunino",
+     "name": "Восточное Дегунино",
+     "group": "msk-sao",
+     "metro": [
+      {
+       "name": "Яхромская",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-vostochnoe-izmaylovo",
+     "name": "Восточное Измайлово",
+     "group": "msk-vao",
+     "metro": []
+    },
+    {
+     "id": "msk-vostochnyy",
+     "name": "Восточный",
+     "group": "msk-vao",
+     "metro": []
+    },
+    {
+     "id": "msk-vyhino-zhulebino",
+     "name": "Выхино-Жулебино",
+     "group": "msk-yuvao",
+     "metro": [
+      {
+       "name": "Выхино",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Жулебино",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Косино",
+       "colours": [
+        "#ffcbdb"
+       ]
+      },
+      {
+       "name": "Лермонтовский проспект",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Юго-Восточная",
+       "colours": [
+        "#ffcbdb"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-gagarinskiy",
+     "name": "Гагаринский",
+     "group": "msk-yuzao",
+     "metro": [
+      {
+       "name": "Вавиловская",
+       "colours": [
+        "#03795f"
+       ]
+      },
+      {
+       "name": "Ленинский проспект",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-golovinskiy",
+     "name": "Головинский",
+     "group": "msk-sao",
+     "metro": [
+      {
+       "name": "Водный стадион",
+       "colours": [
+        "#4baf4f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-golyanovo",
+     "name": "Гольяново",
+     "group": "msk-vao",
+     "metro": []
+    },
+    {
+     "id": "msk-danilovskiy",
+     "name": "Даниловский",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Автозаводская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "ЗИЛ",
+       "colours": [
+        "#03795f"
+       ]
+      },
+      {
+       "name": "Технопарк",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Тульская",
+       "colours": [
+        "#a0a2a3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-dmitrovskiy",
+     "name": "Дмитровский",
+     "group": "msk-sao",
+     "metro": [
+      {
+       "name": "Лианозово",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-donskoy",
+     "name": "Донской",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Крымская",
+       "colours": [
+        "#03795f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-dorogomilovo",
+     "name": "Дорогомилово",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Киевская",
+       "colours": [
+        "#1ebcef",
+        "#8d5b2d",
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Кутузовская",
+       "colours": [
+        "#1ebcef"
+       ]
+      },
+      {
+       "name": "Минская",
+       "colours": [
+        "#ffcd1c"
+       ]
+      },
+      {
+       "name": "Парк Победы",
+       "colours": [
+        "#ffcd1c",
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Студенческая",
+       "colours": [
+        "#1ebcef"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-zamoskvoreche",
+     "name": "Замоскворечье",
+     "group": "msk-tsao",
+     "metro": [
+      {
+       "name": "Добрынинская",
+       "colours": [
+        "#8d5b2d"
+       ]
+      },
+      {
+       "name": "Новокузнецкая",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Павелецкая",
+       "colours": [
+        "#4baf4f",
+        "#8d5b2d"
+       ]
+      },
+      {
+       "name": "Серпуховская",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Третьяковская",
+       "colours": [
+        "#f58631",
+        "#ffcd1c"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-zapadnoe-degunino",
+     "name": "Западное Дегунино",
+     "group": "msk-sao",
+     "metro": [
+      {
+       "name": "Верхние Лихоборы",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-zyuzino",
+     "name": "Зюзино",
+     "group": "msk-yuzao",
+     "metro": [
+      {
+       "name": "Зюзино",
+       "colours": [
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Каховская",
+       "colours": [
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Нахимовский проспект",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Севастопольская",
+       "colours": [
+        "#a0a2a3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-zyablikovo",
+     "name": "Зябликово",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Зябликово",
+       "colours": [
+        "#b4d445"
+       ]
+      },
+      {
+       "name": "Красногвардейская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Шипиловская",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-ivanovskoe",
+     "name": "Ивановское",
+     "group": "msk-vao",
+     "metro": []
+    },
+    {
+     "id": "msk-izmaylovo",
+     "name": "Измайлово",
+     "group": "msk-vao",
+     "metro": [
+      {
+       "name": "Измайловская",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Партизанская",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Первомайская",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-kapotnya",
+     "name": "Капотня",
+     "group": "msk-yuvao",
+     "metro": []
+    },
+    {
+     "id": "msk-kommunarka",
+     "name": "Коммунарка",
+     "group": "msk-nao",
+     "metro": [
+      {
+       "name": "Коммунарка",
+       "colours": [
+        "#03795f"
+       ]
+      },
+      {
+       "name": "Корниловская",
+       "colours": [
+        "#03795f"
+       ]
+      },
+      {
+       "name": "Новомосковская",
+       "colours": [
+        "#e42313",
+        "#03795f"
+       ]
+      },
+      {
+       "name": "Ольховая",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Потапово",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Прокшино",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Саларьево",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Тютчевская",
+       "colours": [
+        "#03795f"
+       ]
+      },
+      {
+       "name": "Филатов Луг",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-konkovo",
+     "name": "Коньково",
+     "group": "msk-yuzao",
+     "metro": [
+      {
+       "name": "Беляево",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Университет дружбы народов",
+       "colours": [
+        "#03795f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-koptevo",
+     "name": "Коптево",
+     "group": "msk-sao",
+     "metro": []
+    },
+    {
+     "id": "msk-kosino-uhtomskiy",
+     "name": "Косино-Ухтомский",
+     "group": "msk-vao",
+     "metro": [
+      {
+       "name": "Лухмановская",
+       "colours": [
+        "#ffcbdb"
+       ]
+      },
+      {
+       "name": "Улица Дмитриевского",
+       "colours": [
+        "#ffcbdb"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-kotlovka",
+     "name": "Котловка",
+     "group": "msk-yuzao",
+     "metro": []
+    },
+    {
+     "id": "msk-krasnopahorskiy",
+     "name": "Краснопахорский",
+     "group": "msk-tao",
+     "metro": []
+    },
+    {
+     "id": "msk-krasnoselskiy",
+     "name": "Красносельский",
+     "group": "msk-tsao",
+     "metro": [
+      {
+       "name": "Комсомольская",
+       "colours": [
+        "#e42313",
+        "#8d5b2d"
+       ]
+      },
+      {
+       "name": "Красносельская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Красные Ворота",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Сретенский бульвар",
+       "colours": [
+        "#b4d445"
+       ]
+      },
+      {
+       "name": "Тургеневская",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Чистые пруды",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-krylatskoe",
+     "name": "Крылатское",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Крылатское",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-kryukovo",
+     "name": "Крюково",
+     "group": "msk-zelao",
+     "metro": []
+    },
+    {
+     "id": "msk-kuzminki",
+     "name": "Кузьминки",
+     "group": "msk-yuvao",
+     "metro": [
+      {
+       "name": "Кузьминки",
+       "colours": [
+        "#943e90"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-kuntsevo",
+     "name": "Кунцево",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Кунцевская",
+       "colours": [
+        "#82c0c0",
+        "#0072ba",
+        "#1ebcef"
+       ]
+      },
+      {
+       "name": "Молодёжная",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-kurkino",
+     "name": "Куркино",
+     "group": "msk-szao",
+     "metro": []
+    },
+    {
+     "id": "msk-levoberezhnyy",
+     "name": "Левобережный",
+     "group": "msk-sao",
+     "metro": [
+      {
+       "name": "Беломорская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Речной вокзал",
+       "colours": [
+        "#4baf4f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-lefortovo",
+     "name": "Лефортово",
+     "group": "msk-yuvao",
+     "metro": [
+      {
+       "name": "Лефортово",
+       "colours": [
+        "#82c0c0"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-lianozovo",
+     "name": "Лианозово",
+     "group": "msk-svao",
+     "metro": []
+    },
+    {
+     "id": "msk-lomonosovskiy",
+     "name": "Ломоносовский",
+     "group": "msk-yuzao",
+     "metro": []
+    },
+    {
+     "id": "msk-losinoostrovskiy",
+     "name": "Лосиноостровский",
+     "group": "msk-svao",
+     "metro": []
+    },
+    {
+     "id": "msk-lyublino",
+     "name": "Люблино",
+     "group": "msk-yuvao",
+     "metro": [
+      {
+       "name": "Люблино",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-marfino",
+     "name": "Марфино",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "Владыкино",
+       "colours": [
+        "#a0a2a3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-marina-roscha",
+     "name": "Марьина Роща",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "Марьина Роща",
+       "colours": [
+        "#b4d445",
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Рижская",
+       "colours": [
+        "#82c0c0",
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-marino",
+     "name": "Марьино",
+     "group": "msk-yuvao",
+     "metro": [
+      {
+       "name": "Братиславская",
+       "colours": [
+        "#b4d445"
+       ]
+      },
+      {
+       "name": "Марьино",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-matushkino",
+     "name": "Матушкино",
+     "group": "msk-zelao",
+     "metro": []
+    },
+    {
+     "id": "msk-metrogorodok",
+     "name": "Метрогородок",
+     "group": "msk-vao",
+     "metro": []
+    },
+    {
+     "id": "msk-meschanskiy",
+     "name": "Мещанский",
+     "group": "msk-tsao",
+     "metro": [
+      {
+       "name": "Кузнецкий Мост",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Проспект Мира",
+       "colours": [
+        "#f58631",
+        "#8d5b2d"
+       ]
+      },
+      {
+       "name": "Сухаревская",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-mitino",
+     "name": "Митино",
+     "group": "msk-szao",
+     "metro": [
+      {
+       "name": "Волоколамская",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Митино",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Пятницкое шоссе",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-mozhayskiy",
+     "name": "Можайский",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Давыдково",
+       "colours": [
+        "#82c0c0"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-molzhaninovskiy",
+     "name": "Молжаниновский",
+     "group": "msk-sao",
+     "metro": []
+    },
+    {
+     "id": "msk-moskvoreche-saburovo",
+     "name": "Москворечье-Сабурово",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Каширская",
+       "colours": []
+      }
+     ]
+    },
+    {
+     "id": "msk-nagatino-sadovniki",
+     "name": "Нагатино-Садовники",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Коломенская",
+       "colours": [
+        "#4baf4f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-nagatinskiy-zaton",
+     "name": "Нагатинский Затон",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Кленовый бульвар",
+       "colours": [
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Нагатинский Затон",
+       "colours": [
+        "#82c0c0"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-nagornyy",
+     "name": "Нагорный",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Варшавская",
+       "colours": [
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Нагатинская",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Нагорная",
+       "colours": [
+        "#a0a2a3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-nekrasovka",
+     "name": "Некрасовка",
+     "group": "msk-yuvao",
+     "metro": [
+      {
+       "name": "Некрасовка",
+       "colours": [
+        "#ffcbdb"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-nizhegorodskiy",
+     "name": "Нижегородский",
+     "group": "msk-yuvao",
+     "metro": [
+      {
+       "name": "Нижегородская",
+       "colours": [
+        "#ffcbdb",
+        "#82c0c0"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-novo-peredelkino",
+     "name": "Ново-Переделкино",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Боровское шоссе",
+       "colours": [
+        "#ffcd1c"
+       ]
+      },
+      {
+       "name": "Новопеределкино",
+       "colours": [
+        "#ffcd1c"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-novogireevo",
+     "name": "Новогиреево",
+     "group": "msk-vao",
+     "metro": [
+      {
+       "name": "Новогиреево",
+       "colours": [
+        "#ffcd1c"
+       ]
+      },
+      {
+       "name": "Перово",
+       "colours": [
+        "#ffcd1c"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-novokosino",
+     "name": "Новокосино",
+     "group": "msk-vao",
+     "metro": [
+      {
+       "name": "Новокосино",
+       "colours": [
+        "#ffcd1c"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-obruchevskiy",
+     "name": "Обручевский",
+     "group": "msk-yuzao",
+     "metro": [
+      {
+       "name": "Воронцовская",
+       "colours": [
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Новаторская",
+       "colours": [
+        "#82c0c0",
+        "#03795f"
+       ]
+      },
+      {
+       "name": "Новые Черёмушки",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-orehovo-borisovo-severnoe",
+     "name": "Орехово-Борисово Северное",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Орехово",
+       "colours": [
+        "#4baf4f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-orehovo-borisovo-yuzhnoe",
+     "name": "Орехово-Борисово Южное",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Домодедовская",
+       "colours": [
+        "#4baf4f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-ostankinskiy",
+     "name": "Останкинский",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "ВДНХ",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-otradnoe",
+     "name": "Отрадное",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "Отрадное",
+       "colours": [
+        "#a0a2a3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-ochakovo-matveevskoe",
+     "name": "Очаково-Матвеевское",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Аминьевская",
+       "colours": [
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Озёрная",
+       "colours": [
+        "#ffcd1c"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-perovo",
+     "name": "Перово",
+     "group": "msk-vao",
+     "metro": [
+      {
+       "name": "Шоссе Энтузиастов",
+       "colours": [
+        "#ffcd1c"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-pechatniki",
+     "name": "Печатники",
+     "group": "msk-yuvao",
+     "metro": [
+      {
+       "name": "Печатники",
+       "colours": [
+        "#b4d445",
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Текстильщики",
+       "colours": [
+        "#82c0c0",
+        "#943e90"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-pokrovskoe-streshnevo",
+     "name": "Покровское-Стрешнево",
+     "group": "msk-szao",
+     "metro": [
+      {
+       "name": "Спартак",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Тушинская",
+       "colours": [
+        "#943e90"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-preobrazhenskoe",
+     "name": "Преображенское",
+     "group": "msk-vao",
+     "metro": [
+      {
+       "name": "Преображенская площадь",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Черкизовская",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-presnenskiy",
+     "name": "Пресненский",
+     "group": "msk-tsao",
+     "metro": [
+      {
+       "name": "Баррикадная",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Деловой центр",
+       "colours": [
+        "#1ebcef",
+        "#ffcd1c",
+        "#474a51"
+       ]
+      },
+      {
+       "name": "Краснопресненская",
+       "colours": [
+        "#8d5b2d"
+       ]
+      },
+      {
+       "name": "Москва-Сити",
+       "colours": [
+        "#1ebcef"
+       ]
+      },
+      {
+       "name": "Улица 1905 года",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Шелепиха",
+       "colours": [
+        "#474a51"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-prospekt-vernadskogo",
+     "name": "Проспект Вернадского",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Проспект Вернадского",
+       "colours": [
+        "#e42313",
+        "#82c0c0"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-ramenki",
+     "name": "Раменки",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Ломоносовский проспект",
+       "colours": [
+        "#ffcd1c"
+       ]
+      },
+      {
+       "name": "Мичуринский проспект",
+       "colours": [
+        "#ffcd1c",
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Раменки",
+       "colours": [
+        "#ffcd1c"
+       ]
+      },
+      {
+       "name": "Университет",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-rostokino",
+     "name": "Ростокино",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "Ботанический сад",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-ryazanskiy",
+     "name": "Рязанский",
+     "group": "msk-yuvao",
+     "metro": [
+      {
+       "name": "Окская",
+       "colours": [
+        "#ffcbdb"
+       ]
+      },
+      {
+       "name": "Рязанский проспект",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Стахановская",
+       "colours": [
+        "#ffcbdb"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-savelki",
+     "name": "Савёлки",
+     "group": "msk-zelao",
+     "metro": []
+    },
+    {
+     "id": "msk-savelovskiy",
+     "name": "Савёловский",
+     "group": "msk-sao",
+     "metro": []
+    },
+    {
+     "id": "msk-sviblovo",
+     "name": "Свиблово",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "Свиблово",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-severnoe-butovo",
+     "name": "Северное Бутово",
+     "group": "msk-yuzao",
+     "metro": [
+      {
+       "name": "Бульвар Дмитрия Донского",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Улица Старокачаловская",
+       "colours": [
+        "#bac8e8"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-severnoe-izmaylovo",
+     "name": "Северное Измайлово",
+     "group": "msk-vao",
+     "metro": [
+      {
+       "name": "Щёлковская",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-severnoe-medvedkovo",
+     "name": "Северное Медведково",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "Медведково",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-severnoe-tushino",
+     "name": "Северное Тушино",
+     "group": "msk-szao",
+     "metro": [
+      {
+       "name": "Планерная",
+       "colours": [
+        "#943e90"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-severnyy",
+     "name": "Северный",
+     "group": "msk-svao",
+     "metro": [
+      {
+       "name": "Физтех",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-silino",
+     "name": "Силино",
+     "group": "msk-zelao",
+     "metro": []
+    },
+    {
+     "id": "msk-sokol",
+     "name": "Сокол",
+     "group": "msk-sao",
+     "metro": []
+    },
+    {
+     "id": "msk-sokolinaya-gora",
+     "name": "Соколиная Гора",
+     "group": "msk-vao",
+     "metro": [
+      {
+       "name": "Авиамоторная",
+       "colours": [
+        "#ffcd1c",
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Семёновская",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-sokolniki",
+     "name": "Сокольники",
+     "group": "msk-vao",
+     "metro": [
+      {
+       "name": "Сокольники",
+       "colours": [
+        "#e42313",
+        "#82c0c0"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-solntsevo",
+     "name": "Солнцево",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Говорово",
+       "colours": [
+        "#ffcd1c"
+       ]
+      },
+      {
+       "name": "Румянцево",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Солнцево",
+       "colours": [
+        "#ffcd1c"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-staroe-kryukovo",
+     "name": "Старое Крюково",
+     "group": "msk-zelao",
+     "metro": []
+    },
+    {
+     "id": "msk-strogino",
+     "name": "Строгино",
+     "group": "msk-szao",
+     "metro": [
+      {
+       "name": "Строгино",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-taganskiy",
+     "name": "Таганский",
+     "group": "msk-tsao",
+     "metro": [
+      {
+       "name": "Крестьянская Застава",
+       "colours": [
+        "#b4d445"
+       ]
+      },
+      {
+       "name": "Марксистская",
+       "colours": [
+        "#ffcd1c"
+       ]
+      },
+      {
+       "name": "Площадь Ильича",
+       "colours": [
+        "#ffcd1c"
+       ]
+      },
+      {
+       "name": "Пролетарская",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Римская",
+       "colours": [
+        "#b4d445"
+       ]
+      },
+      {
+       "name": "Таганская",
+       "colours": [
+        "#943e90",
+        "#8d5b2d"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-tverskoy",
+     "name": "Тверской",
+     "group": "msk-tsao",
+     "metro": [
+      {
+       "name": "Белорусская",
+       "colours": [
+        "#4baf4f",
+        "#8d5b2d"
+       ]
+      },
+      {
+       "name": "Библиотека имени Ленина",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Достоевская",
+       "colours": [
+        "#b4d445"
+       ]
+      },
+      {
+       "name": "Китай-город",
+       "colours": []
+      },
+      {
+       "name": "Лубянка",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Маяковская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Менделеевская",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Новослободская",
+       "colours": [
+        "#8d5b2d"
+       ]
+      },
+      {
+       "name": "Охотный ряд",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Площадь Революции",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Пушкинская",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Тверская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Театральная",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Трубная",
+       "colours": [
+        "#b4d445"
+       ]
+      },
+      {
+       "name": "Цветной бульвар",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Чеховская",
+       "colours": [
+        "#a0a2a3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-tekstilschiki",
+     "name": "Текстильщики",
+     "group": "msk-yuvao",
+     "metro": [
+      {
+       "name": "Волжская",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-teplyy-stan",
+     "name": "Тёплый Стан",
+     "group": "msk-yuzao",
+     "metro": [
+      {
+       "name": "Генерала Тюленева",
+       "colours": [
+        "#03795f"
+       ]
+      },
+      {
+       "name": "Коньково",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-timiryazevskiy",
+     "name": "Тимирязевский",
+     "group": "msk-sao",
+     "metro": [
+      {
+       "name": "Окружная",
+       "colours": [
+        "#b4d445"
+       ]
+      },
+      {
+       "name": "Петровско-Разумовская",
+       "colours": [
+        "#b4d445",
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Тимирязевская",
+       "colours": [
+        "#a0a2a3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-troitsk",
+     "name": "Троицк",
+     "group": "msk-tao",
+     "metro": []
+    },
+    {
+     "id": "msk-troparevo-nikulino",
+     "name": "Тропарёво-Никулино",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Тропарёво",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Юго-Западная",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-filevskiy-park",
+     "name": "Филёвский Парк",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Багратионовская",
+       "colours": [
+        "#1ebcef"
+       ]
+      },
+      {
+       "name": "Фили",
+       "colours": [
+        "#1ebcef"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-fili-davydkovo",
+     "name": "Фили-Давыдково",
+     "group": "msk-zao",
+     "metro": [
+      {
+       "name": "Пионерская",
+       "colours": [
+        "#1ebcef"
+       ]
+      },
+      {
+       "name": "Славянский бульвар",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Филёвский парк",
+       "colours": [
+        "#1ebcef"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-filimonkovskiy",
+     "name": "Филимонковский",
+     "group": "msk-nao",
+     "metro": []
+    },
+    {
+     "id": "msk-hamovniki",
+     "name": "Хамовники",
+     "group": "msk-tsao",
+     "metro": [
+      {
+       "name": "Воробьёвы горы",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Кропоткинская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Парк Культуры",
+       "colours": [
+        "#8d5b2d",
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Спортивная",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Фрунзенская",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-hovrino",
+     "name": "Ховрино",
+     "group": "msk-sao",
+     "metro": [
+      {
+       "name": "Ховрино",
+       "colours": [
+        "#4baf4f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-horoshevo-mnevniki",
+     "name": "Хорошёво-Мнёвники",
+     "group": "msk-szao",
+     "metro": [
+      {
+       "name": "Бульвар Генерала Карбышева",
+       "colours": [
+        "#474a51"
+       ]
+      },
+      {
+       "name": "Звенигородская",
+       "colours": [
+        "#474a51"
+       ]
+      },
+      {
+       "name": "Мнёвники",
+       "colours": [
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "Народное Ополчение",
+       "colours": [
+        "#82c0c0",
+        "#474a51"
+       ]
+      },
+      {
+       "name": "Терехово",
+       "colours": [
+        "#82c0c0"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-horoshevskiy",
+     "name": "Хорошёвский",
+     "group": "msk-sao",
+     "metro": [
+      {
+       "name": "Беговая",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Полежаевская",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Хорошёвская",
+       "colours": [
+        "#82c0c0"
+       ]
+      },
+      {
+       "name": "ЦСКА",
+       "colours": [
+        "#82c0c0"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-tsaritsyno",
+     "name": "Царицыно",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Кантемировская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Царицыно",
+       "colours": [
+        "#4baf4f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-cheremushki",
+     "name": "Черёмушки",
+     "group": "msk-yuzao",
+     "metro": [
+      {
+       "name": "Калужская",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Профсоюзная",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-chertanovo-severnoe",
+     "name": "Чертаново Северное",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Чертановская",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Южная",
+       "colours": [
+        "#a0a2a3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-chertanovo-tsentralnoe",
+     "name": "Чертаново Центральное",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Пражская",
+       "colours": [
+        "#a0a2a3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-chertanovo-yuzhnoe",
+     "name": "Чертаново Южное",
+     "group": "msk-yuao",
+     "metro": [
+      {
+       "name": "Аннино",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Лесопарковая",
+       "colours": [
+        "#bac8e8"
+       ]
+      },
+      {
+       "name": "Улица Академика Янгеля",
+       "colours": [
+        "#a0a2a3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-scherbinka",
+     "name": "Щербинка",
+     "group": "msk-nao",
+     "metro": []
+    },
+    {
+     "id": "msk-schukino",
+     "name": "Щукино",
+     "group": "msk-szao",
+     "metro": [
+      {
+       "name": "Октябрьское Поле",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Щукинская",
+       "colours": [
+        "#943e90"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-yuzhnoe-butovo",
+     "name": "Южное Бутово",
+     "group": "msk-yuzao",
+     "metro": [
+      {
+       "name": "Бульвар Адмирала Ушакова",
+       "colours": [
+        "#bac8e8"
+       ]
+      },
+      {
+       "name": "Бунинская аллея",
+       "colours": [
+        "#bac8e8"
+       ]
+      },
+      {
+       "name": "Улица Горчакова",
+       "colours": [
+        "#bac8e8"
+       ]
+      },
+      {
+       "name": "Улица Скобелевская",
+       "colours": [
+        "#bac8e8"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-yuzhnoe-medvedkovo",
+     "name": "Южное Медведково",
+     "group": "msk-svao",
+     "metro": []
+    },
+    {
+     "id": "msk-yuzhnoe-tushino",
+     "name": "Южное Тушино",
+     "group": "msk-szao",
+     "metro": [
+      {
+       "name": "Сходненская",
+       "colours": [
+        "#943e90"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-yuzhnoportovyy",
+     "name": "Южнопортовый",
+     "group": "msk-yuvao",
+     "metro": [
+      {
+       "name": "Волгоградский проспект",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Дубровка",
+       "colours": [
+        "#b4d445"
+       ]
+      },
+      {
+       "name": "Кожуховская",
+       "colours": [
+        "#b4d445"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-yakimanka",
+     "name": "Якиманка",
+     "group": "msk-tsao",
+     "metro": [
+      {
+       "name": "Октябрьская",
+       "colours": [
+        "#f58631",
+        "#8d5b2d"
+       ]
+      },
+      {
+       "name": "Полянка",
+       "colours": [
+        "#a0a2a3"
+       ]
+      },
+      {
+       "name": "Шаболовская",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "msk-yaroslavskiy",
+     "name": "Ярославский",
+     "group": "msk-svao",
+     "metro": []
+    },
+    {
+     "id": "msk-yasenevo",
+     "name": "Ясенево",
+     "group": "msk-yuzao",
+     "metro": [
+      {
+       "name": "Битцевский парк",
+       "colours": [
+        "#bac8e8"
+       ]
+      },
+      {
+       "name": "Новоясеневская",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Тёплый Стан",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Ясенево",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spb",
+   "name": "Санкт-Петербург",
+   "groups": [],
+   "areas": [
+    {
+     "id": "spb-admiralteyskiy-rayon",
+     "name": "Адмиралтейский район",
+     "metro": [
+      {
+       "name": "Балтийская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Звенигородская",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Пушкинская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Садовая",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Сенная площадь",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Спасская",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Технологический институт 1",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Технологический институт 2",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-vasileostrovskiy-rayon",
+     "name": "Василеостровский район",
+     "metro": [
+      {
+       "name": "Василеостровская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Горный институт",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Приморская",
+       "colours": [
+        "#4baf4f"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-vyborgskiy-rayon",
+     "name": "Выборгский район",
+     "metro": [
+      {
+       "name": "Лесная",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Озерки",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Парнас",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Проспект Просвещения",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Удельная",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-kalininskiy-rayon",
+     "name": "Калининский район",
+     "metro": [
+      {
+       "name": "Академическая",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Выборгская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Гражданский проспект",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Площадь Ленина",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Площадь Мужества",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Политехническая",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-kirovskiy-rayon",
+     "name": "Кировский район",
+     "metro": [
+      {
+       "name": "Автово",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Кировский завод",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Ленинский проспект",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Нарвская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Проспект Ветеранов",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Путиловская",
+       "colours": [
+        "#8d5b2d"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-kolpinskiy-rayon",
+     "name": "Колпинский район",
+     "metro": []
+    },
+    {
+     "id": "spb-krasnogvardeyskiy-rayon",
+     "name": "Красногвардейский район",
+     "metro": [
+      {
+       "name": "Ладожская",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Новочеркасская",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-krasnoselskiy-rayon",
+     "name": "Красносельский район",
+     "metro": [
+      {
+       "name": "Юго-Западная",
+       "colours": [
+        "#8d5b2d"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-kronshtadtskiy-rayon",
+     "name": "Кронштадтский район",
+     "metro": []
+    },
+    {
+     "id": "spb-kurortnyy-rayon",
+     "name": "Курортный район",
+     "metro": []
+    },
+    {
+     "id": "spb-moskovskiy-rayon",
+     "name": "Московский район",
+     "metro": [
+      {
+       "name": "Звёздная",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Купчино",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Московская",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Московские ворота",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Электросила",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-nevskiy-rayon",
+     "name": "Невский район",
+     "metro": [
+      {
+       "name": "Елизаровская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Ломоносовская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Обухово",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Пролетарская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Проспект Большевиков",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Рыбацкое",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Улица Дыбенко",
+       "colours": [
+        "#f58631"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-petrogradskiy-rayon",
+     "name": "Петроградский район",
+     "metro": [
+      {
+       "name": "Горьковская",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Зенит",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Крестовский остров",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Петроградская",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Спортивная",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Чкаловская",
+       "colours": [
+        "#943e90"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-petrodvortsovyy-rayon",
+     "name": "Петродворцовый район",
+     "metro": []
+    },
+    {
+     "id": "spb-primorskiy-rayon",
+     "name": "Приморский район",
+     "metro": [
+      {
+       "name": "Беговая",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Комендантский проспект",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Пионерская",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Старая Деревня",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Чёрная речка",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-pushkinskiy-rayon",
+     "name": "Пушкинский район",
+     "metro": [
+      {
+       "name": "Шушары",
+       "colours": [
+        "#943e90"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-frunzenskiy-rayon",
+     "name": "Фрунзенский район",
+     "metro": [
+      {
+       "name": "Бухарестская",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Волковская",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Дунайская",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Международная",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Обводный канал",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Проспект Славы",
+       "colours": [
+        "#943e90"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "spb-tsentralnyy-rayon",
+     "name": "Центральный район",
+     "metro": [
+      {
+       "name": "Адмиралтейская",
+       "colours": [
+        "#943e90"
+       ]
+      },
+      {
+       "name": "Владимирская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Гостиный двор",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Достоевская",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Лиговский проспект",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Маяковская",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Невский проспект",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Площадь Александра Невского 1",
+       "colours": [
+        "#4baf4f"
+       ]
+      },
+      {
+       "name": "Площадь Александра Невского 2",
+       "colours": [
+        "#f58631"
+       ]
+      },
+      {
+       "name": "Площадь Восстания",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Чернышевская",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nn",
+   "name": "Нижний Новгород",
+   "groups": [],
+   "areas": [
+    {
+     "id": "nn-avtozavodskiy-rayon",
+     "name": "Автозаводский район",
+     "metro": [
+      {
+       "name": "Автозаводская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Кировская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Комсомольская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Парк культуры",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nn-kanavinskiy-rayon",
+     "name": "Канавинский район",
+     "metro": [
+      {
+       "name": "Ленинская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Московская",
+       "colours": []
+      },
+      {
+       "name": "Стрелка",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Чкаловская",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nn-leninskiy-rayon",
+     "name": "Ленинский район",
+     "metro": [
+      {
+       "name": "Двигатель Революции",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Заречная",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Пролетарская",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nn-moskovskiy-rayon",
+     "name": "Московский район",
+     "metro": [
+      {
+       "name": "Буревестник",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Бурнаковская",
+       "colours": [
+        "#0072ba"
+       ]
+      },
+      {
+       "name": "Канавинская",
+       "colours": [
+        "#0072ba"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nn-nizhegorodskiy-rayon",
+     "name": "Нижегородский район",
+     "metro": [
+      {
+       "name": "Горьковская",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nn-priokskiy-rayon",
+     "name": "Приокский район",
+     "metro": []
+    },
+    {
+     "id": "nn-sovetskiy-rayon",
+     "name": "Советский район",
+     "metro": []
+    },
+    {
+     "id": "nn-sormovskiy-rayon",
+     "name": "Сормовский район",
+     "metro": []
+    }
+   ]
+  },
+  {
+   "id": "kzn",
+   "name": "Казань",
+   "groups": [],
+   "areas": [
+    {
+     "id": "kzn-aviastroitelnyy-rayon",
+     "name": "Авиастроительный район",
+     "metro": [
+      {
+       "name": "Авиастроительная",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kzn-vahitovskiy-rayon",
+     "name": "Вахитовский район",
+     "metro": [
+      {
+       "name": "Кремлёвская",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Площадь Габдуллы Тукая",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Суконная слобода",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kzn-kirovskiy-rayon",
+     "name": "Кировский район",
+     "metro": [
+      {
+       "name": "Козья слобода",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kzn-moskovskiy-rayon",
+     "name": "Московский район",
+     "metro": [
+      {
+       "name": "Северный вокзал",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Яшьлек",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kzn-novo-savinovskiy-rayon",
+     "name": "Ново-Савиновский район",
+     "metro": []
+    },
+    {
+     "id": "kzn-privolzhskiy-rayon",
+     "name": "Приволжский район",
+     "metro": [
+      {
+       "name": "Дубравная",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Проспект Победы",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kzn-sovetskiy-rayon",
+     "name": "Советский район",
+     "metro": [
+      {
+       "name": "Аметьево",
+       "colours": [
+        "#e42313"
+       ]
+      },
+      {
+       "name": "Горки",
+       "colours": [
+        "#e42313"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

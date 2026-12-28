@@ -32,13 +32,18 @@ for (const r of rows) {
   if (id && seen.has(id)) errors.push(`${where}: повторяется id ${id}`);
   seen.add(id);
 
+  // «Москва: Строгино, СЗАО, м. Пушкинская; Казань» — город перед двоеточием действует до «;»
   const refs = [];
-  for (const label of (r.areas || "").split(/[,;\n]/).map((s) => s.trim()).filter(Boolean)) {
-    const found = store.resolveAreaLabel(label);
-    if (found) refs.push(...found);
-    else {
-      const s = store.suggestArea(label);
-      errors.push(`${where}: неизвестный район «${label}».${s.length ? ` Может быть: ${s.join(", ")}?` : ""}`);
+  for (const part of (r.areas || "").split(/[;\n]/).map((x) => x.trim()).filter(Boolean)) {
+    const pre = /^([^:]+):\s*(.*)$/.exec(part);
+    const city = pre ? store.resolvePlace(pre[1]).city : null;
+    if (pre && !city) { errors.push(`${where}: неизвестный город «${pre[1]}»`); continue; }
+    const labels = (pre ? pre[2] : part).split(",").map((x) => x.trim()).filter(Boolean);
+    if (pre && !labels.length) { refs.push(city); continue; }
+    for (const label of labels) {
+      const found = store.resolvePlace(label, city);
+      if (found.refs) refs.push(...found.refs);
+      else errors.push(`${where}: ${found.error}.${found.hints?.length ? ` Может быть: ${found.hints.join(", ")}?` : ""}`);
     }
   }
 

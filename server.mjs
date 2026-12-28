@@ -176,8 +176,8 @@ const route = (method, pattern, handler, { limit = 64 * 1024, raw = false } = {}
   routes.push({ method, re: new RegExp("^" + pattern.replace(/:(\w+)/g, "(?<$1>[^/]+)") + "$"), handler, limit, raw });
 
 route("GET", "/api/meta", () => {
-  const { services, groups, areas } = store.meta();
-  return { services, groups, areas: areas.map(({ id, name, group }) => ({ id, name, group })) };
+  const { services, cities, groups, areas, metro } = store.meta();
+  return { services, cities, groups, areas, metro: metro.map(({ name, area }) => ({ name, area })) };
 });
 
 route("GET", "/api/me", ({ a }) => ({
