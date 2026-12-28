@@ -116,8 +116,7 @@ async function resolveRegions(input) {
 const DEVICES = { all: "DEVICE_ALL", desktop: "DEVICE_DESKTOP", phone: "DEVICE_PHONE", tablet: "DEVICE_TABLET" };
 const devicesParam = (d) => (d?.length ? d.map((x) => DEVICES[x] || x) : undefined);
 const num = (s) => Number(s || 0).toLocaleString("ru-RU");
-const pct = (s) => (s == null || s === "" ? "" : `${(Number(s) * (Number(s) <= 1 ? 100 : 1)).toFixed(3).replace(/\.?0+$/, "")}%`);
-const fix = (s) => (s == null || s === "" ? "" : String(Math.round(Number(s) * 100) / 100));
+const pct = (s) => (s == null || s === "" ? "" : `${+(Number(s) * 100).toFixed(3)}%`); // share приходит долей единицы
 const ymd = (d) => d.toISOString().slice(0, 10);
 const filters = (labels, devices) =>
   [labels.length ? `регионы: ${labels.join(", ")}` : "регионы: все", devices?.length ? `устройства: ${devices.join(", ")}` : null]
@@ -177,7 +176,7 @@ const TOOLS = [
       properties: {
         phrase: { type: "string" },
         period: { type: "string", enum: ["monthly", "weekly", "daily"], description: "По умолчанию monthly" },
-        from: { type: "string", description: "Начало, ГГГГ-ММ-ДД. По умолчанию: 2 года назад для monthly, 6 месяцев для weekly, 60 дней для daily" },
+        from: { type: "string", description: "Начало, ГГГГ-ММ-ДД. По умолчанию: 2 года назад для monthly, 6 месяцев для weekly, 55 дней для daily (API даёт дни не старше 60 дней)" },
         to: { type: "string", description: "Конец, ГГГГ-ММ-ДД. По умолчанию — последний завершённый период" },
         regions: regionsSchema,
         devices: devicesSchema,
@@ -198,7 +197,7 @@ const TOOLS = [
   },
   {
     name: "wordstat_regions",
-    description: "Распределение запросов по фразе по регионам или городам за 30 дней: число запросов, доля и индекс региональной популярности (индекс больше 1 (или 100) — в регионе ищут чаще, чем в среднем по России).",
+    description: "Распределение запросов по фразе по регионам или городам за 30 дней: число запросов, доля и индекс региональной популярности (индекс больше 100% — в регионе ищут чаще, чем в среднем по России).",
     inputSchema: {
       type: "object",
       properties: {
@@ -215,8 +214,8 @@ const TOOLS = [
       const rows = (d.results || [])
         .sort((a, b) => Number(b.count) - Number(a.count))
         .slice(0, limit)
-        .map((r) => [names?.byId.get(String(r.region))?.label || r.region, r.region, num(r.count), pct(r.share), fix(r.affinityIndex)]);
-      return `## Регионы по «${phrase}» (${type}, 30 дней)\n\n` + table(["Регион", "id", "Запросов", "Доля", "Affinity"], rows);
+        .map((r) => [names?.byId.get(String(r.region))?.label || r.region, r.region, num(r.count), pct(r.share), (r.affinityIndex == null ? "" : `${Math.round(Number(r.affinityIndex))}%`)]);
+      return `## Регионы по «${phrase}» (${type}, 30 дней)\n\n` + table(["Регион", "id", "Запросов", "Доля", "Индекс (100% = средний)"], rows);
     },
   },
   {
@@ -257,7 +256,7 @@ function periodRange(period, from, to) {
     a = monday(from ? parse(from) : utc(b.getUTCFullYear(), b.getUTCMonth() - 6, b.getUTCDate()));
   } else {
     b = to ? parse(to) : utc(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 1);
-    a = from ? parse(from) : utc(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() - 59);
+    a = from ? parse(from) : utc(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate() - 54);
   }
   if (a > b) throw new Error("Начало периода позже конца");
   return { fromDate: `${ymd(a)}T00:00:00Z`, toDate: `${ymd(b)}T23:59:59Z` };
