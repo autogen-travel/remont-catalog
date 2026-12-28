@@ -8,6 +8,8 @@
 //   DB_PATH         путь к базе (data/remont.db)
 //   BASE_URL        адрес сайта для sitemap/canonical
 //   COOKIE_SECURE=1 ставить cookie только по HTTPS (включите за HTTPS-прокси)
+//   HOST            адрес для прослушивания (127.0.0.1 — только локально, за nginx)
+//   TRUST_PROXY=1   брать IP клиента из X-Real-IP (только за своим прокси)
 //
 // ИИ-консультант (DeepSeek):
 //   DEEPSEEK_API_KEY    ключ API (platform.deepseek.com → API keys)
@@ -31,6 +33,8 @@ const PORT = Number(process.env.PORT) || 8080;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin"; // пустая строка — тоже «admin», а не вход без пароля
 const MASTER_CODE = process.env.MASTER_CODE ?? "1985";
 const COOKIE_SECURE = process.env.COOKIE_SECURE === "1";
+const HOST = process.env.HOST || undefined; // 127.0.0.1 — слушать только локально (за nginx)
+const TRUST_PROXY = process.env.TRUST_PROXY === "1";
 const DIST = fileURLToPath(new URL("./dist/", import.meta.url));
 const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
 
@@ -101,7 +105,9 @@ async function readJson(req, limit) {
   catch { throw new HttpError(400, "Некорректный JSON"); }
 }
 
-const ip = (req) => (req.headers["x-forwarded-for"]?.split(",")[0] ?? req.socket.remoteAddress ?? "").trim();
+// За прокси (nginx) адрес клиента берём из X-Real-IP, который ставит сам прокси.
+// Без TRUST_PROXY=1 заголовкам не верим: их может подделать любой клиент.
+const ip = (req) => ((TRUST_PROXY && req.headers["x-real-ip"]) || req.socket.remoteAddress || "").trim();
 
 // Простое ограничение частоты (в памяти): не больше max событий за windowMs на ключ
 const buckets = new Map();
@@ -445,7 +451,7 @@ const server = createServer(async (req, res) => {
 // ------------------------------------------------------------------ старт
 if (!store.listContractors().length) console.log("ℹ База пуста. Загрузите мастеров: npm run import");
 await buildSite(store);
-server.listen(PORT, () => {
+server.listen(PORT, HOST, () => {
   console.log(`\nКаталог:  http://localhost:${PORT}/`);
   console.log(`Админка:  http://localhost:${PORT}/admin/`);
   console.log(`Кабинет:  http://localhost:${PORT}/edit/`);
