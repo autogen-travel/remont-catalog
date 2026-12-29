@@ -30,7 +30,9 @@ h1, h2, h3 { line-height: 1.25; }
 /* Шапка */
 .header { background: #2b2622; color: #fff; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; flex-wrap: wrap; }
-.logo { font-weight: 700; font-size: 19px; text-decoration: none; }
+.logo { font-weight: 700; font-size: 19px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.logo img { border-radius: 7px; flex: none; }
+.header-inner > .logo { margin-right: auto; }
 .header-note { color: #c9cdd3; font-size: 14px; }
 
 .hero { padding: 28px 0 20px; }
@@ -404,4 +406,61 @@ input[type=search], select {
   .header-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 14px; width: calc(100% + 40px); }
   .header-nav::-webkit-scrollbar { display: none; }
   .header-nav a { padding: 6px 10px; white-space: nowrap; }
+}
+
+/* ---------- Выбор города в шапке ---------- */
+.geo-pick { position: relative; order: 1; }
+.header-nav { order: 2; }
+.geo-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 15px; color: #fff; cursor: pointer;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 6px 14px 6px 10px; }
+.geo-btn:hover { background: rgba(255,255,255,.14); }
+.geo-btn svg, .sec-chip svg[viewBox], .geo-master-where svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.geo-btn svg { stroke: #fdba74; }
+.geo-btn::after { content: ""; width: 6px; height: 6px; border: solid #c9c0b6; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); margin-left: 2px; }
+.geo-menu { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; min-width: 220px; margin: 0; padding: 6px; list-style: none;
+  background: #fff; color: var(--text); border-radius: 14px; box-shadow: 0 12px 36px rgba(0,0,0,.18); }
+.geo-menu a { display: block; padding: 9px 12px; border-radius: 9px; text-decoration: none; }
+.geo-menu a:hover { background: var(--accent-soft); }
+.geo-menu li[aria-selected=true] a { color: var(--accent-dark); font-weight: 600; }
+.geo-menu li[aria-selected=true] a::after { content: " ✓"; }
+
+/* Мастера по городам в боковой колонке статьи */
+.side-geo > b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+.side-geo p { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.side-geo a { font-size: 14px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: #fff; text-decoration: none; color: inherit; }
+.side-geo a:hover, .side-geo a.is-current { border-color: var(--accent); color: var(--accent-dark); }
+.side-geo a.is-current { background: var(--accent-soft); font-weight: 600; }
+
+/* ---------- Гео-страницы ---------- */
+.geo h2 { font-size: 24px; margin: 0 0 14px; letter-spacing: -.01em; }
+.geo section + section, .geo .podbor, .geo .geo-links { margin-top: 36px; }
+.geo-list-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
+.geo-list-head a { color: var(--accent-dark); font-size: 15px; text-decoration: none; }
+.geo-masters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+.geo-master { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.geo-master-head { display: flex; gap: 12px; align-items: center; text-decoration: none; }
+.geo-master-head .avatar { width: 52px; height: 52px; font-size: 18px; }
+.geo-master-head > span { display: grid; gap: 2px; }
+.geo-master-head:hover b { color: var(--accent-dark); }
+.geo-master-where { display: flex; gap: 6px; align-items: flex-start; margin: 0; }
+.geo-master .btn { margin-top: auto; }
+.geo-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.geo-fact { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; display: grid; gap: 2px; }
+.geo-fact b { font-size: 28px; letter-spacing: -.02em; color: var(--accent-dark); }
+.geo-facts-note { grid-column: 1 / -1; margin: 0; }
+.geo-areas p { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.geo-svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+.geo-svc { display: grid; gap: 4px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; text-decoration: none; transition: border-color .15s; }
+.geo-svc:hover { border-color: var(--accent); }
+.geo-svc:hover b { color: var(--accent-dark); }
+.geo-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; border-top: 1px solid var(--border); padding-top: 28px; }
+.geo-links h2 { font-size: 17px; margin: 0 0 10px; }
+.geo-links p { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.geo-links a { font-size: 14px; padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); text-decoration: none; color: inherit; }
+.geo-links a:hover { border-color: var(--accent); color: var(--accent-dark); }
+.geo-links small { color: var(--muted); margin-left: 3px; }
+@media (max-width: 700px) { .geo-facts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .header-inner > .logo { font-size: 17px; }
+  .geo-btn { font-size: 14px; padding: 5px 12px 5px 8px; }
 }

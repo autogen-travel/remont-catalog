@@ -67,6 +67,7 @@ const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8",
   ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml",
+  ".ico": "image/x-icon", ".webmanifest": "application/manifest+json",
 };
 
 class HttpError extends Error {
@@ -427,7 +428,12 @@ async function serveStatic(req, res, pathname) {
     const headers = { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream", "X-Content-Type-Options": "nosniff" };
     if (p.startsWith("/admin") || p.startsWith("/edit")) Object.assign(headers, { "X-Frame-Options": "DENY", "Cache-Control": "no-store" });
     else if (p.startsWith("/photos/")) headers["Cache-Control"] = "public, max-age=31536000, immutable";
+    else if (p.startsWith("/assets/tex/") || p.startsWith("/og/") || /^\/(favicon\.(ico|svg)|apple-touch-icon\.png|icon-\d+\.png)$/.test(p)) headers["Cache-Control"] = "public, max-age=604800";
     else headers["Cache-Control"] = "no-cache";
+    // ETag: при no-cache браузер переспрашивает и получает 304 вместо всего файла
+    const etag = `"${createHash("sha1").update(body).digest("base64url").slice(0, 16)}"`;
+    headers.ETag = etag;
+    if (req.headers["if-none-match"] === etag) { res.writeHead(304, headers); return res.end(); }
     res.writeHead(200, headers);
     res.end(req.method === "HEAD" ? undefined : body);
   } catch {

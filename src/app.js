@@ -107,8 +107,10 @@
     els.placeQ.value = "";
     closeList();
     try { localStorage.setItem("city", id); } catch {}
+    window.dispatchEvent(new CustomEvent("geo:changed", { detail: id }));
     render();
   }
+  window.addEventListener("geo:select", (e) => setCity(e.detail));
 
   // ---------- район или метро: подсказки ----------
   let options = [], active = -1;

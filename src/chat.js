@@ -12,6 +12,13 @@
   const GREETING = box.dataset.greeting || "Здравствуйте! Я помогу подобрать штукатура или маляра. Расскажите своими словами, что нужно сделать и в каком городе — термины знать не обязательно.";
   const STARTERS = box.dataset.starters ? JSON.parse(box.dataset.starters) : ["Выровнять стены", "Подготовить стены под покраску", "Поклеить обои", "Штукатурка в ванной", "Декоративная штукатурка"];
   const CONTEXT = box.dataset.context || "";
+  // город, выбранный на сайте, — консультанту, чтобы не переспрашивал
+  const CITY_IN = { msk: "Москва", spb: "Санкт-Петербург", nn: "Нижний Новгород", kzn: "Казань" };
+  const contextNow = () => {
+    let city = "";
+    try { city = CITY_IN[localStorage.getItem("city")] || ""; } catch {}
+    return [CONTEXT, city && `город, выбранный на сайте: ${city}`].filter(Boolean).join("; ");
+  };
   let token = localStorage.getItem(KEY);
   let busy = false;
 
@@ -133,7 +140,7 @@
     try {
       const res = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json", "X-Requested-With": "fetch" },
-        body: JSON.stringify({ token, text, ...(CONTEXT && { context: CONTEXT }) }),
+        body: JSON.stringify({ token, text, ...(contextNow() && { context: contextNow() }) }),
       });
       if (!res.ok || !res.headers.get("content-type")?.includes("event-stream")) {
         const data = await res.json().catch(() => ({}));
