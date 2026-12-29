@@ -10,7 +10,8 @@ import { parseFrontmatter } from "../lib/content.mjs";
 const ROOT = new URL("../", import.meta.url);
 const MODEL = process.env.WRITER_MODEL || "deepseek-v4-pro";
 const API = (process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com").replace(/\/$/, "");
-const plan = JSON.parse(readFileSync(new URL("content/plan.json", ROOT), "utf8"));
+const SITE = process.env.SITE || "shtukaturka"; // какой сайт сетки
+const plan = JSON.parse(readFileSync(new URL(`content/${SITE}/plan.json`, ROOT), "utf8"));
 const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const DRY = process.argv.includes("--dry");
 
@@ -121,7 +122,7 @@ async function complete(system, user) {
   }
 }
 
-const todo = plan.filter((p) => (args.length ? args.includes(p.slug) : !existsSync(new URL(`content/${p.section}/${p.slug}.md`, ROOT))));
+const todo = plan.filter((p) => (args.length ? args.includes(p.slug) : !existsSync(new URL(`content/${SITE}/${p.section}/${p.slug}.md`, ROOT))));
 if (DRY) { console.log(SYSTEM.replace("{words}", "1000–1500") + "\n\n=====\n\n" + userPrompt(todo[0])); process.exit(0); }
 
 let queue = [...todo];
@@ -129,7 +130,7 @@ const CONCURRENCY = Number(process.env.GEN_CONCURRENCY) || 4;
 await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
   while (queue.length) {
     const item = queue.shift();
-    const file = new URL(`content/${item.section}/${item.slug}.md`, ROOT);
+    const file = new URL(`content/${SITE}/${item.section}/${item.slug}.md`, ROOT);
     if (existsSync(file) && parseFrontmatter(readFileSync(file, "utf8")).meta.status === "published") { console.log(`= ${item.slug}: опубликован, пропускаю`); continue; }
     const t0 = Date.now();
     try {
@@ -139,7 +140,7 @@ await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
       const [, title, description, h1, body] = m;
       const fm = { title: title.trim(), h1: h1.trim(), description: description.trim(), query: item.query, service: item.service || "", calc: item.calc || "",
         status: "draft", updated: new Date().toISOString().slice(0, 10), order: item.order || "", starters: item.starters || "" };
-      mkdirSync(new URL(`content/${item.section}/`, ROOT), { recursive: true });
+      mkdirSync(new URL(`content/${SITE}/${item.section}/`, ROOT), { recursive: true });
       writeFileSync(file, "---\n" + Object.entries(fm).filter(([, v]) => v !== "").map(([k, v]) => `${k}: ${v}`).join("\n") + "\n---\n\n" + body.trim() + "\n");
       console.log(`✓ ${item.section}/${item.slug} — ${body.split(/\s+/).length} слов, ${Math.round((Date.now() - t0) / 1000)} с, токены ${usage?.prompt_tokens}/${usage?.completion_tokens}`);
     } catch (e) {

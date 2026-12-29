@@ -4,14 +4,15 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { parseFrontmatter, SECTIONS } from "../lib/content.mjs";
 
 const ROOT = new URL("../", import.meta.url);
-const plan = JSON.parse(readFileSync(new URL("content/plan.json", ROOT), "utf8"));
+const SITE = process.env.SITE || "shtukaturka"; // какой сайт сетки
+const plan = JSON.parse(readFileSync(new URL(`content/${SITE}/plan.json`, ROOT), "utf8"));
 const known = new Set(plan.map((p) => `/${p.section}/${p.slug}/`));
 for (const s of Object.keys(SECTIONS)) known.add(`/${s}/`);
 known.add("/");
 const BANNED = /в современном мире|не секрет|важно отметить|стоит отметить|играет (ключевую|важную) роль|в заключение|подводя итог|идеальн(ое|ый) решени|широкий ассортимент|высококачественн|уникальн/i;
 let problems = 0;
 for (const s of Object.keys(SECTIONS)) {
-  const dir = new URL(`content/${s}/`, ROOT);
+  const dir = new URL(`content/${SITE}/${s}/`, ROOT);
   if (!existsSync(dir)) continue;
   for (const f of readdirSync(dir).filter((f) => f.endsWith(".md"))) {
     const { meta, body } = parseFrontmatter(readFileSync(new URL(f, dir), "utf8"));

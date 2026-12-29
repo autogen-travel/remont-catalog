@@ -1,8 +1,8 @@
 // Рендер картинок через локальный Chrome (headless) → файлы в репозитории:
-//   src/icons/  — favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png (из src/icons/favicon.svg)
-//   src/og/     — превью для соцсетей и мессенджеров 1200×630: по странице (раздел-slug.jpg), разделам и главной
+//   src/icons/<сайт>/ — favicon.svg/ico, apple-touch-icon.png, icon-*.png (из src/icons/favicon.svg в цвете сайта)
+//   src/og/<сайт>/    — превью для соцсетей и мессенджеров 1200×630: по странице (раздел-slug.jpg), разделам и главной
 //
-// Запуск: node tools/render-images.mjs [--force]   (без --force пропускает уже готовые превью)
+// Запуск: node tools/render-images.mjs [--force] [--site=<id>]   (без --force пропускает уже готовые превью)
 // Нужен Google Chrome. На сервере не запускается — картинки коммитятся вместе с контентом.
 
 import { spawn } from "node:child_process";
@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SECTIONS, loadSection } from "../lib/content.mjs";
 import { textureSvg, textureFor } from "../lib/textures.mjs";
+import { Store } from "../lib/db.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const FORCE = process.argv.includes("--force");
@@ -72,54 +73,63 @@ function ico(pngs) {
 }
 
 // ---------- превью страницы
-const ICON_SVG = await readFile(join(ROOT, "src/icons/favicon.svg"), "utf8");
-function ogHtml({ kind, chip, title, sub }) {
+const ICON_TEMPLATE = await readFile(join(ROOT, "src/icons/favicon.svg"), "utf8");
+function ogHtml({ kind, chip, title, sub, accent, domain, ICON_SVG }) {
   const size = title.length > 70 ? 54 : title.length > 45 ? 62 : 72;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
   html,body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
   .bg{position:absolute;inset:0}.bg svg{width:100%;height:100%;display:block}
   .fade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(250,248,244,.97) 0%,rgba(250,248,244,.93) 52%,rgba(250,248,244,.35) 82%,rgba(250,248,244,.1) 100%)}
   .box{position:absolute;left:72px;top:64px;right:250px;bottom:64px;display:flex;flex-direction:column}
-  .chip{align-self:flex-start;font-size:24px;font-weight:600;color:#c2410c;background:#fff;border-radius:999px;padding:8px 20px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .chip{align-self:flex-start;font-size:24px;font-weight:600;color:${accent};background:#fff;border-radius:999px;padding:8px 20px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
   h1{margin:28px 0 0;font-size:${size}px;line-height:1.08;letter-spacing:-.02em;color:#1f1b17}
   p{margin:18px 0 0;font-size:28px;line-height:1.35;color:#4a443d}
   .brand{margin-top:auto;display:flex;align-items:center;gap:16px;font-size:28px;font-weight:700;color:#2b2622}
   .brand svg{width:52px;height:52px}
-  .bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:#ea580c}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:${accent}}
   </style></head><body>
   <div class="bg">${textureSvg(kind, { w: 1200, h: 630 })}</div><div class="fade"></div>
   <div class="box">${chip ? `<span class="chip">${esc(chip)}</span>` : ""}<h1>${esc(title)}</h1>${sub ? `<p>${esc(sub)}</p>` : ""}
-  <div class="brand">${ICON_SVG}<span>штукатуры-маляры.рф</span></div></div><div class="bar"></div>
+  <div class="brand">${ICON_SVG}<span>${esc(domain)}</span></div></div><div class="bar"></div>
   </body></html>`;
 }
 
+const store = new Store();
+const only = process.argv.find((a) => a.startsWith("--site="))?.slice(7);
+const sites = store.listSites({ all: true }).filter((x) => !only || x.id === only);
 const chrome = await openChrome();
 try {
-  // иконки
-  const iconHtml = (s) => `<html><body style="margin:0"><div style="width:${s}px;height:${s}px">${ICON_SVG.replace("<svg ", `<svg width="${s}" height="${s}" `)}</div></body></html>`;
-  const png = async (s) => chrome.shot(iconHtml(s), s, s, { transparent: true });
-  await writeFile(join(ROOT, "src/icons/favicon.ico"), ico([{ size: 16, data: await png(16) }, { size: 32, data: await png(32) }, { size: 48, data: await png(48) }]));
-  for (const [name, s] of [["apple-touch-icon.png", 180], ["icon-192.png", 192], ["icon-512.png", 512], ["icon-120.png", 120]]) await writeFile(join(ROOT, "src/icons", name), await png(s));
-  console.log("✓ иконки");
+  for (const site of sites) {
+    const accent = site.accent || "#ea580c";
+    const ICON_SVG = ICON_TEMPLATE.replace(/#ea580c/g, accent);
+    const iconDir = join(ROOT, "src/icons", site.id);
+    await mkdir(iconDir, { recursive: true });
+    await writeFile(join(iconDir, "favicon.svg"), ICON_SVG);
+    const iconHtml = (s) => `<html><body style="margin:0"><div style="width:${s}px;height:${s}px">${ICON_SVG.replace("<svg ", `<svg width="${s}" height="${s}" `)}</div></body></html>`;
+    const png = async (s) => chrome.shot(iconHtml(s), s, s, { transparent: true });
+    await writeFile(join(iconDir, "favicon.ico"), ico([{ size: 16, data: await png(16) }, { size: 32, data: await png(32) }, { size: 48, data: await png(48) }]));
+    for (const [name, s] of [["apple-touch-icon.png", 180], ["icon-192.png", 192], ["icon-512.png", 512], ["icon-120.png", 120]]) await writeFile(join(iconDir, name), await png(s));
 
-  // превью
-  const dir = join(ROOT, "src/og");
-  await mkdir(dir, { recursive: true });
-  const jobs = [
-    { file: "default.jpg", kind: "plaster", chip: "Москва · Петербург · Нижний Новгород · Казань", title: "Штукатуры и маляры", sub: "Каталог мастеров и ИИ-подбор исполнителя под вашу задачу" },
-  ];
-  for (const [id, s] of Object.entries(SECTIONS)) {
-    jobs.push({ file: `${id}.jpg`, kind: id === "dekor" ? "venetian" : id === "kalkulyator" ? "calc" : "plaster", chip: s.name, title: s.title, sub: s.lead.length < 110 ? s.lead : "" });
-    for (const p of await loadSection(ROOT, id, { withDrafts: true })) jobs.push({ file: `${id}-${p.slug}.jpg`, kind: textureFor(p), chip: s.name, title: p.h1 || p.title });
+    const dir = join(ROOT, "src/og", site.id);
+    await mkdir(dir, { recursive: true });
+    const base = { accent, domain: site.domain, ICON_SVG };
+    const jobs = [{ ...base, file: "default.jpg", kind: site.texture || "plaster", chip: "Москва · Петербург · Нижний Новгород · Казань", title: site.shortTitle, sub: "Каталог мастеров и ИИ-подбор исполнителя под вашу задачу" }];
+    const svc = store.siteMeta(site.id).serviceByKey;
+    for (const [id, s] of Object.entries(SECTIONS)) {
+      const pages = await loadSection(ROOT, id, { site: site.id, withDrafts: true });
+      if (!pages.length) continue;
+      jobs.push({ ...base, file: `${id}.jpg`, kind: id === "dekor" ? "venetian" : id === "kalkulyator" ? "calc" : site.texture || "plaster", chip: s.name, title: s.title, sub: s.lead.length < 110 ? s.lead : "" });
+      for (const p of pages) jobs.push({ ...base, file: `${id}-${p.slug}.jpg`, kind: textureFor(p, svc), chip: s.name, title: p.h1 || p.title });
+    }
+    let made = 0;
+    for (const j of jobs) {
+      const f = join(dir, j.file);
+      if (!FORCE && existsSync(f)) continue;
+      await writeFile(f, await chrome.shot(ogHtml(j), 1200, 630, { format: "jpeg" }));
+      made++;
+    }
+    console.log(`✓ ${site.id}: иконки, превью ${made} новых из ${jobs.length}`);
   }
-  let made = 0;
-  for (const j of jobs) {
-    const f = join(dir, j.file);
-    if (!FORCE && existsSync(f)) continue;
-    await writeFile(f, await chrome.shot(ogHtml(j), 1200, 630, { format: "jpeg" }));
-    made++;
-  }
-  console.log(`✓ превью: ${made} новых, всего ${jobs.length}`);
 } finally {
   await chrome.close();
 }

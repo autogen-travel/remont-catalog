@@ -53,7 +53,7 @@ echo "✓ Сервер обновлён: $(git log -1 --format='%h %s')"`;
 }
 
 function deployPages() {
-  const dirty = out("git", ["status", "--porcelain", "data", "src", "build.mjs", "site.config.json"]);
+  const dirty = out("git", ["status", "--porcelain", "data", "src", "build.mjs", "content"]);
   run("node", ["--disable-warning=ExperimentalWarning", "build.mjs", "--static"]);
   run("git", ["init", "-q", "-b", "gh-pages"], dist);
   run("git", ["add", "-A"], dist);

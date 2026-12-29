@@ -1,4 +1,5 @@
-// Сервер каталога: публичные страницы (dist/), API, админка, редактирование визитки владельцем.
+// Сервер сетки сайтов: один процесс на все домены. Сайт определяется по Host, страницы рендерятся
+// из базы в память и кэшируются до следующего изменения данных. Плюс API, админка, кабинет мастера.
 // Запуск: npm start   →  http://localhost:8080
 //
 // Настройки — в файле .env (образец: .env.example) или в переменных окружения:
@@ -6,7 +7,6 @@
 //   ADMIN_PASSWORD  пароль админки (по умолчанию «admin» — обязательно поменять на сервере!)
 //   MASTER_CODE     временный мастер-код вместо СМС (по умолчанию 1985; пустая строка — отключить)
 //   DB_PATH         путь к базе (data/remont.db)
-//   BASE_URL        адрес сайта для sitemap/canonical
 //   COOKIE_SECURE=1 ставить cookie только по HTTPS (включите за HTTPS-прокси)
 //   HOST            адрес для прослушивания (127.0.0.1 — только локально, за nginx)
 //   TRUST_PROXY=1   брать IP клиента из X-Real-IP (только за своим прокси)
@@ -25,9 +25,9 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomBytes, timingSafeEqual, createHash } from "node:crypto";
 import { Store, PHOTOS_DIR } from "./lib/db.mjs";
-import { buildSite } from "./lib/build.mjs";
+import { renderSite, sharedFile } from "./lib/build.mjs";
 import { phoneDigits, maskPhone, formatPhone } from "./lib/util.mjs";
-import { Consultant, consultantConfigured, MODEL, LlmError } from "./lib/consultant.mjs";
+import { Consultant, consultantConfigured, hasConsultant, MODEL, LlmError } from "./lib/consultant.mjs";
 
 const PORT = Number(process.env.PORT) || 8080;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin"; // пустая строка — тоже «admin», а не вход без пароля
@@ -35,31 +35,48 @@ const MASTER_CODE = process.env.MASTER_CODE ?? "1985";
 const COOKIE_SECURE = process.env.COOKIE_SECURE === "1";
 const HOST = process.env.HOST || undefined; // 127.0.0.1 — слушать только локально (за nginx)
 const TRUST_PROXY = process.env.TRUST_PROXY === "1";
-const DIST = fileURLToPath(new URL("./dist/", import.meta.url));
 const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
 
 const store = new Store();
-const consultant = consultantConfigured() ? new Consultant(store) : null;
+// Консультант — у каждого сайта свой (инструкции data/consultant/<сайт>/prompt.md)
+const consultants = new Map();
+function consultantFor(siteId) {
+  if (!consultantConfigured() || !hasConsultant(siteId)) return null;
+  if (!consultants.has(siteId)) consultants.set(siteId, new Consultant(store, siteId));
+  return consultants.get(siteId);
+}
+const siteOf = (req) => store.siteForHost(req.headers.host);
 const CHAT_PER_HOUR = Number(process.env.CHAT_PER_HOUR) || 40;
 const CHAT_DAILY_LIMIT = Number(process.env.CHAT_DAILY_LIMIT) || 1000;
 const CHAT_MAX_TURNS = 40;      // сообщений клиента в одном диалоге
 const CHAT_MAX_CHARS = 1500;    // длина одного сообщения
 
-// ------------------------------------------------------------------ пересборка сайта
-// После каждого изменения пересобираем публичные страницы. Если во время сборки пришло
-// ещё изменение — соберём ещё раз сразу после.
-let building = null, again = false;
-function rebuild() {
-  if (building) { again = true; return building; }
-  building = (async () => {
-    do {
-      again = false;
-      try { await buildSite(store, { quiet: true }); }
-      catch (e) { console.error("Ошибка сборки:", e); }
-    } while (again);
-    building = null;
-  })();
-  return building;
+// ------------------------------------------------------------------ рендер сайтов
+// Страницы сайта рендерятся целиком в память (~0,1 с) при первом запросе и живут в кэше до изменения данных.
+// После изменения новая версия рендерится сразу; пока она готовится, посетители получают прежнюю.
+const siteCache = new Map(); // id → {files, etags, version}
+let dataVersion = 1;
+const rendering = new Map(); // id → Promise
+function renderCached(siteId) {
+  const cur = siteCache.get(siteId);
+  if (cur && cur.version === dataVersion) return cur;
+  if (!rendering.has(siteId)) {
+    const version = dataVersion;
+    rendering.set(siteId, renderSite(store, siteId).then(({ files }) => {
+      const v = { files, etags: new Map(), version };
+      if (!siteCache.get(siteId) || siteCache.get(siteId).version <= version) siteCache.set(siteId, v);
+      return v;
+    }).finally(() => rendering.delete(siteId)));
+  }
+  return cur ?? rendering.get(siteId); // устаревшая версия — сразу, первая — дождаться
+}
+/** Данные изменились: сбросить кэш всех сайтов (мастера общие) и дождаться новых версий */
+async function rebuild() {
+  dataVersion++;
+  await Promise.all(store.listSites().map(async (x) => {
+    renderCached(x.id);
+    try { await rendering.get(x.id); } catch (e) { console.error(`Ошибка рендера ${x.id}:`, e); }
+  }));
 }
 
 // ------------------------------------------------------------------ HTTP-помощники
@@ -311,23 +328,26 @@ route("DELETE", "/api/contractors/:id/photo", async ({ a, params }) => {
 const chatBusy = new Set();
 const hashIp = (req) => createHash("sha256").update("chat:" + ip(req)).digest("hex").slice(0, 16);
 
-route("GET", "/api/chat/status", () => ({ enabled: !!consultant }));
+route("GET", "/api/chat/status", ({ req }) => ({ enabled: !!consultantFor(siteOf(req).id) }));
 
 /** Сообщение клиента → ответ консультанта потоком (Server-Sent Events) */
 route("POST", "/api/chat", async ({ req, res, body }) => {
+  const site = siteOf(req);
+  const consultant = consultantFor(site.id);
   if (!consultant) throw new HttpError(503, "Консультант пока не подключён");
   const text = String(body.text ?? "").trim();
   if (!text) throw new HttpError(400, "Напишите сообщение");
   if (text.length > CHAT_MAX_CHARS) throw new HttpError(400, `Сообщение слишком длинное — до ${CHAT_MAX_CHARS} символов`);
 
   let chat = store.getChatByToken(body.token);
+  if (chat && chat.site !== site.id) chat = null; // диалог с другого сайта сетки — начинаем новый
   let token = chat ? body.token : null;
   if (chat && chat.userTurns >= CHAT_MAX_TURNS) throw new HttpError(429, "Диалог получился очень длинным. Начните новый — так консультант лучше вас поймёт");
   if (chat && chatBusy.has(chat.id)) throw new HttpError(409, "Подождите, консультант ещё отвечает");
   rateLimit("chat:" + ip(req), CHAT_PER_HOUR, 3600_000);
   const today = new Date().toISOString().slice(0, 10);
   if (store.chatTurnsSince(today) >= CHAT_DAILY_LIMIT) throw new HttpError(429, "Консультант сегодня перегружен. Попробуйте завтра или выберите мастера в каталоге ниже");
-  if (!chat) { const c = store.createChat(hashIp(req)); chat = store.getChat(c.id); token = c.token; }
+  if (!chat) { const c = store.createChat(hashIp(req), site.id); chat = store.getChat(c.id); token = c.token; }
 
   // Страница, с которой пишет клиент (статья, калькулятор): подсказка консультанту
   const context = String(body.context ?? "").replace(/\s+/g, " ").trim().slice(0, 300);
@@ -365,6 +385,7 @@ function chatErrorMessage(e) {
 /** Переписка для показа: текст клиента и консультанта + показанные карточки */
 function chatTranscript(chatId, { forAdmin = false } = {}) {
   const out = [];
+  const consultant = consultantFor(store.getChat(chatId)?.site);
   const args = (c) => { try { return JSON.parse(c.function.arguments); } catch { return {}; } };
   for (const m of store.chatMessages(chatId)) {
     if (m.role === "tool") continue;
@@ -414,33 +435,38 @@ async function handleApi(req, res, pathname) {
   if (!r.raw) send(res, 200, result, { "Cache-Control": "no-store" });
 }
 
-// ------------------------------------------------------------------ статика
-async function serveStatic(req, res, pathname) {
-  const p = normalize(pathname).replace(/^(\.\.[/\\])+/, "");
-  let file = join(DIST, p);
-  if (!file.startsWith(DIST)) return send(res, 403, "Forbidden");
-  try {
-    if ((await stat(file)).isDirectory()) {
-      if (!pathname.endsWith("/")) { res.writeHead(301, { Location: pathname + "/" }); return res.end(); }
-      file = join(file, "index.html");
-    }
-    const body = await readFile(file);
-    const headers = { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream", "X-Content-Type-Options": "nosniff" };
-    if (p.startsWith("/admin") || p.startsWith("/edit")) Object.assign(headers, { "X-Frame-Options": "DENY", "Cache-Control": "no-store" });
-    else if (p.startsWith("/photos/")) headers["Cache-Control"] = "public, max-age=31536000, immutable";
-    else if (p.startsWith("/assets/tex/") || p.startsWith("/og/") || /^\/(favicon\.(ico|svg)|apple-touch-icon\.png|icon-\d+\.png)$/.test(p)) headers["Cache-Control"] = "public, max-age=604800";
-    else headers["Cache-Control"] = "no-cache";
-    // ETag: при no-cache браузер переспрашивает и получает 304 вместо всего файла
-    const etag = `"${createHash("sha1").update(body).digest("base64url").slice(0, 16)}"`;
-    headers.ETag = etag;
-    if (req.headers["if-none-match"] === etag) { res.writeHead(304, headers); return res.end(); }
-    res.writeHead(200, headers);
-    res.end(req.method === "HEAD" ? undefined : body);
-  } catch {
-    const body = await readFile(join(DIST, "404.html")).catch(() => "404");
-    res.writeHead(404, { "Content-Type": TYPES[".html"] });
-    res.end(body);
+// ------------------------------------------------------------------ страницы и файлы
+const LONG_CACHE = /^\/(assets\/tex\/|og\/|favicon\.(ico|svg)$|apple-touch-icon\.png$|icon-\d+\.png$)/;
+function respond(req, res, status, body, type, p) {
+  const headers = { "Content-Type": type, "X-Content-Type-Options": "nosniff" };
+  if (p.startsWith("/admin") || p.startsWith("/edit")) Object.assign(headers, { "X-Frame-Options": "DENY", "Cache-Control": "no-store" });
+  else if (p.startsWith("/photos/")) headers["Cache-Control"] = "public, max-age=31536000, immutable";
+  else if (LONG_CACHE.test(p)) headers["Cache-Control"] = "public, max-age=604800";
+  else headers["Cache-Control"] = "no-cache";
+  // ETag: при no-cache браузер переспрашивает и получает 304 вместо всего файла
+  const etag = `"${createHash("sha1").update(body).digest("base64url").slice(0, 16)}"`;
+  headers.ETag = etag;
+  if (status === 200 && req.headers["if-none-match"] === etag) { res.writeHead(304, headers); return res.end(); }
+  res.writeHead(status, headers);
+  res.end(req.method === "HEAD" ? undefined : body);
+}
+
+async function servePage(req, res, pathname) {
+  const p = normalize(pathname).replace(/\\/g, "/");
+  if (p.includes("..")) return send(res, 403, "Forbidden");
+  const site = siteOf(req);
+  const shared = sharedFile(site.id, p);
+  if (shared) {
+    const body = shared.data ?? await readFile(shared.file).catch(() => null);
+    if (body != null) return respond(req, res, 200, body, TYPES[shared.ext ?? extname(shared.file)] ?? "application/octet-stream", p);
   }
+  const { files } = await renderCached(site.id);
+  let key = p.replace(/^\//, "");
+  if (key === "" || key.endsWith("/")) key += "index.html";
+  else if (!files.has(key) && files.has(key + "/index.html")) { res.writeHead(301, { Location: pathname + "/" }); return res.end(); }
+  const body = files.get(key);
+  if (body != null) return respond(req, res, 200, body, TYPES[extname(key)] ?? "application/octet-stream", p);
+  respond(req, res, 404, files.get("404.html") ?? "404", TYPES[".html"], p);
 }
 
 const server = createServer(async (req, res) => {
@@ -449,7 +475,7 @@ const server = createServer(async (req, res) => {
   catch { return send(res, 400, "Bad request"); }
   try {
     if (pathname.startsWith("/api/")) await handleApi(req, res, pathname);
-    else if (req.method === "GET" || req.method === "HEAD") await serveStatic(req, res, pathname);
+    else if (req.method === "GET" || req.method === "HEAD") await servePage(req, res, pathname);
     else send(res, 405, "Method not allowed");
   } catch (e) {
     if (e instanceof HttpError) return send(res, e.status, { error: e.message, ...e.extra });
@@ -460,15 +486,19 @@ const server = createServer(async (req, res) => {
 
 // ------------------------------------------------------------------ старт
 if (!store.listContractors().length) console.log("ℹ База пуста. Загрузите мастеров: npm run import");
-await buildSite(store);
+const sites = store.listSites();
+await Promise.all(sites.map((x) => renderCached(x.id))); // прогрев: первые посетители не ждут рендера
 server.listen(PORT, HOST, () => {
-  console.log(`\nКаталог:  http://localhost:${PORT}/`);
+  console.log(`\nСайты (${sites.length}): ${sites.map((x) => `${x.shortTitle} — ${x.domain}`).join("; ")}`);
+  console.log(`Локально: http://localhost:${PORT}/ — первый сайт, другие — http://<id>.localhost:${PORT}/ (${sites.map((x) => x.id).join(", ")})`);
   console.log(`Админка:  http://localhost:${PORT}/admin/`);
-  console.log(`Кабинет:  http://localhost:${PORT}/edit/`);
   if (ADMIN_PASSWORD === "admin") console.warn("⚠ Пароль админки «admin». Перед публикацией задайте свой в .env (ADMIN_PASSWORD).");
   if (MASTER_CODE) console.warn(`⚠ Включён мастер-код ${MASTER_CODE} вместо СМС (временный режим). Отключить: MASTER_CODE=""`);
   console.log("ℹ СМС не отправляются: коды пишутся в консоль и в «Журнал СМС» в админке.");
-  if (!consultant) return console.log("ℹ ИИ-консультант выключен: впишите DEEPSEEK_API_KEY в файл .env (образец — .env.example).\n");
-  console.log(`ℹ ИИ-консультант включён: DeepSeek ${MODEL}, не больше ${CHAT_DAILY_LIMIT} сообщений в сутки.`);
-  consultant.check().then((problem) => console[problem ? "warn" : "log"](problem ? `⚠ ИИ-консультант: ${problem}\n` : "✓ Ключ DeepSeek работает, модель доступна.\n"));
+  if (!consultantConfigured()) return console.log("ℹ ИИ-консультант выключен: впишите DEEPSEEK_API_KEY в файл .env (образец — .env.example).\n");
+  const withChat = sites.filter((x) => hasConsultant(x.id));
+  console.log(`ℹ ИИ-консультант: DeepSeek ${MODEL}, не больше ${CHAT_DAILY_LIMIT} сообщений в сутки. Есть на сайтах: ${withChat.map((x) => x.id).join(", ") || "—"}` +
+    (withChat.length < sites.length ? `; нет инструкций (data/consultant/<сайт>/prompt.md): ${sites.filter((x) => !hasConsultant(x.id)).map((x) => x.id).join(", ")}` : ""));
+  const any = withChat[0] && consultantFor(withChat[0].id);
+  if (any) any.check().then((problem) => console[problem ? "warn" : "log"](problem ? `⚠ ИИ-консультант: ${problem}\n` : "✓ Ключ DeepSeek работает, модель доступна.\n"));
 });
