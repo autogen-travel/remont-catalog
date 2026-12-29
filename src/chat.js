@@ -1,4 +1,4 @@
-// ИИ-консультант на главной: переписка, потоковый ответ, подсказки-кнопки, карточки мастеров.
+// ИИ-консультант (главная и контентные страницы): переписка, потоковый ответ, подсказки-кнопки, карточки мастеров.
 (() => {
   const box = document.getElementById("consult");
   if (!box) return;
@@ -8,8 +8,10 @@
   const sendBtn = document.getElementById("consultSend");
   const resetBtn = document.getElementById("consultReset");
   const KEY = "consult_token";
-  const GREETING = "Здравствуйте! Я помогу подобрать штукатура или маляра. Расскажите своими словами, что нужно сделать и в каком городе — термины знать не обязательно.";
-  const STARTERS = ["Выровнять стены", "Подготовить стены под покраску", "Поклеить обои", "Штукатурка в ванной", "Декоративная штукатурка"];
+  // На контентных страницах приветствие, подсказки и тема страницы задаются data-атрибутами блока
+  const GREETING = box.dataset.greeting || "Здравствуйте! Я помогу подобрать штукатура или маляра. Расскажите своими словами, что нужно сделать и в каком городе — термины знать не обязательно.";
+  const STARTERS = box.dataset.starters ? JSON.parse(box.dataset.starters) : ["Выровнять стены", "Подготовить стены под покраску", "Поклеить обои", "Штукатурка в ванной", "Декоративная штукатурка"];
+  const CONTEXT = box.dataset.context || "";
   let token = localStorage.getItem(KEY);
   let busy = false;
 
@@ -131,7 +133,7 @@
     try {
       const res = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json", "X-Requested-With": "fetch" },
-        body: JSON.stringify({ token, text }),
+        body: JSON.stringify({ token, text, ...(CONTEXT && { context: CONTEXT }) }),
       });
       if (!res.ok || !res.headers.get("content-type")?.includes("event-stream")) {
         const data = await res.json().catch(() => ({}));
@@ -189,8 +191,18 @@
     token = null; localStorage.removeItem(KEY); resetBtn.hidden = true; greet();
   });
 
+  // Запрос из калькулятора или врезки: «подобрать мастера под этот расчёт»
+  let enabledState = false;
+  window.addEventListener("consult:ask", (e) => {
+    if (!enabledState) { location.href = box.dataset.catalog || "/"; return; }
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+    send(e.detail.text);
+  });
+
   fetch("/api/chat/status").then((r) => r.ok ? r.json() : { enabled: false }).then(({ enabled }) => {
     if (!enabled) return;
+    enabledState = true;
+    document.getElementById("consultFallback")?.remove();
     box.hidden = false;
     autosize();
     restore();

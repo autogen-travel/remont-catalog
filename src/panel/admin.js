@@ -160,15 +160,16 @@
         <h1>Диалоги <span class="muted">${list.length}</span></h1>
         <p class="hint" style="margin-top:-8px">Разговоры клиентов с ИИ-консультантом. Время — UTC.</p>
         <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>#</th><th>Первое сообщение</th><th>Заявка</th><th>Сообщений</th><th>Обновлён</th></tr></thead>
+          <thead><tr><th>#</th><th>Первое сообщение</th><th>Откуда</th><th>Заявка</th><th>Сообщений</th><th>Обновлён</th></tr></thead>
           <tbody id="rows">${list.map((c) => `
             <tr data-id="${c.id}">
               <td class="muted">${c.id}</td>
               <td>${esc(c.first.length > 90 ? c.first.slice(0, 90) + "…" : c.first)}</td>
+              <td class="muted">${esc(c.context ? c.context.replace(/^«([^»]+)».*$/, "$1") : "каталог")}</td>
               <td>${c.brief ? `<span class="badge">${esc(c.brief.area || "есть")}</span> ${c.picks?.length ?? 0} маст.` : '<span class="badge badge-off">нет</span>'}</td>
               <td>${c.userTurns}</td>
               <td class="muted">${esc(c.updatedAt)}</td>
-            </tr>`).join("") || `<tr><td colspan="5" class="muted">Пока никто не писал консультанту</td></tr>`}</tbody>
+            </tr>`).join("") || `<tr><td colspan="6" class="muted">Пока никто не писал консультанту</td></tr>`}</tbody>
         </table></div>
       </div>`;
     view.querySelector("#rows").addEventListener("click", (e) => {
@@ -188,6 +189,7 @@
       <div class="box">
         <h2>Заявка</h2>
         ${briefHtml(chat.brief, services)}
+        ${chat.context ? `<p class="hint">Пришёл со страницы: ${esc(chat.context)}</p>` : ""}
         <p class="hint">Создан ${esc(chat.createdAt)} UTC · сообщений клиента: ${chat.userTurns} · токены: вход ${cost.input}, из кэша ${cost.cacheRead}, выход ${cost.output}</p>
       </div>
       <div class="box stack">

@@ -328,6 +328,10 @@ route("POST", "/api/chat", async ({ req, res, body }) => {
   if (store.chatTurnsSince(today) >= CHAT_DAILY_LIMIT) throw new HttpError(429, "Консультант сегодня перегружен. Попробуйте завтра или выберите мастера в каталоге ниже");
   if (!chat) { const c = store.createChat(hashIp(req)); chat = store.getChat(c.id); token = c.token; }
 
+  // Страница, с которой пишет клиент (статья, калькулятор): подсказка консультанту
+  const context = String(body.context ?? "").replace(/\s+/g, " ").trim().slice(0, 300);
+  if (context && context !== chat.context) { store.setChatContext(chat.id, context); chat.context = context; }
+
   chatBusy.add(chat.id);
   res.writeHead(200, {
     "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store",
