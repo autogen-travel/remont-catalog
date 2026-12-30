@@ -145,6 +145,111 @@ export const CALCS = {
       };
     },
   },
+
+  // ---------- плитка (укладчики-плитки.рф) ----------
+  plitka: {
+    title: "Калькулятор плитки",
+    service: "tile_floor",
+    fields: [
+      { id: "area", label: "Площадь облицовки", unit: "м²", value: 10, step: 0.1, min: 0.1, hint: "Пол — длина × ширина; стены — периметр × высота минус дверь" },
+      { id: "tileL", label: "Длина плитки", unit: "см", value: 60, step: 0.5, min: 1 },
+      { id: "tileW", label: "Ширина плитки", unit: "см", value: 30, step: 0.5, min: 1 },
+      { id: "reserve", label: "Раскладка и запас", unit: "", value: 10, options: [[5, "Крупный формат прямо — 5%"], [10, "Прямо, вразбежку — 10%"], [15, "Диагональ, ёлочка — 15%"]] },
+      { id: "perBox", label: "Плиток в коробке", unit: "шт", value: "", step: 1, min: 0, optional: true, hint: "Указано на коробке — посчитаем число коробок" },
+    ],
+    compute(v) {
+      const tileArea = (v.tileL * v.tileW) / 10000;
+      const net = v.area / tileArea;
+      const pieces = ceil(net * (1 + v.reserve / 100));
+      const boxes = v.perBox > 0 ? ceil(pieces / v.perBox) : 0;
+      const m2 = (boxes ? boxes * v.perBox : pieces) * tileArea;
+      return {
+        main: `${pieces} ${plural(pieces, "плитка", "плитки", "плиток")}`,
+        rows: [["Без запаса", `${ceil(net)} шт`], ["Запас на подрезку и бой", `${v.reserve}%`], ...(boxes ? [["Коробок", boxes]] : []), ["Купить, м²", `${fmt(m2, 2)} м²`]],
+        note: "Берите плитку одной партии и одного калибра — оттенок и размер разных партий отличаются. Пару плиток оставьте на случай ремонта.",
+        summary: `Посчитал плитку: ${fmt(v.area)} м², формат ${fmt(v.tileL)}×${fmt(v.tileW)} см, запас ${v.reserve}% — нужно ${pieces} шт (≈${fmt(m2, 1)} м²).`,
+        area: v.area, services: [v.tileL >= 60 && v.tileW >= 60 || v.tileL >= 120 || v.tileW >= 120 ? "tile_large" : "tile_floor"],
+      };
+    },
+  },
+
+  "kley-dlya-plitki": {
+    title: "Калькулятор плиточного клея",
+    service: "tile_floor",
+    fields: [
+      { id: "area", label: "Площадь укладки", unit: "м²", value: 10, step: 0.1, min: 0.1 },
+      { id: "comb", label: "Зуб гребёнки", unit: "мм", value: 8, options: [[4, "4 мм — мозаика"], [6, "6 мм — до 30 см"], [8, "8 мм — 30–40 см"], [10, "10 мм — 40–60 см"], [12, "12 мм — от 60 см"]] },
+      { id: "both", label: "Клей и на плитку", value: 0, options: [[0, "Только на основание"], [1, "И на плитку тоже"]], hint: "Двойное нанесение — крупный формат, пол, улица" },
+      { id: "bag", label: "Мешок", unit: "кг", value: 25, options: [[5, "5 кг"], [25, "25 кг"]] },
+    ],
+    compute(v) {
+      // типичный расход цементного клея по гребёнке (техлисты: 6 мм ≈ 2,7, 8 мм ≈ 3,5, 10 мм ≈ 4,2 кг/м²)
+      const rate = { 4: 1.8, 6: 2.7, 8: 3.5, 10: 4.2, 12: 5.2 }[v.comb] + (v.both ? 1 : 0);
+      const kg = v.area * rate * 1.1;
+      const bags = ceil(kg / v.bag);
+      return {
+        main: `${fmt(kg, 0)} кг`,
+        rows: [["Расход", `≈${fmt(rate)} кг/м²`], [`Мешков по ${v.bag} кг`, bags], ["Запас", "10%"]],
+        note: "Расход зависит от ровности основания: на кривой стене клея уходит заметно больше. Точная норма — в техлисте вашего клея.",
+        summary: `Посчитал плиточный клей: ${fmt(v.area)} м², гребёнка ${v.comb} мм${v.both ? ", двойное нанесение" : ""} — около ${fmt(kg, 0)} кг (${bags} меш.).`,
+        area: v.area,
+      };
+    },
+  },
+
+  zatirka: {
+    title: "Калькулятор затирки",
+    service: "tile_grout",
+    fields: [
+      { id: "area", label: "Площадь облицовки", unit: "м²", value: 10, step: 0.1, min: 0.1 },
+      { id: "tileL", label: "Длина плитки", unit: "см", value: 30, step: 0.5, min: 1 },
+      { id: "tileW", label: "Ширина плитки", unit: "см", value: 30, step: 0.5, min: 1 },
+      { id: "thick", label: "Толщина плитки", unit: "мм", value: 8, step: 0.5, min: 2 },
+      { id: "joint", label: "Ширина шва", unit: "мм", value: 2, step: 0.5, min: 0.5 },
+      { id: "density", label: "Затирка", unit: "", value: 1.6, options: [[1.6, "Цементная"], [1.55, "Эпоксидная"]] },
+      { id: "pack", label: "Упаковка", unit: "кг", value: 2, options: [[1, "1 кг"], [2, "2 кг"], [2.5, "2,5 кг"], [5, "5 кг"]] },
+    ],
+    compute(v) {
+      const A = v.tileL * 10, B = v.tileW * 10; // мм
+      const rate = ((A + B) / (A * B)) * v.thick * v.joint * v.density; // кг/м²
+      const kg = v.area * rate * 1.1;
+      const packs = ceil(kg / v.pack);
+      return {
+        main: `${fmt(kg, 1)} кг`,
+        rows: [["Расход", `${fmt(rate, 2)} кг/м²`], [`Упаковок по ${fmt(v.pack)} кг`, packs], ["Запас", "10%"]],
+        note: "Формула производителей: (A+B)/(A×B) × толщина × шов × плотность. Мелкая плитка и широкий шов резко увеличивают расход.",
+        summary: `Посчитал затирку: ${fmt(v.area)} м², плитка ${fmt(v.tileL)}×${fmt(v.tileW)} см, шов ${fmt(v.joint)} мм — около ${fmt(kg, 1)} кг.`,
+        area: v.area,
+      };
+    },
+  },
+
+  gidroizolyaciya: {
+    title: "Калькулятор гидроизоляции ванной",
+    service: "tile_waterproofing",
+    fields: [
+      { id: "length", label: "Длина санузла", unit: "м", value: 2.2, step: 0.05, min: 0.5 },
+      { id: "width", label: "Ширина санузла", unit: "м", value: 1.7, step: 0.05, min: 0.5 },
+      { id: "up", label: "Заход на стены по периметру", unit: "см", value: 20, step: 5, min: 10 },
+      { id: "wet", label: "Стены мокрой зоны", unit: "м²", value: 3, step: 0.5, min: 0, hint: "Над ванной или в душевой — до 1,8–2 м в высоту" },
+      { id: "rate", label: "Расход на 1 слой", unit: "кг/м²", value: 0.6, step: 0.05, min: 0.1, hint: "Смотрите техлист: обмазочная — обычно 0,4–1 кг/м² на слой" },
+      { id: "layers", label: "Слоёв", unit: "", value: 2, options: [[2, "2 — стандарт"], [3, "3"]] },
+    ],
+    compute(v) {
+      const floor = v.length * v.width;
+      const perimeter = 2 * (v.length + v.width);
+      const area = floor + perimeter * v.up / 100 + v.wet;
+      const kg = area * v.rate * v.layers * 1.1;
+      const tape = perimeter + 4 * v.up / 100 + (v.wet > 0 ? 2 * 1.8 : 0);
+      return {
+        main: `${fmt(kg, 1)} кг`,
+        rows: [["Площадь гидроизоляции", `${fmt(area, 1)} м²`], ["Пол", `${fmt(floor, 1)} м²`], ["Лента в углы и примыкания", `≈${fmt(ceil(tape))} м`], ["Слоёв", v.layers]],
+        note: "Сначала лента в углы, на стыки пола со стенами и манжеты на трубы, потом мастика слоями крест-накрест. Плитку — после полного высыхания по техлисту.",
+        summary: `Посчитал гидроизоляцию: санузел ${fmt(v.length)}×${fmt(v.width)} м, площадь ≈${fmt(area, 1)} м², ${v.layers} слоя — около ${fmt(kg, 1)} кг мастики.`,
+        area, services: ["tile_waterproofing", "tile_bathroom"],
+      };
+    },
+  },
 };
 
 function plural(n, one, few, many) {

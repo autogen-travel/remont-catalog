@@ -1,6 +1,7 @@
 // Каталог: фильтры (город → район или метро, виды работ, поиск) и список карточек.
 (() => {
   const { services, cities, groups, areas, metro, contractors } = window.CATALOG;
+  const W = window.CATALOG.words || { one: "мастер", acc: "мастера", many: "мастеров" };
   const $ = (id) => document.getElementById(id);
   const by = (list, k = "id") => Object.fromEntries(list.map((x) => [x[k], x]));
   const serviceBy = by(services, "key"), areaBy = by(areas), groupBy = by(groups), cityBy = by(cities);
@@ -221,13 +222,13 @@
     const cityName = cityBy[state.city].name;
     const anyInCity = contractors.some(inCity);
     els.count.textContent = items.length
-      ? `Найдено: ${items.length} ${plural(items.length, "мастер", "мастера", "мастеров")}`
+      ? `Найдено: ${items.length} ${plural(items.length, W.one, W.acc, W.many)}`
       : "";
     els.list.innerHTML = items.length
       ? items.map(card).join("")
       : anyInCity
         ? `<div class="empty">Под эти условия никого не нашлось.<br>Попробуйте соседние районы или уберите часть видов работ.</div>`
-        : `<div class="empty">В городе ${esc(cityName)} мастеров пока нет — каталог наполняется.<br>Опишите задачу консультанту выше — он подскажет, что делать.</div>`;
+        : `<div class="empty">В городе ${esc(cityName)} ${W.many} пока нет — каталог наполняется.<br>Опишите задачу консультанту выше — он подскажет, что делать.</div>`;
     renderPlaces();
     renderServiceCounts();
     els.q.value = state.q;
