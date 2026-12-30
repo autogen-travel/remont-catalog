@@ -11,7 +11,7 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SECTIONS, loadSection } from "../lib/content.mjs";
+import { SECTIONS as DEFAULT_SECTIONS } from "../lib/content.mjs";
 import { textureSvg, textureFor } from "../lib/textures.mjs";
 import { Store } from "../lib/db.mjs";
 
@@ -115,10 +115,11 @@ try {
     const base = { accent, domain: site.domain, ICON_SVG };
     const jobs = [{ ...base, file: "default.jpg", kind: site.texture || "plaster", chip: "Москва · Петербург · Нижний Новгород · Казань", title: site.shortTitle, sub: "Каталог мастеров и ИИ-подбор исполнителя под вашу задачу" }];
     const svc = store.siteMeta(site.id).serviceByKey;
-    for (const [id, s] of Object.entries(SECTIONS)) {
-      const pages = await loadSection(ROOT, id, { site: site.id, withDrafts: true });
+    const articles = store.listArticles(site.id, { withDrafts: true });
+    for (const [id, s] of Object.entries(site.sections || DEFAULT_SECTIONS)) {
+      const pages = articles.filter((p) => p.section === id);
       if (!pages.length) continue;
-      jobs.push({ ...base, file: `${id}.jpg`, kind: id === "dekor" ? "venetian" : id === "kalkulyator" ? "calc" : site.texture || "plaster", chip: s.name, title: s.title, sub: s.lead.length < 110 ? s.lead : "" });
+      jobs.push({ ...base, file: `${id}.jpg`, kind: s.texture || site.texture || "plaster", chip: s.name, title: s.title, sub: s.lead.length < 110 ? s.lead : "" });
       for (const p of pages) jobs.push({ ...base, file: `${id}-${p.slug}.jpg`, kind: textureFor(p, svc), chip: s.name, title: p.h1 || p.title });
     }
     let made = 0;

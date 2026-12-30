@@ -87,3 +87,23 @@
 @media (prefers-reduced-motion: reduce) { .toast, .toast-info .toast-ico { animation: none; } .toast-out { transition: none; } }
 .prices-edit tr.grp th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; padding: 14px 0 4px; color: #6b7280; }
 .chip[disabled] { opacity: .5; cursor: default; }
+
+/* сетка сайтов, статьи */
+.panel-app.wide { max-width: 1480px; }
+.site-tabs { margin-bottom: 12px; flex-wrap: wrap; }
+.prices-edit tr.site-grp th { text-align: left; font-size: 17px; padding: 22px 0 2px; color: var(--text); border-bottom: 2px solid var(--text); }
+.art-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.art-grid .art-save { grid-column: 1 / -1; }
+.art-side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+.preview-box .prose { margin-top: 10px; font-size: 15px; }
+.preview-box .prose h2 { font-size: 21px; } .preview-box .prose h3 { font-size: 17px; }
+.panel textarea.md { width: 100%; min-height: 62vh; font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.md-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.md-bar button { font: inherit; font-size: 13px; padding: 5px 9px; border: 1px solid var(--border); background: #fff; border-radius: 7px; cursor: pointer; }
+.md-bar button:hover { background: #f6f5f2; }
+.more summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.revs { list-style: none; padding: 0; margin: 8px 0; font-size: 13px; }
+.revs li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+.panel .bad { border-color: #ef4444 !important; outline: 2px solid #fecaca; }
+.sec-tbl input, .sec-tbl textarea { width: 100%; font: inherit; font-size: 13px; padding: 6px 8px; }
+@media (max-width: 1000px) { .art-grid { grid-template-columns: 1fr; } .art-side { position: static; max-height: none; } }

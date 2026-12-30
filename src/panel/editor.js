@@ -186,7 +186,7 @@ window.Editor = (() => {
           <h2>Услуги и цены *</h2>
           <p class="hint">Укажите цену за единицу. Пустое поле — эту услугу не оказываете</p>
           <table class="prices-edit"><tbody>
-            ${m.services.map((s, i) => `${s.group && s.group !== m.services[i - 1]?.group ? `<tr class="grp"><th colspan="3">${esc(s.group)}</th></tr>` : ""}<tr class="${c.prices[s.key] ? "on" : ""}">
+            ${m.services.map((s, i) => `${m.sites?.length > 1 && s.site !== m.services[i - 1]?.site ? `<tr class="site-grp"><th colspan="3">${esc(m.sites.find((x) => x.id === s.site)?.name || s.site)}</th></tr>` : ""}${s.group && (s.group !== m.services[i - 1]?.group || s.site !== m.services[i - 1]?.site) ? `<tr class="grp"><th colspan="3">${esc(s.group)}</th></tr>` : ""}<tr class="${c.prices[s.key] ? "on" : ""}">
               <td>${esc(s.name)}</td>
               <td style="text-align:right"><input name="price_${esc(s.key)}" inputmode="numeric" value="${esc(c.prices[s.key] ?? "")}" placeholder="—"></td>
               <td class="unit">₽ / ${esc(s.unit)}</td></tr>`).join("")}

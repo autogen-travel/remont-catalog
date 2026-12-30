@@ -13,3 +13,4 @@ data/photos/c*-*.jpg
 /*.csv
 .env
 tools/cache/wordstat/
+data/photos/a-*

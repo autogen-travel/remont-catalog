@@ -1,4 +1,4 @@
-// Админка: вход по паролю, список мастеров, редактирование, журнал СМС.
+// Админка сетки сайтов: мастера (общие), статьи и настройки сайтов (content.js), диалоги консультанта, журнал СМС.
 (() => {
   const { api, mount, esc, meta, toast } = window.Editor;
   const app = document.getElementById("app");
@@ -41,7 +41,9 @@
       <div class="row row-between" style="margin-bottom:16px">
         <nav class="tabs">
           <a class="tab ${active === "list" ? "active" : ""}" href="#/">Мастера</a>
+          <a class="tab ${active === "articles" ? "active" : ""}" href="#/articles">Статьи</a>
           <a class="tab ${active === "chats" ? "active" : ""}" href="#/chats">Диалоги</a>
+          <a class="tab ${active === "sites" ? "active" : ""}" href="#/sites">Сайты</a>
           <a class="tab ${active === "sms" ? "active" : ""}" href="#/sms">Журнал СМС</a>
         </nav>
         <div class="row">
@@ -65,14 +67,28 @@
     if (editor?.isDirty() && location.hash !== lastHash && !leave()) { history.replaceState(null, "", lastHash || "#/"); return; }
     lastHash = location.hash;
     editor = null;
-    const h = location.hash.replace(/^#/, "") || "/";
+    const full = location.hash.replace(/^#/, "") || "/";
+    const [h, qs] = full.split("?");
+    const q = new URLSearchParams(qs || "");
+    app.classList.remove("wide");
     let m;
+    if (h === "/articles") return content("articles", (v) => AdminContent.list(v, q));
+    if (h === "/articles/new") return content("articles", (v) => AdminContent.edit(v, null, q));
+    if ((m = /^\/articles\/(\d+)$/.exec(h))) return content("articles", (v) => AdminContent.edit(v, Number(m[1]), q));
+    if (h === "/sites") return content("sites", (v) => AdminContent.sites(v));
     if (h === "/sms") return smsView();
     if (h === "/chats") return chatsView();
     if ((m = /^\/chats\/(\d+)$/.exec(h))) return chatView(Number(m[1]));
     if (h === "/new") return editView(null);
     if ((m = /^\/edit\/(\d+)$/.exec(h))) return editView(Number(m[1]));
     listView();
+  }
+
+  // ---------------- статьи и сайты (src/panel/content.js)
+  async function content(tab, fn) {
+    const view = shell(tab, `<p class="muted">Загрузка…</p>`);
+    try { const ed = await fn(view); if (ed?.isDirty) editor = ed; }
+    catch (err) { view.innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`; }
   }
 
   // ---------------- список
@@ -154,22 +170,24 @@
 
   async function chatsView() {
     const view = shell("chats", `<p class="muted">Загрузка…</p>`);
-    const list = await api("GET", "/api/admin/chats");
+    const [list, mt] = await Promise.all([api("GET", "/api/admin/chats"), meta()]);
+    const siteName = Object.fromEntries(mt.sites.map((x) => [x.id, x.name]));
     view.innerHTML = `
       <div class="box">
         <h1>Диалоги <span class="muted">${list.length}</span></h1>
         <p class="hint" style="margin-top:-8px">Разговоры клиентов с ИИ-консультантом. Время — UTC.</p>
         <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>#</th><th>Первое сообщение</th><th>Откуда</th><th>Заявка</th><th>Сообщений</th><th>Обновлён</th></tr></thead>
+          <thead><tr><th>#</th><th>Первое сообщение</th><th>Сайт</th><th>Откуда</th><th>Заявка</th><th>Сообщений</th><th>Обновлён</th></tr></thead>
           <tbody id="rows">${list.map((c) => `
             <tr data-id="${c.id}">
               <td class="muted">${c.id}</td>
               <td>${esc(c.first.length > 90 ? c.first.slice(0, 90) + "…" : c.first)}</td>
+              <td class="muted">${esc(siteName[c.site] || c.site || "")}</td>
               <td class="muted">${esc(c.context ? c.context.replace(/^«([^»]+)».*$/, "$1") : "каталог")}</td>
               <td>${c.brief ? `<span class="badge">${esc(c.brief.area || "есть")}</span> ${c.picks?.length ?? 0} маст.` : '<span class="badge badge-off">нет</span>'}</td>
               <td>${c.userTurns}</td>
               <td class="muted">${esc(c.updatedAt)}</td>
-            </tr>`).join("") || `<tr><td colspan="6" class="muted">Пока никто не писал консультанту</td></tr>`}</tbody>
+            </tr>`).join("") || `<tr><td colspan="7" class="muted">Пока никто не писал консультанту</td></tr>`}</tbody>
         </table></div>
       </div>`;
     view.querySelector("#rows").addEventListener("click", (e) => {
@@ -189,6 +207,7 @@
       <div class="box">
         <h2>Заявка</h2>
         ${briefHtml(chat.brief, services)}
+        <p class="hint">Сайт: ${esc(m.sites.find((x) => x.id === chat.site)?.name || chat.site)}</p>
         ${chat.context ? `<p class="hint">Пришёл со страницы: ${esc(chat.context)}</p>` : ""}
         <p class="hint">Создан ${esc(chat.createdAt)} UTC · сообщений клиента: ${chat.userTurns} · токены: вход ${cost.input}, из кэша ${cost.cacheRead}, выход ${cost.output}</p>
       </div>

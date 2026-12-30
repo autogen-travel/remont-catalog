@@ -464,3 +464,8 @@ input[type=search], select {
   .header-inner > .logo { font-size: 17px; }
   .geo-btn { font-size: 14px; padding: 5px 12px 5px 8px; }
 }
+
+/* картинки в статьях */
+.prose figure{margin:24px 0}
+.prose figure img{display:block;width:100%;height:auto;border-radius:14px;background:#eee}
+.prose figcaption{margin-top:8px;font-size:.9em;color:var(--muted)}

@@ -1,12 +1,16 @@
 // Проверка страниц content/: битые ссылки, обязательные блоки, канцелярит, рубли и «проценты из воздуха»
 //   node tools/lint-content.mjs [--drafts]   — по умолчанию все страницы
 import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { parseFrontmatter, SECTIONS } from "../lib/content.mjs";
+import { parseFrontmatter } from "../lib/content.mjs";
 
 const ROOT = new URL("../", import.meta.url);
 const SITE = process.env.SITE || "shtukaturka"; // какой сайт сетки
-const plan = JSON.parse(readFileSync(new URL(`content/${SITE}/plan.json`, ROOT), "utf8"));
+const SECTIONS = JSON.parse(readFileSync(new URL("data/sites.json", ROOT), "utf8")).find((x) => x.id === SITE).sections;
+const planFile = new URL(`content/${SITE}/plan.json`, ROOT);
+const plan = existsSync(planFile) ? JSON.parse(readFileSync(planFile, "utf8")) : [];
 const known = new Set(plan.map((p) => `/${p.section}/${p.slug}/`));
+const services = readFileSync(new URL("data/services.csv", ROOT), "utf8").trim().split("\n").slice(1).map((l) => l.split(";")).filter((r) => r[0] === SITE);
+for (const c of ["moskva", "sankt-peterburg", "nizhniy-novgorod", "kazan"]) { known.add(`/${c}/`); for (const r of services) known.add(`/${c}/${r[5]}/`); }
 for (const s of Object.keys(SECTIONS)) known.add(`/${s}/`);
 known.add("/");
 const BANNED = /в современном мире|не секрет|важно отметить|стоит отметить|играет (ключевую|важную) роль|в заключение|подводя итог|идеальн(ое|ый) решени|широкий ассортимент|высококачественн|уникальн/i;

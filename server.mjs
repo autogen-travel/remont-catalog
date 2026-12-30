@@ -26,7 +26,9 @@ import { fileURLToPath } from "node:url";
 import { randomBytes, timingSafeEqual, createHash } from "node:crypto";
 import { Store, PHOTOS_DIR } from "./lib/db.mjs";
 import { renderSite, sharedFile } from "./lib/build.mjs";
-import { phoneDigits, maskPhone, formatPhone } from "./lib/util.mjs";
+import { phoneDigits, maskPhone, formatPhone, esc } from "./lib/util.mjs";
+import { renderMarkdown } from "./lib/content.mjs";
+import { calcHtml, CALCS } from "./src/calcs.js";
 import { Consultant, consultantConfigured, hasConsultant, MODEL, LlmError } from "./lib/consultant.mjs";
 
 const PORT = Number(process.env.PORT) || 8080;
@@ -195,7 +197,8 @@ const route = (method, pattern, handler, { limit = 64 * 1024, raw = false } = {}
 
 route("GET", "/api/meta", () => {
   const { services, cities, groups, areas, metro } = store.meta();
-  return { services, cities, groups, areas, metro: metro.map(({ name, area }) => ({ name, area })) };
+  const sites = store.listSites({ all: true }).map((x) => ({ id: x.id, name: x.shortTitle, domain: x.domain, sections: x.sections || {} }));
+  return { sites, calcs: Object.keys(CALCS), services, cities, groups, areas, metro: metro.map(({ name, area }) => ({ name, area })) };
 });
 
 route("GET", "/api/me", ({ a }) => ({
@@ -417,6 +420,112 @@ route("GET", "/api/admin/chats/:id", ({ a, params }) => {
   const chat = store.getChat(params.id);
   if (!chat) throw new HttpError(404, "Диалог не найден");
   return { chat, messages: chatTranscript(chat.id, { forAdmin: true }) };
+});
+
+// ------------------------------------------------------------------ статьи и сайты (админка)
+const articleSite = (a, siteId) => { requireAdmin(a); if (!store.getSite(siteId)) throw new HttpError(404, "Нет такого сайта"); return siteId; };
+route("GET", "/api/admin/articles", ({ a, req }) => {
+  requireAdmin(a);
+  const site = new URL(req.url, "http://x").searchParams.get("site");
+  return store.listArticlesBrief(site || null);
+});
+route("GET", "/api/admin/articles/:id", ({ a, params }) => {
+  requireAdmin(a);
+  const x = store.getArticle(params.id);
+  if (!x) throw new HttpError(404, "Статья не найдена");
+  return { ...x, url: store.getSite(x.site)?.baseUrl + `/${x.section}/${x.slug}/`, revisions: store.listRevisions(x.id).map(({ data, ...r }) => r) };
+});
+async function saveArticle(a, id, siteId, body) {
+  const { value, errors } = store.validateArticle(body, siteId);
+  if (errors.length) throw new HttpError(422, "Проверьте поля", { errors });
+  const r = store.saveArticle(id, siteId, value, "admin");
+  if (r.error) throw new HttpError(422, r.error.message, { errors: [r.error] });
+  if (!r.unchanged) await rebuild();
+  return r.id;
+}
+route("POST", "/api/admin/articles", async ({ a, body }) => {
+  const siteId = articleSite(a, body.site);
+  return { id: await saveArticle(a, null, siteId, body) };
+}, { limit: 1024 * 1024 });
+route("PUT", "/api/admin/articles/:id", async ({ a, params, body }) => {
+  requireAdmin(a);
+  const x = store.getArticle(params.id);
+  if (!x) throw new HttpError(404, "Статья не найдена");
+  await saveArticle(a, x.id, x.site, body);
+  return { ok: true };
+}, { limit: 1024 * 1024 });
+route("DELETE", "/api/admin/articles/:id", async ({ a, params }) => {
+  requireAdmin(a);
+  if (!store.deleteArticle(params.id)) throw new HttpError(404, "Статья не найдена");
+  await rebuild();
+  return { ok: true };
+});
+route("GET", "/api/admin/articles/:id/revisions/:rev", ({ a, params }) => {
+  requireAdmin(a);
+  const r = store.listRevisions(params.id).find((x) => x.id === Number(params.rev));
+  if (!r) throw new HttpError(404, "Версия не найдена");
+  return r;
+});
+/** Предпросмотр текста: Markdown → HTML (калькуляторы и врезки — заглушками) */
+route("POST", "/api/admin/preview", ({ a, body }) => {
+  requireAdmin(a);
+  const { html } = renderMarkdown(String(body.body ?? ""), {
+    directive: (name, arg) => name === "cta" ? `<aside class="cta-inline"><p>${esc(arg || "Подберём мастера")}</p><a class="btn" href="#">Подобрать мастера</a></aside>`
+      : name === "calc" ? (CALCS[arg] ? calcHtml(arg) : `<div class="alert alert-error">Нет калькулятора «${esc(arg)}»</div>`) : "",
+  });
+  return { html };
+}, { limit: 1024 * 1024 });
+/** Страница статьи целиком, как на сайте (в том числе черновик) */
+const previewCache = new Map(); // site → {version, files}
+route("GET", "/api/admin/articles/:id/page", async ({ a, params, res }) => {
+  requireAdmin(a);
+  const x = store.getArticle(params.id);
+  if (!x) throw new HttpError(404, "Статья не найдена");
+  let c = previewCache.get(x.site);
+  if (!c || c.version !== dataVersion) { c = { version: dataVersion, ...(await renderSite(store, x.site, { drafts: true })) }; previewCache.set(x.site, c); }
+  const html = c.files.get(`${x.section}/${x.slug}/index.html`);
+  if (!html) throw new HttpError(404, "Страница не построена: проверьте раздел");
+  res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
+  res.end(html.replace("<head>", `<head><base href="/${x.section}/${x.slug}/">`));
+}, { raw: true });
+/** Картинка для статьи → /photos/a-<hex>.<ext> */
+route("POST", "/api/admin/uploads", async ({ a, body }) => {
+  requireAdmin(a);
+  const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(body.dataUrl ?? ""));
+  if (!m) throw new HttpError(400, "Нужна картинка JPEG, PNG или WebP");
+  const buf = Buffer.from(m[2], "base64");
+  if (buf.length > 4 * 1024 * 1024) throw new HttpError(413, "Картинка больше 4 МБ");
+  const ok = { jpeg: buf[0] === 0xff && buf[1] === 0xd8, png: buf[0] === 0x89 && buf[1] === 0x50, webp: buf.slice(8, 12).toString() === "WEBP" }[m[1]];
+  if (!ok) throw new HttpError(400, "Файл не похож на картинку");
+  await mkdir(PHOTOS_DIR, { recursive: true });
+  const file = `a-${randomBytes(6).toString("hex")}.${m[1] === "jpeg" ? "jpg" : m[1]}`;
+  await writeFile(join(PHOTOS_DIR, file), buf);
+  return { url: "/photos/" + file };
+}, { limit: 6 * 1024 * 1024 });
+
+route("GET", "/api/admin/sites", ({ a }) => { requireAdmin(a); return store.listSites({ all: true }); });
+route("PUT", "/api/admin/sites/:id", async ({ a, params, body }) => {
+  requireAdmin(a);
+  const cur = store.getSite(params.id);
+  if (!cur) throw new HttpError(404, "Нет такого сайта");
+  const TEXT = ["title", "shortTitle", "description", "heroTitle", "heroLead", "who", "whoPlural", "texture"];
+  const config = {};
+  for (const k of TEXT) if (k in body) config[k] = String(body[k] ?? "").trim().slice(0, 400);
+  if ("accent" in body) {
+    if (!/^#[0-9a-f]{6}$/i.test(body.accent)) throw new HttpError(422, "Цвет — в формате #0f766e", { errors: [{ field: "accent", message: "Цвет — в формате #0f766e" }] });
+    config.accent = body.accent.toLowerCase();
+  }
+  if (body.sections && typeof body.sections === "object") {
+    config.sections = {};
+    for (const [id, s] of Object.entries(body.sections)) {
+      if (!/^[a-z0-9-]+$/.test(id)) throw new HttpError(422, `Адрес раздела «${id}» — латиница, цифры, дефис`);
+      config.sections[id] = Object.fromEntries(["name", "title", "lead", "texture"].map((k) => [k, String(s?.[k] ?? "").trim().slice(0, 400)]));
+    }
+  }
+  if (config.texture === "") delete config.texture;
+  store.updateSite(cur.id, { enabled: body.enabled === undefined ? undefined : !!body.enabled, config });
+  await rebuild();
+  return store.getSite(cur.id);
 });
 
 async function handleApi(req, res, pathname) {
