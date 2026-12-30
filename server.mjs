@@ -503,12 +503,16 @@ route("POST", "/api/admin/uploads", async ({ a, body }) => {
   return { url: "/photos/" + file };
 }, { limit: 6 * 1024 * 1024 });
 
-route("GET", "/api/admin/sites", ({ a }) => { requireAdmin(a); return store.listSites({ all: true }); });
+route("GET", "/api/admin/sites", ({ a }) => {
+  requireAdmin(a);
+  const stats = store.siteStats();
+  return store.listSites({ all: true }).map((x) => ({ ...x, stats: stats[x.id], consultant: hasConsultant(x.id) }));
+});
 route("PUT", "/api/admin/sites/:id", async ({ a, params, body }) => {
   requireAdmin(a);
   const cur = store.getSite(params.id);
   if (!cur) throw new HttpError(404, "Нет такого сайта");
-  const TEXT = ["title", "shortTitle", "description", "heroTitle", "heroLead", "who", "whoPlural", "texture"];
+  const TEXT = ["title", "shortTitle", "description", "heroTitle", "heroLead", "who", "whoPlural", "greeting", "texture"];
   const config = {};
   for (const k of TEXT) if (k in body) config[k] = String(body[k] ?? "").trim().slice(0, 400);
   if ("accent" in body) {

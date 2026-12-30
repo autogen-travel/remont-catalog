@@ -239,40 +239,122 @@ window.AdminContent = (() => {
     return { isDirty: () => JSON.stringify(get()) !== saved };
   }
 
-  // ---------------- настройки сайтов
+  // ---------------- сайты: таблица и страница сайта
   const SITE_FIELDS = [["shortTitle", "Название (в шапке)"], ["title", "Title главной"], ["description", "Description главной", true], ["heroTitle", "Заголовок на главной"],
-    ["heroLead", "Подзаголовок на главной"], ["who", "Кого ищут (вин. падеж): «плиточника»"], ["whoPlural", "Кто (мн. ч.): «Плиточники»"]];
+    ["heroLead", "Подзаголовок на главной"], ["who", "Кого ищут (вин. падеж): «плиточника»"], ["whoPlural", "Кто (мн. ч.): «Плиточники»"], ["greeting", "Приветствие консультанта на главной", true]];
+  let siteQuery = "", siteSort = { key: "sort", dir: 1 };
+  const SITE_COLS = [
+    ["name", "Сайт", (s) => s.shortTitle.toLowerCase()], ["domain", "Домен", (s) => s.domain],
+    ["articles", "Статей", (s) => s.stats.articles], ["services", "Услуг", (s) => s.stats.services],
+    ["masters", "В каталоге", (s) => s.stats.masters], ["chats30", "Диалогов за 30 дн.", (s) => s.stats.chats30],
+    ["leads30", "Заявок", (s) => s.stats.leads30], ["status", "Статус", (s) => (s.enabled ? 0 : 1)],
+  ];
   async function sites(view) {
     const list = await api("GET", "/api/admin/sites");
-    view.innerHTML = `<h1>Сайты сетки</h1>
-      <p class="hint" style="margin-top:-8px">Тексты и оформление сайтов. Изменения появляются на сайте сразу после сохранения.</p>
-      ${list.map((s) => `
-      <form class="box stack site-form" data-id="${s.id}">
-        <div class="row row-between"><h2 style="margin:0">${esc(s.shortTitle)} <span class="muted">${esc(s.domain)}</span></h2>
-          <a class="btn btn-ghost btn-sm" href="${esc(s.baseUrl)}/" target="_blank">Открыть ↗</a></div>
-        <div class="grid2">
-          ${SITE_FIELDS.map(([k, label, ta]) => `<label class="f">${label}${ta ? `<textarea name="${k}" rows="2" style="min-height:60px">${esc(s[k])}</textarea>` : `<input name="${k}" value="${esc(s[k])}">`}</label>`).join("")}
-          <label class="f">Цвет акцента<input name="accent" value="${esc(s.accent)}" placeholder="#0f766e"></label>
-          <label class="f">Фактура обложек<input name="texture" value="${esc(s.texture)}" placeholder="tile, blueprint, plaster…"></label>
+    view.closest(".panel-app")?.classList.add("wide");
+    view.innerHTML = `
+      <div class="box">
+        <div class="row row-between" style="margin-bottom:14px">
+          <h1 style="margin:0">Сайты <span class="muted">${list.length}</span></h1>
+          <input class="inp" type="search" id="q" placeholder="Поиск по названию или домену" value="${esc(siteQuery)}" style="width:280px">
         </div>
-        <b>Разделы статей</b>
-        <div class="tbl-wrap"><table class="tbl sec-tbl"><thead><tr><th>Адрес</th><th>Название</th><th>Заголовок</th><th>Описание</th><th>Фактура</th></tr></thead><tbody>
-          ${Object.entries(s.sections || {}).map(([id, x]) => `<tr data-sec="${id}" style="cursor:default"><td class="muted">/${id}/</td>
-            <td><input class="inp" name="name" value="${esc(x.name)}"></td><td><input class="inp" name="title" value="${esc(x.title)}"></td>
-            <td><textarea class="inp" name="lead" rows="2" style="min-height:50px">${esc(x.lead)}</textarea></td><td><input class="inp" name="texture" value="${esc(x.texture)}" style="width:110px"></td></tr>`).join("")}
-        </tbody></table></div>
-        <div class="row row-between"><label class="check"><input type="checkbox" name="enabled" ${s.enabled ? "checked" : ""}> Сайт включён</label><button class="btn">Сохранить</button></div>
-      </form>`).join("")}`;
-    view.querySelectorAll(".site-form").forEach((f) => f.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const v = Object.fromEntries([...SITE_FIELDS.map(([k]) => k), "accent", "texture"].map((k) => [k, f.elements[k].value]));
-      v.enabled = f.elements.enabled.checked;
-      v.sections = Object.fromEntries([...f.querySelectorAll("[data-sec]")].map((tr) => [tr.dataset.sec,
-        Object.fromEntries(["name", "title", "lead", "texture"].map((k) => [k, tr.querySelector(`[name=${k}]`).value]))]));
-      try { await api("PUT", `/api/admin/sites/${f.dataset.id}`, v); toast("Сохранено — сайт обновлён"); }
-      catch (err) { toast.error(err.message); }
-    }));
+        <div class="tbl-wrap"><table class="tbl sites-tbl">
+          <thead><tr>${SITE_COLS.map(([k, t]) => `<th data-sort="${k}" class="sortable">${t}<span class="sort-ind"></span></th>`).join("")}<th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <p class="hint">Нажмите на строку, чтобы открыть настройки. «В каталоге» — опубликованные мастера с ценами на услуги сайта; «Заявок» — диалоги, где консультант собрал заявку.</p>
+      </div>`;
+    const draw = () => {
+      const q = siteQuery.trim().toLowerCase();
+      const get = SITE_COLS.find(([k]) => k === siteSort.key)?.[2] || ((s) => s.sort ?? 0);
+      const rows = list.filter((s) => !q || s.shortTitle.toLowerCase().includes(q) || s.domain.includes(q) || s.id.includes(q))
+        .sort((a, b) => { const x = get(a), y = get(b); return (x > y ? 1 : x < y ? -1 : 0) * siteSort.dir; });
+      view.querySelectorAll("th[data-sort]").forEach((th) => { th.querySelector(".sort-ind").textContent = th.dataset.sort === siteSort.key ? (siteSort.dir > 0 ? " ↑" : " ↓") : ""; });
+      view.querySelector("#rows").innerHTML = rows.map((s) => `
+        <tr data-id="${s.id}">
+          <td class="nowrap"><span class="swatch" style="background:${esc(s.accent || "#ea580c")}"></span><b>${esc(s.shortTitle)}</b><div class="muted">${esc(s.id)}</div></td>
+          <td class="muted nowrap">${esc(s.domain)}</td>
+          <td>${s.stats.articles}${s.stats.drafts ? `<span class="muted"> +${s.stats.drafts} черн.</span>` : ""}</td>
+          <td>${s.stats.services}</td>
+          <td>${s.stats.masters}${s.stats.mastersHidden ? `<span class="muted"> +${s.stats.mastersHidden} скрыто</span>` : ""}</td>
+          <td>${s.stats.chats30}</td>
+          <td>${s.stats.leads30}</td>
+          <td>${s.enabled ? '<span class="badge">включён</span>' : '<span class="badge badge-off">выключен</span>'}${s.consultant ? "" : ' <span class="badge badge-off" title="Нет data/consultant/&lt;сайт&gt;/prompt.md">без консультанта</span>'}</td>
+          <td class="nowrap"><a class="btn btn-ghost btn-sm" href="${esc(s.baseUrl)}/" target="_blank" data-stop>↗</a> <a class="btn btn-ghost btn-sm" href="#/articles?site=${s.id}" data-stop>Статьи</a></td>
+        </tr>`).join("") || `<tr><td colspan="9" class="muted">Ничего не найдено</td></tr>`;
+    };
+    draw();
+    view.querySelector("#q").addEventListener("input", (e) => { siteQuery = e.target.value; draw(); });
+    view.querySelector("thead").addEventListener("click", (e) => {
+      const k = e.target.closest("[data-sort]")?.dataset.sort;
+      if (!k) return;
+      siteSort = { key: k, dir: siteSort.key === k ? -siteSort.dir : (["name", "domain", "status"].includes(k) ? 1 : -1) };
+      draw();
+    });
+    view.querySelector("#rows").addEventListener("click", (e) => {
+      if (e.target.closest("[data-stop]")) return;
+      const id = e.target.closest("[data-id]")?.dataset.id;
+      if (id) location.hash = `#/sites/${id}`;
+    });
   }
 
-  return { list, edit, sites };
+  async function site(view, id) {
+    const s = (await api("GET", "/api/admin/sites")).find((x) => x.id === id);
+    if (!s) { view.innerHTML = `<div class="alert alert-error">Нет такого сайта</div>`; return; }
+    const secRow = (sid, x = {}) => `<tr data-sec="${esc(sid)}" style="cursor:default"><td><input class="inp" name="id" value="${esc(sid)}" placeholder="adres" ${sid ? "readonly" : ""}></td>
+      <td><input class="inp" name="name" value="${esc(x.name)}"></td><td><input class="inp" name="title" value="${esc(x.title)}"></td>
+      <td><textarea class="inp" name="lead" rows="2" style="min-height:50px">${esc(x.lead)}</textarea></td><td><input class="inp" name="texture" value="${esc(x.texture)}" style="width:110px"></td></tr>`;
+    view.innerHTML = `
+      <p><a href="#/sites" class="muted">← Все сайты</a></p>
+      <div class="row row-between" style="margin-bottom:12px">
+        <h1 style="margin:0"><span class="swatch swatch-lg" style="background:${esc(s.accent)}"></span>${esc(s.shortTitle)} <span class="muted">${esc(s.domain)}</span></h1>
+        <div class="row"><a class="btn btn-ghost btn-sm" href="#/articles?site=${s.id}">Статьи (${s.stats.articles})</a><a class="btn btn-ghost btn-sm" href="${esc(s.baseUrl)}/" target="_blank">Открыть сайт ↗</a></div>
+      </div>
+      <form class="stack" id="sf">
+        <div class="box stack">
+          <h2>Тексты и оформление</h2>
+          <div class="grid2">
+            ${SITE_FIELDS.map(([k, label, ta]) => `<label class="f">${label}${ta ? `<textarea name="${k}" rows="2" style="min-height:60px">${esc(s[k])}</textarea>` : `<input name="${k}" value="${esc(s[k])}">`}</label>`).join("")}
+            <label class="f">Цвет акцента<span class="row" style="flex-wrap:nowrap"><input type="color" id="accentPick" value="${esc(s.accent || "#ea580c")}" class="accent-pick"><input name="accent" value="${esc(s.accent)}" placeholder="#0f766e" style="flex:1"></span></label>
+            <label class="f">Фактура обложек<input name="texture" value="${esc(s.texture)}" placeholder="tile, blueprint, plaster…"></label>
+          </div>
+        </div>
+        <div class="box stack">
+          <div class="row row-between"><h2 style="margin:0">Разделы статей</h2><button type="button" class="btn btn-ghost btn-sm" id="addSec">+ Раздел</button></div>
+          <div class="tbl-wrap"><table class="tbl sec-tbl"><thead><tr><th>Адрес</th><th>Название</th><th>Заголовок</th><th>Описание</th><th>Фактура</th></tr></thead>
+            <tbody id="secs">${Object.entries(s.sections || {}).map(([sid, x]) => secRow(sid, x)).join("")}</tbody></table></div>
+          <p class="hint">Адрес раздела — часть ссылки: /${esc(Object.keys(s.sections || {})[0] || "sovety")}/. После создания его не меняют, чтобы не ломать ссылки.</p>
+        </div>
+        <div class="savebar row row-between">
+          <label class="check"><input type="checkbox" name="enabled" ${s.enabled ? "checked" : ""}> Сайт включён</label>
+          <button class="btn">Сохранить</button>
+        </div>
+      </form>`;
+    const f = view.querySelector("#sf");
+    const pick = view.querySelector("#accentPick");
+    pick.addEventListener("input", () => { f.elements.accent.value = pick.value; });
+    f.elements.accent.addEventListener("input", () => { if (/^#[0-9a-f]{6}$/i.test(f.elements.accent.value)) pick.value = f.elements.accent.value; });
+    view.querySelector("#addSec").addEventListener("click", () => view.querySelector("#secs").insertAdjacentHTML("beforeend", secRow("")));
+    const get = () => {
+      const v = Object.fromEntries([...SITE_FIELDS.map(([k]) => k), "accent", "texture"].map((k) => [k, f.elements[k].value]));
+      v.enabled = f.elements.enabled.checked;
+      v.sections = Object.fromEntries([...f.querySelectorAll("[data-sec]")].map((tr) => [tr.querySelector("[name=id]").value.trim(),
+        Object.fromEntries(["name", "title", "lead", "texture"].map((k) => [k, tr.querySelector(`[name=${k}]`).value]))]).filter(([k]) => k));
+      return v;
+    };
+    let saved = JSON.stringify(get());
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const v = get();
+        await api("PUT", `/api/admin/sites/${s.id}`, v);
+        saved = JSON.stringify(v);
+        f.querySelectorAll("[data-sec] [name=id]").forEach((i) => (i.readOnly = true));
+        toast("Сохранено — сайт обновлён");
+      } catch (err) { toast.error(err.message); }
+    });
+    return { isDirty: () => JSON.stringify(get()) !== saved };
+  }
+
+  return { list, edit, sites, site };
 })();

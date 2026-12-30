@@ -13,7 +13,7 @@
 @media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } }
 
 .panel label.f { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
-.panel label.f > input, .panel label.f > textarea, .panel label.f > select, .panel input.inp {
+.panel label.f > input, .panel label.f > textarea, .panel label.f > select, .panel input.inp, .panel label.f > .row > input:not([type=color]) {
   font: inherit; color: var(--text); padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; width: 100%;
 }
 .panel textarea { min-height: 110px; resize: vertical; }
@@ -107,3 +107,10 @@
 .panel .bad { border-color: #ef4444 !important; outline: 2px solid #fecaca; }
 .sec-tbl input, .sec-tbl textarea { width: 100%; font: inherit; font-size: 13px; padding: 6px 8px; }
 @media (max-width: 1000px) { .art-grid { grid-template-columns: 1fr; } .art-side { position: static; max-height: none; } }
+.sites-tbl th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+.sites-tbl th.sortable:hover { color: var(--text); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 8px; vertical-align: -1px; }
+.swatch-lg { width: 18px; height: 18px; border-radius: 6px; vertical-align: 0; }
+.nowrap { white-space: nowrap; }
+.accent-pick { width: 48px; height: 42px; padding: 2px; border: 1px solid var(--line, #e5e1d8); border-radius: 10px; background: #fff; cursor: pointer; flex: none; }
+.sites-tbl td { vertical-align: middle; }

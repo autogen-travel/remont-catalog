@@ -76,6 +76,7 @@
     if (h === "/articles/new") return content("articles", (v) => AdminContent.edit(v, null, q));
     if ((m = /^\/articles\/(\d+)$/.exec(h))) return content("articles", (v) => AdminContent.edit(v, Number(m[1]), q));
     if (h === "/sites") return content("sites", (v) => AdminContent.sites(v));
+    if ((m = /^\/sites\/([a-z0-9-]+)$/.exec(h))) return content("sites", (v) => AdminContent.site(v, m[1]));
     if (h === "/sms") return smsView();
     if (h === "/chats") return chatsView();
     if ((m = /^\/chats\/(\d+)$/.exec(h))) return chatView(Number(m[1]));
