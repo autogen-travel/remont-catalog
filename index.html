@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Штукатуры и маляры — Москва, Санкт-Петербург, Нижний Новгород, Казань</title>
+<meta name="description" content="Каталог мастеров по штукатурным и малярным работам в Москве, Санкт-Петербурге, Нижнем Новгороде и Казани: штукатурка по маякам и механизированная, шпаклёвка, покраска, обои. Цены, районы и метро, контакты.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://autogen-travel.github.io/remont-catalog/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Штукатуры и маляры — Москва, Санкт-Петербург, Нижний Новгород, Казань">
+<meta property="og:description" content="Каталог мастеров по штукатурным и малярным работам в Москве, Санкт-Петербурге, Нижнем Новгороде и Казани: штукатурка по маякам и механизированная, шпаклёвка, покраска, обои. Цены, районы и метро, контакты.">
+<meta property="og:url" content="https://autogen-travel.github.io/remont-catalog/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Штукатуры и маляры">
+<meta property="og:image" content="https://autogen-travel.github.io/remont-catalog/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b2622">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Штукатуры и маляры","url":"https://autogen-travel.github.io/remont-catalog/","inLanguage":"ru"},{"@context":"https://schema.org","@type":"Organization","name":"Штукатуры и маляры","url":"https://autogen-travel.github.io/remont-catalog/","logo":"https://autogen-travel.github.io/remont-catalog/icon-512.png","areaServed":[{"@type":"City","name":"Москва"},{"@type":"City","name":"Санкт-Петербург"},{"@type":"City","name":"Нижний Новгород"},{"@type":"City","name":"Казань"}]}]</script>
+</head>
+<body data-root="">
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href=""><img src="favicon.svg" alt="" width="28" height="28">Штукатуры и маляры</a>
+    <div class="geo-pick" id="geoPick">
+      <button type="button" class="geo-btn" id="geoBtn" aria-haspopup="listbox" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="geoName">Город</span></button>
+      <ul class="geo-menu" id="geoMenu" role="listbox" hidden><li role="option" data-id="msk" aria-selected="false"><a href="moskva/">Москва</a></li><li role="option" data-id="spb" aria-selected="false"><a href="sankt-peterburg/">Санкт-Петербург</a></li><li role="option" data-id="nn" aria-selected="false"><a href="nizhniy-novgorod/">Нижний Новгород</a></li><li role="option" data-id="kzn" aria-selected="false"><a href="kazan/">Казань</a></li></ul>
+    </div>
+    <nav class="header-nav" aria-label="Разделы"><a href="">Мастера</a><a href="sovety/">Советы</a><a href="kalkulyator/">Калькуляторы</a><a href="dekor/">Декор</a></nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Штукатуры и маляры рядом с вами</h1>
+    <p>штукатурные и малярные работы: <span>Москва</span>, <span>Санкт-Петербург</span>, <span>Нижний Новгород</span>, <span>Казань</span></p>
+  </section>
+  <div class="layout">
+    <aside class="filters" aria-label="Фильтры">
+      <div class="field">
+        <span>Город</span>
+        <div class="seg" id="cityTabs" role="radiogroup" aria-label="Город"><button type="button" role="radio" aria-checked="false" data-city="msk">Москва</button><button type="button" role="radio" aria-checked="false" data-city="spb">Санкт-Петербург</button><button type="button" role="radio" aria-checked="false" data-city="nn">Нижний Новгород</button><button type="button" role="radio" aria-checked="false" data-city="kzn">Казань</button></div>
+      </div>
+
+      <div class="field place">
+        <label for="placeQ">Район или метро</label>
+        <input type="search" id="placeQ" placeholder="Начните вводить…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="placeList" aria-autocomplete="list">
+        <ul class="place-list" id="placeList" role="listbox" hidden></ul>
+        <div class="chips" id="groupChips"></div>
+        <div class="chips" id="selectedAreas"></div>
+      </div>
+
+      <fieldset class="field svc">
+        <legend>Виды работ</legend>
+        <div class="svc-group">
+          <div class="svc-title">Штукатурные работы</div>
+          
+          <label class="check"><input type="checkbox" name="svc" value="plaster_beacons"><span>Штукатурка стен по маякам</span><small class="cnt" data-cnt="plaster_beacons"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="plaster_machine"><span>Механизированная штукатурка</span><small class="cnt" data-cnt="plaster_machine"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="plaster_cement"><span>Цементная штукатурка (санузлы, балконы)</span><small class="cnt" data-cnt="plaster_cement"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="plaster_ceiling"><span>Штукатурка потолка</span><small class="cnt" data-cnt="plaster_ceiling"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="slopes"><span>Штукатурка откосов</span><small class="cnt" data-cnt="slopes"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="plaster_decor"><span>Декоративная штукатурка</span><small class="cnt" data-cnt="plaster_decor"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="plaster_facade"><span>Фасадная штукатурка</span><small class="cnt" data-cnt="plaster_facade"></small></label>
+        </div>
+        <div class="svc-group">
+          <div class="svc-title">Малярные работы</div>
+          
+          <label class="check"><input type="checkbox" name="svc" value="putty_paint"><span>Шпаклёвка стен под покраску</span><small class="cnt" data-cnt="putty_paint"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="putty_wallpaper"><span>Шпаклёвка стен под обои</span><small class="cnt" data-cnt="putty_wallpaper"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="putty_ceiling"><span>Шпаклёвка потолка</span><small class="cnt" data-cnt="putty_ceiling"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="fiberglass"><span>Стеклохолст, малярный флизелин</span><small class="cnt" data-cnt="fiberglass"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="painting_walls"><span>Покраска стен</span><small class="cnt" data-cnt="painting_walls"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="painting_ceiling"><span>Покраска потолка</span><small class="cnt" data-cnt="painting_ceiling"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="decor_paint"><span>Декоративная покраска</span><small class="cnt" data-cnt="decor_paint"></small></label>
+          <label class="check"><input type="checkbox" name="svc" value="wallpaper"><span>Поклейка обоев</span><small class="cnt" data-cnt="wallpaper"></small></label>
+        </div>
+        <div class="svc-group">
+          <div class="svc-title">Подготовка</div>
+          
+          <label class="check"><input type="checkbox" name="svc" value="demolition"><span>Снятие старой отделки (штукатурка, обои, краска)</span><small class="cnt" data-cnt="demolition"></small></label>
+        </div>
+      </fieldset>
+
+      <label class="field">
+        <span>Поиск по имени</span>
+        <input type="search" id="q" placeholder="Имя или описание">
+      </label>
+
+      <button type="button" id="reset" class="btn btn-ghost">Сбросить фильтры</button>
+    </aside>
+
+    <section class="results">
+      <p id="count" class="count"></p>
+      <div id="list" class="grid"></div>
+    </section>
+  </div>
+
+  <section class="useful" aria-label="Полезное">
+    <h2>Полезное перед ремонтом</h2>
+    <div class="useful-grid">
+      <div class="useful-col"><a class="card-tex" href="sovety/" style="display:block;background-image:url(assets/tex/plaster.svg)" aria-hidden="true" tabindex="-1"></a><h3><a href="sovety/">Советы</a></h3><ul><li><a href="sovety/kakuyu-shpaklevku-vybrat/">Какую шпаклёвку выбрать для стен: под покраску и под обои</a></li><li><a href="sovety/gips-ili-cement/">Гипсовая или цементная штукатурка: что выбрать</a></li><li><a href="sovety/shtukaturka-v-vannoy/">Какая штукатурка нужна в ванной и можно ли гипсовую</a></li><li><a href="sovety/nuzhno-li-gruntovat-pered-oboyami/">Нужно ли грунтовать стены перед поклейкой обоев</a></li><li><a href="sovety/gruntovka-pered-shpaklevkoy-i-pokraskoy/">Нужно ли грунтовать стены перед шпаклёвкой и покраской</a></li><li><a href="sovety/skolko-sohnet-shtukaturka/">Сколько сохнет штукатурка и шпаклёвка на стенах</a></li></ul><p><a href="sovety/">Все материалы (17) →</a></p></div>
+      <div class="useful-col"><a class="card-tex" href="kalkulyator/" style="display:block;background-image:url(assets/tex/calc.svg)" aria-hidden="true" tabindex="-1"></a><h3><a href="kalkulyator/">Калькуляторы</a></h3><ul><li><a href="kalkulyator/oboi/">Калькулятор обоев: сколько рулонов нужно на комнату</a></li><li><a href="kalkulyator/kraska/">Калькулятор краски для стен и потолка: расход на 1 м²</a></li><li><a href="kalkulyator/shtukaturka/">Расход штукатурки на 1 м²: как рассчитать смесь и количество мешков</a></li><li><a href="kalkulyator/shpaklevka/">Расход шпаклёвки на 1 м²: нормы стартовой и финишной</a></li><li><a href="kalkulyator/gruntovka/">Расход грунтовки на 1 м²: нормы, слои и расчёт</a></li></ul></div>
+      <div class="useful-col"><a class="card-tex" href="dekor/" style="display:block;background-image:url(assets/tex/venetian.svg)" aria-hidden="true" tabindex="-1"></a><h3><a href="dekor/">Декор</a></h3><ul><li><a href="dekor/vidy-dekorativnoy-shtukaturki/">Виды декоративной штукатурки для стен</a></li><li><a href="dekor/venecianskaya-shtukaturka/">Венецианская штукатурка</a></li><li><a href="dekor/mikrocement/">Микроцемент: что это и где применять</a></li><li><a href="dekor/dekorativnaya-shtukaturka-shelk/">Декоративная штукатурка «шёлк» и «мокрый шёлк»</a></li><li><a href="dekor/travertin/">Декоративная штукатурка под травертин</a></li><li><a href="dekor/koroed/">Штукатурка «короед»</a></li></ul><p><a href="dekor/">Все материалы (10) →</a></p></div>
+    </div>
+  </section>
+
+</main>
+<footer class="footer">
+  <div class="container">
+    <p>Цены ориентировочные — точную стоимость мастер называет после осмотра.</p>
+    <p class="muted">Районы и станции метро: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL).</p>
+  </div>
+</footer>
+<script>window.GEO_CITIES = [{"id":"msk","slug":"moskva","name":"Москва","in":"в Москве","short":"Москва"},{"id":"spb","slug":"sankt-peterburg","name":"Санкт-Петербург","in":"в Санкт-Петербурге","short":"Петербург"},{"id":"nn","slug":"nizhniy-novgorod","name":"Нижний Новгород","in":"в Нижнем Новгороде","short":"Нижний Новгород"},{"id":"kzn","slug":"kazan","name":"Казань","in":"в Казани","short":"Казань"}];</script>
+<script src="assets/geo.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

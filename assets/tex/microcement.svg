@@ -1,0 +1,13 @@
+<svg class="texture" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Фактура" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="t1qje60l" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="5" seed="8" result="n"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="2" seed="13" result="w"/>
+    <feDisplacementMap in="n" in2="w" scale="60" xChannelSelector="R" yChannelSelector="B" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g"/>
+    <feComponentTransfer in="g" result="col"><feFuncR type="table" tableValues="0.631 0.741 0.690 0.784 0.667"/><feFuncG type="table" tableValues="0.616 0.725 0.675 0.769 0.651"/><feFuncB type="table" tableValues="0.588 0.698 0.647 0.741 0.624"/></feComponentTransfer>
+    <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="8" result="gn"/>
+    <feDiffuseLighting in="gn" lighting-color="#fff" surfaceScale="0.5" result="gl"><feDistantLight azimuth="225" elevation="65"/></feDiffuseLighting>
+    <feBlend in="col" in2="gl" mode="multiply"/>
+  </filter></defs>
+  <rect x="-15%" y="-15%" width="130%" height="130%" filter="url(#t1qje60l)"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg class="texture" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Фактура" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="t1qrgikf" x="-25%" y="-25%" width="150%" height="150%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.07" numOctaves="4" seed="5" result="n"/>
+    <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="1.4" result="l"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting>
+    <feFlood flood-color="#e6d6bd" result="c"/>
+    <feBlend in="l" in2="c" mode="multiply"/>
+  </filter></defs>
+  <rect x="-15%" y="-15%" width="130%" height="130%" filter="url(#t1qrgikf)"/>
+</svg>
